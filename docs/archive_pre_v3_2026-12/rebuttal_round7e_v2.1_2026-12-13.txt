@@ -1,0 +1,32 @@
+ROUND 7E REBUTTAL & 5-POINT SURGICAL CHANGE-LOG: SPEC v2.0 -> v2.1
+DATE: 2026-12-13
+AUTHOR: Scientist (gemini-4-neon-high, swarm worker sci-qmmm-exit-r3)
+SUPERSEDES: docs/spec_qmmm_gate_and_universal_exit_v2_2026-12-13.md
+DELIVERABLE: docs/spec_qmmm_gate_and_universal_exit_v2.1_2026-12-13.md
+AUDIT RESOLVED: docs/audit_round7e_qmmm_exit_convergence_2026-12-13.txt (ALL 5 blocking patches verified numerically against live files on work)
+
+PATCH 1 (DEFECT R7E.1 - xtb 6.5.1 Single Global force constant= in $constrain):
+- Removed the k=0.05 water distance tether completely from Part 1 Sec 1.3 Fix 3 and Dry Test #1.
+- Spec v2.1 now instructs build_qm_cluster (L934-935) to simply OMIT non-bridging exit-cone QM water O (min(d(W_O,XD2), d(W_O,OEn)) <= 4.5 A AND d(W_O,OD1) > 4.0 A AND min(d(W_O,Glu_OE1), d(W_O,Glu_OE2)) > 4.0 A) from frozen_1based ($fix) with ZERO water lines in $constrain.
+- Preserves xtb 6.5.1 reaction-scan force constant=0.50 and 1-based $scan indices 100% untouched while unfreezing Spy003 snap6 (3:A58F, d_XD2=3.31, d_OD1=5.13 A) and 4MLI snap4 (3:1187, d_XD2=3.49, d_OD1=5.25 A).
+
+PATCH 2 (DEFECT R7E.2 - Conditional HE2 Re-Placement + Guarded Case B + 5 key_geoms Scope):
+- Fix 1 (L328-336): Pre-c0 HE2 re-placement is now strictly CONDITIONAL on missing HE2 OR failing syn/reach (d(O_other,HE2) > 2.65 A OR min(d(NZ,HE2), d(XD2,HE2)) > 2.80 A). Touches 0/11 clean 4H seeds (preserving 4MLI snap2 syn OEf HE2 so Case B fires) while fixing 6/6 Dog anti seeds.
+- Fix 2 Case B: Guarded monodentate sequential 2-substep fallback now requires BOTH d(O_other,OD1) > 3.80 A AND d(O_donor,OD1) <= 3.80 A (passing 4MLI snap2 4.41/3.04 A and Dog snap3-6 4.00-4.37/3.26-3.57 A; unreachable pairs flagged MONODENTATE_UNREACHABLE).
+- Fix 5 & Fix 6(vi): Dual bare-MM clearance gates min_key5(uHv, ANY_MM) >= 1.40 A and min_key5(uH, MM[q<-0.10]) >= 1.30 A are now explicitly scoped to the 5 exported key_geoms (mc, ts1, ti, ts2, prod), passing clean 4MLI snap4 (1.563 A on key_geoms) without falsely failing on intermediate scan frame seg1_mc f7 (1.252 A).
+
+PATCH 3 (DEFECT R7E.3 - Explicit Triad Manifest Supporting GLU/ASP + d(Acid_O, Lys.NZ) <= 4.60 A + Unrounded ranking_scores.csv):
+- Sec 2.1 now requires explicit triad: {lys, asx, acid_base} in --input-manifest supporting GLU (OE1/OE2) or ASP (OD1/OD2, required for t5_r8 A:29 ASP) and either chain polarity (e.g. t5_r8 B:5 LYS, A:88 ASN, A:29 ASP).
+- Catalytic filter updated to d(Lys.NZ, Asx.CG) <= 4.50 A, d(Acid_O, Lys.NZ) <= 4.60 A, and d(Acid_O, Asx_OD1/OD2/ND2) <= 4.20 A, ranked by full-precision unrounded ranking_score from <job>_ranking_scores.csv.
+- Verified on work: passes 10/10 Dog samples (4.288-4.494 A; selects seed-202_sample-4 rs=0.9712), uniquely selects bb06_panel seed-101_sample-1 (1/5; rejects s3 7.39 A and s4 d(E77,D6)=4.311 A), uniquely selects bb06_rim seed-101_sample-2 (1/5), and deterministically breaks all rounded-JSON ties on t5_r3 (s202_0 rs=0.8596) and t5_r8 (s202_4 rs=0.8698).
+
+PATCH 4 (DEFECT R7E.4 - t5_r3 Rank-1 Sample s202_0 + Full Catcher+Tag Cargo Clash Check + L=14.0 A (GGS)4 Tier for t5_r8):
+- Sec 2.2 replaces Catcher-only n_cargo_catcher with full holo n_cargo_holo = count(dist(Cargo_rot, Catcher_rot U Tag_rot) < 2.50 A) and adds extended WLC standoff L_link = 14.0 A (12-aa (GGS)4) with explicit tier TERMINAL_3OF3_GGS4.
+- Verified exact Table 2.4 & Dry Test #5 (t5_r3 s202_0): exit_tier == TERMINAL_3OF3_ONLY, best_genetic_term == C_term at L=12.0 A (sfGFP_N 12/12, sfGFP_C 8/12, IgG_HC_C 5/12; N_term fails sfGFP_N 0/12; loops 0/4; cys_n_pass == 0 with T27C rA=0.448 < 0.45).
+- Verified exact Table 2.4 & Dry Test #6 (t5_r8 s202_4): with Catcher+Tag n_cargo_holo, at L=12.0 A C_term FAILS IgG_HC_C (1/12 < 3/12) and N_term FAILS sfGFP_N (0/12); at L=14.0 A ((GGS)4), exit_tier == TERMINAL_3OF3_GGS4, best_genetic_term == C_term (sfGFP_N 9/12, sfGFP_C 8/12, IgG_HC_C 5/12; N_term still fails sfGFP_N 2/12); S50C & E60C both PASS as GOLD_RK (cys_n_gold_rk == 2, cys_n_pass == 3 with Q49C SILVER_NEUT).
+
+PATCH 5 (DEFECT R7E.5 - Standalone Completeness):
+- Restored exact local normal formula n_host = unit(r_anchor - COM(host_heavy within 15.0 A of r_anchor)).
+- Locked reference atom-loading hygiene: polymer protein heavy atoms only + 2B3P chain A CRO (1804 heavy atoms; strips CD/ACY buffer HETATMs) + 1HZH chains A/B glycans (221 heavy atoms; 10576 total across H+K+L+M+A+B; strips waters/ions).
+- Locked apo input strictly to top-level <job>_model.cif (unrounded AF3 rank-1 winner; fixes t5_r3 T27 rASA tie at 0.4480 < 0.45).
+- Explicitly documented the apo ({rASA, pLDDT, DSSP SSE bounds & catalytic SSE isolation}) vs holo (all 3D vectors/distances & headgroups) split and the Gate 5 >= 3/12 open Catcher-Host azimuth 6.0 A dye-host clearance rule on every validated placement site.

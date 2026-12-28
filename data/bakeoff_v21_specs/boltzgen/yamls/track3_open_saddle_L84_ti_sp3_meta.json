@@ -1,0 +1,21 @@
+{
+  "track": "track3_open_saddle",
+  "target_len": 84,
+  "tag_len": 12,
+  "ts1_fallback": false,
+  "fixed_catcher_res": [
+    20,
+    42,
+    63
+  ],
+  "triad_res": [
+    20,
+    42
+  ],
+  "expected_motif_aa": {
+    "20": "K",
+    "42": "E",
+    "63": "G"
+  },
+  "self_lock_ban_aa": "D"
+}

@@ -1,0 +1,54 @@
+ROUND 8D FINAL CONVERGENCE AUDIT: GENERAL BETA-HAIRPIN VS LINEAR-LOOP LAWBOOK V2 & WAVE-4 CONTROL-CALIBRATED PATCHES
+REVIEWER: auditor-r8d-lawbook (fresh-memory gemini-4-carbon-high)
+DATE: 2026-12-13
+TARGETS AUDITED:
+- docs/audit_round8c_lawbook_carbon_2026-12-13.txt
+- docs/rebuttal_round8c_v2_2026-12-13.txt
+- docs/synthesis_hairpin_vs_linear_lawbook_v2_2026-12-13.md
+- scripts/wave4_binder_first/{build_wave4_sfgfp_targets.py,install_triad_on_binder.py,run_wave4_funnel.py,arm1_rfd4_insitu.py,arm2_colabdesign_insitu.py}
+- Live work:0 dry-test/smoke JSONs & all 8 AF3 control ensembles (r2_af3/preds/, r2_stageAB/preds/, wave2B_v31/)
+
+1. RESOLUTION VERIFICATION OF ALL 4 ROUND 8C BLOCKING PATCHES (100% RESOLVED)
+- Patch #1 (Control-Calibrated AF3_apo1x Cleft Openness & Contiguous Apolar Patch Gate -> run_wave4_funnel.py):
+  * Independently executed the v2 Patch #1 pipeline on work across all 7 active controls + 1 true collapse control:
+    - spy001_min: PASS (cleft_rmsd_ord70 med/max = 0.604/0.673 A, bb_clash_2p2A = 0, new_hbs = 0, rASA_ord70 = 0.128, patch = 156.6 A^2)
+    - spy003:     PASS (cleft_rmsd_ord70 med/max = 1.015/1.127 A, bb_clash_2p2A = 1, new_hbs = 0, rASA_ord70 = 0.151 [fixes raw 0.022 21-aa disordered N-tail occlusion], patch = 70.4 A^2)
+    - dog:        PASS (cleft_rmsd_ord70 med/max = 1.118/1.167 A, bb_clash_2p2A = 0, new_hbs = 0, rASA_ord70 = 0.182, patch = 217.0 A^2)
+    - r2:         PASS (cleft_rmsd_ord70 med/max = 0.872/0.904 A, bb_clash_2p2A = 0, new_hbs = 0, rASA_ord70 = 0.197, patch = 220.8 A^2)
+    - dnipb2:     PASS (cleft_rmsd_ord70 med/max = 1.552/1.647 A, bb_clash_2p2A = 0, new_hbs = 0, rASA_ord70 = 0.211, patch = 141.5 A^2)
+    - w2B_bb06:   PASS (cleft_rmsd_ord70 med/max = 0.784/0.838 A, bb_clash_2p2A = 0, new_hbs = 0, rASA_ord70 = 0.054, patch = 238.9 A^2)
+    - w2B_bb02:   PASS (cleft_rmsd_ord70 med/max = 0.813/0.963 A, bb_clash_2p2A = 0, new_hbs = 0, rASA_ord70 = 0.466, patch = 135.7 A^2)
+    - dnipb1 (TRUE COLLAPSE): REJECT (cleft_rmsd_ord70 med = 6.134 A on seed-101 / 5.878 A across all 10 samples using CA B_iso_or_equiv pLDDT).
+  * Zero false rejections on active controls (7/7 PASS) and 1/1 collapse rejection verified.
+
+- Patch #2 (Exact v2 T1-T4 Sequences + MC_4H_std/MC_4H_inv Charge Gate -> build_wave4_sfgfp_targets.py & install_triad_on_binder.py):
+  * Programmatically verified all 4 locked v2 seed sequences:
+    - T1 (16aa, E8-G9): RVTIRVTEGTQTIRYE | Face A {2,4,6,11,13,15}=VIVQIY (100% unchanged) | Face B {1,3,5,7,10,12,14,16}=R,T,R,T,T,T,R,E | q74_free=+0.798, q74_sc=+0.999, q_int=+1 (3R/2E) | GRAVY=-0.694 | hyd=5/5 | bl=2
+    - T2 (16aa, S8-G9): RITVRQTSGTVTIQYE | Face A {2,4,6,11,13,15}=IVQVIY (100% unchanged) | Face B {1,3,5,7,10,12,14,16}=R,T,R,T,T,T,Q,E | q74_free=+0.798, q74_sc=+0.998, q_int=+1 (2R/1E) | GRAVY=-0.462 | hyd=5/5 | bl=3
+    - T3 (18aa, G9-T10): RYTVRITQGTVTIQVQTE | Face A {2,4,6,8,11,13,15,17}=YVIQVIVT (100% unchanged) | Face B {1,3,5,7,12,14,16,18}=R,T,R,T,T,Q,Q,E | q74_free=+0.798, q74_sc=+0.998, q_int=+1 (2R/1E) | GRAVY=-0.367 | hyd=6/6 | bl=2
+    - T4 (18aa, G9-S10): RVQIRQTTGSVTIEVRYE | Face A {2,4,6,8,11,13,15,17}=VIQTVIVY (100% unchanged) | Face B {1,3,5,7,12,14,16,18}=R,Q,R,T,T,E,R,E | q74_free=+0.798, q74_sc=+0.999, q_int=+1 (3R/2E, dual NHB R1-E18 + R5-E14) | GRAVY=-0.583 | hyd=6/6 | bl=2
+  * All 4 satisfy: 0 RR/RXR/RXXR, 0 non-cat Lys, 0 C/P/W, 0 C-terminal Arg, 0 N-[^P]-[ST], and 0 DG/NG/DS/DN/DP across GS/SG, GGGGS (sfGFP Stage-2), and GSGSGS (HaloTag7SS Stage-2) junctions.
+  * Verified compute_tag_sc_charge_74(seq) in [-0.20, +1.20] + 0 <= q_int <= 1 fixes the -0.202 free-terminus+Tyr edge case at q_int=0, post_triad GRAVY in [-1.20, -0.20] with n_hyd >= 3 passes T1 V6->D (-1.175, n_hyd=4), and chemistry-aware bias_s1 + fixed-Tag MC_4H_inv mid-Arg->Q rebalance cleanly bound MC_4H_inv +2 charge swing.
+
+- Patch #3 (16-aa vs 18-aa Face-B Turn-Proximal Thr Parity & Provenance Precision):
+  * Verified turn_prox_thr_idx0 is strictly outward Face B: 1-based pos 7 & 10 (0-based [6, 9]) in 16-aa T1/T2; pos 7 & 12 (0-based [6, 11], exact PMC11369966 Q4T NHB lock) in 18-aa T3/T4; zero buried Face-A pos 6 (16-aa) or pos 8, 11 (18-aa) Thr/Glu mutation; zero unpaired Glu next to E8-G9; unlocked Face-A omits DER ("CKPWDER") to prevent core NHB ion-pair fraying.
+  * Pro-turn sub-arm deferred; 50 ns free-Tag MD scoped strictly to Stage-3 Top-6 diagnostic; Keap1 DEETGE -4/+3..+4 steering and Wen 2000 27-aa nNOS precision notes incorporated.
+
+- Patch #4 (Top-6 Periodicity-Preserving Tag_scrambled, Outer Beta-Edge Gatekeeper & 20 ns Untethered MC_4H MD):
+  * Verified eval_mode="tag_scrambled" job dict matches _execute_and_score_af3_jobs() schema cleanly (0 crash traps; Dunbrack ipSAE computed natively on 2-chain PAE).
+  * Verified make_periodicity_preserving_scramble() converges in < 50 shuffles (seed=42) across every Face-A catalytic D/K site on T1-T4 (even under 3V+3I Face-A degeneracy).
+  * Verified check_outer_beta_edge_gatekeepers() returns uncapped_outer_beta_edges == 0 across 7/7 active controls on work.
+  * Verified Stage-3 20 ns untethered 2-chain MC_4H MD (10 ns kill switch; core_hb_ret >= 70%, mean d_CA(2,N-1) <= 6.5 A, mean d_NC <= 8.0 A, d_nz_cg <= 4.5 A, waters_4A(NZ) <= 1.0) is calibrated against 4mli_holo_mc_4h and w2B_bb06.
+
+2. THREE NON-BLOCKING CODER GUARDRAILS FOR FIRST-PASS DRY-TEST SUCCESS (NO SPEC CHANGE NEEDED)
+- Guardrail A (CA pLDDT source in evaluate_apo_cleft_openness): Parse per-residue CA pLDDT directly from _atom_site.B_iso_or_equiv on CA rows of model.cif (keyed by int resseq on target chain). Do NOT index raw parse_cif_atom_plddt_by_residue(cif, cf) with int r (its keys are (chain_id, r_idx1) tuples, and averaging floppy sidechain atoms drops collapsed dnipb1 cleft strands below 70, reducing dnipb1 cleft_rmsd_ord70_med from 6.134 A [CA pLDDT, passes Dry Test C >= 5.0 A] to 4.126 A). Also verify _kabsch_transform(P, Q) rotation orientation minimizes ||P_aligned - Q|| on align_res.
+- Guardrail B (allowed_tag_res in scan_and_place_triads & T3/T4 pos-8 DG guard): In arm1_rfd4_insitu.py and arm2_colabdesign_insitu.py, pass allowed_tag_res=[i + 1 for i in tmpl["face_a_idx0"]] (restricting t_cat strictly to buried Face A, and excluding 1-based pos 8 under MC_4H_std on G9-turn T3/T4 so Q8/T8 -> D8 never forms a forbidden D8-G9 "DG" dipeptide that causes validate_tag_developability to drop 6/6 MPNN sequences). Keeping t_cat on Face A also guarantees t_cat never collides with Face-B unlocked_mid_arg_idx0 or E14 on fixed-Tag MC_4H_std/MC_4H_inv (still guard if t_rnums[mid_idx0] != t_cat before R->Q).
+- Guardrail C (Outer beta-edge & scramble helpers in run_wave4_funnel.py): Extract "E" beta-strand runs (>= 3) via existing compute_secondary_structure_summary(apo_atoms, "A")["ss_str"] (excluding alpha-helical i->i+4 N..O <= 3.5 A H-bonds first) and check d_holo_tag[r] > 6.0 A by residue ID on holo_cif (SE(3)-invariant; 7/7 controls pass with uncapped == 0). In make_periodicity_preserving_scramble(), track the (orig_idx0, aa) tuple of cat_tag_idx0 through rng.shuffle rather than str.index(cat_aa).
+
+3. ARM-2 COLABDESIGN EMPIRICAL ASSESSMENT & LEAN GATED RECOMMENDATION
+- Root-Cause Forensic Finding on work:0: In <DATA_ROOT>/pd/tools/ColabDesign/colabdesign/af/loss.py (lines 35-58), _loss_binder populates only {plddt, exp_res, pae, con, i_con, i_pae} and NEVER computes "helix" in aux["losses"]! Thus weights["helix"] in arm2_colabdesign_insitu.py:363 is currently a dead no-op, leaving AF2-Multimer in its default all-alpha bundle attractor (cd_T1_L94_r1: helix=0.883, sheet=0.0, i_pae=0.843, 423s; cd_T3_L94_r1: helix=0.840, sheet=0.0, i_pae=0.672), whereas Arm-1 RFD4 hit 7/8 alpha+beta sheets + 5/8 0.0 A^2 sfGFP contact in 5m29s (~10x faster throughput).
+- Recommendation — YES, keep Arm-2 ONLY behind a fast 2-traj gate (~14 min) with BindCraft's binder-sliced anti-helix loss while launching Arm-1 RFD4 immediately as primary:
+  1. Add binder-sliced "helix" inside _make_insitu_loss_callback (calling _get_helix_loss(dgram, dgram_bins, offset=idx[:,None]-idx[None,:], mask_2d=binder_mask[:,None]*binder_mask[None,:]); pass explicit offset to avoid loss.py:332's offset=None '+' bug) and set weights["helix"] = -0.30 (BindCraft anti-all-alpha weight).
+  2. Run a 2-trajectory gate first on +1 templates (cd_T1_L94_r1 and cd_T3_L94_r1, ~14 min): if >= 1/2 hits sheet_frac >= 0.15, bb_hbs >= 5, and i_pae_catcher_tag < 0.45, run a lean 8-traj Arm-2 batch (1 seed x T1..T4 x {94,102}, ~55 min) alongside Arm-1; if 0/2 form beta-sheets, drop Arm-2 for Wave-4 and allocate 100% of Stage-1 funnel slots to Arm-1 RFD4.
+
+FINAL VERDICT: AGREED

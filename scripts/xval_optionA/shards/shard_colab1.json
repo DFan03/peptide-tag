@@ -1,0 +1,150 @@
+{
+  "shard": "shard_colab1",
+  "n_tasks": 18,
+  "tasks": [
+    {
+      "control_id": "ctl_sdy_dang_long",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_dang_long",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_dang_long",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_snoopjr_snoopc",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_snoopjr_snoopc",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_snoopjr_snoopc",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dog_r2c",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dog_r2c",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dog_r2c",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_r2",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_r2",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_r2",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+OUTPUT FORMAT INSTRUCTION (MANDATORY): Reply in a token-efficient, information-dense, strictly plain-text format. Be concise, zero fluff, zero markdown formatting, zero markdown tables, zero bold/italic/bullet decorations, zero pleasantries. Use simple numbered plain-text sections (1., 2., 3., 4.) and compact key:value lines while preserving 100% technical and quantitative accuracy.
+
+========================================================================
+EXTERNAL ADVERSARIAL SCIENTIFIC AUDIT BRIEF — SPONTANEOUS COVALENT MINI-TAG + CATCHER DESIGN
+========================================================================
+
+1. BIOLOGICAL GOAL & LOCKED CONSTRAINTS
+We are designing a patent-free (FTO-clean) spontaneous covalent peptide mini-tag + mini-catcher protein pair for site-specific 1:1 fluorescent labeling (small-molecule maleimide dye via a single distal backside Cys, OR genetic GFP/functional-unit fusion) of proteins, enzymes, and mammalian/CHO antibodies without hindering enzyme catalysis or antibody binding.
+
+Strict optimization priority hierarchy:
+- Priority 1 (highest): High-yield monomeric solubility and expression in E. coli (>15-50 mg/L, >1-2 mM soluble, zero aggregation/homodimerization) plus clean mammalian/antibody tag developability (zero cryptic N-X-S/T N-glycan sequons, zero KR/RR/RK dibasic protease sites, zero Cys/Met, near-neutral hydrophilic tag).
+- Priority 2: Maximum Catcher miniaturization (target well below full-length SpyCatcher ~12.3 kDa / minimal SpyCatcher dN1dC2 ~9.1-9.5 kDa [84 aa]), with ONE single universal mini-catcher exit geometry (backside/radial exit opposite the Tag-binding cleft) working clash-free across N-terminal, C-terminal, AND internal protein loops (no 4 separate orientation-specific Catcher variants).
+- Pass/Fail threshold gate: Room-temperature (20-37 C), physiological pH 7.0-7.4, cofactor-free and TMAO-free spontaneous covalent conjugation resistant to SDS/boiling/harsh washes, matching or beating SpyCatcher baseline (k2 >= 2.2e3 to 1e4 M^-1 s^-1, i.e., >=80% yield in 30 min at 1 uM equimolar).
+- Hard caps: Tag <= 15-20 aa (strictly <= 20 aa); out of scope: HaloTag (~33 kDa small-molecule enzyme domains), Ca2+-dependent/alkaline-labile esters (Cpe0147), redox-labile disulfides/NOS bridges, and split inteins (cannot label internal loops or leave genetic GFP attached without synthetic peptide trans-splicing).
+- Strategic stance: De-novo-first! Natural split CnaA/CnaB bacterial adhesin domains are kept only as a minor wet-lab safety backup; our main scientific objective is de novo protein design breaking out of natural CnaA/CnaB limitations.
+
+2. THE CENTRAL SCIENTIFIC PARADOX (VERIFIED EMPIRICAL NUMBERS)
+- Extended linear single-strand tags (SpyTag003, 16 aa, ~38 A N-to-C span; SpyCatcher003, 116 aa / dN1dC2 84 aa, pI 4.09-4.47, >110 mg/mL soluble, dSASA_hyd = 394 A^2) achieve k2 = 5.5e5 M^-1 s^-1 at termini, BUT fail severely inside tight internal loops: inserting SpyTag003 into HaloTag7 alpha-helix D139-E140 gave ZERO soluble expression, and inserting into sfGFP Loop A (with G5S flanks) crashed k2 6,000-fold to 87 M^-1 s^-1.
+- Natural beta-hairpin tags (DogTag, 23 aa, flanked by G5S = 33 aa total in loops; DogCatcher, 104-107 aa, Lys-Asn chemistry) solve internal-loop insertion (HaloTag7SS 98% yield; sfGFP loop 1,000 M^-1 s^-1), BUT excising two full 7-aa beta-strands carves a 628-851 A^2 apolar canyon (1.6-2.2x SpyCatcher), depresses Catcher expression to 6-8 mg/L (WT R2Catcher: 4 mg/L, precipitates at 0.6 mM at pI 6.6), enforces a ~95-112 aa Catcher core floor (de novo 88-aa hairpin Catcher dnIPB-1 gave 0% yield), and slows terminal kinetics ~720-fold to k2 = 760 M^-1 s^-1 (only 57.8% yield at 1:1 1 uM, 30 min — failing our 1:1 gate!).
+- Existing de novo split isopeptide benchmarks ALSO failed at RT despite passing static AlphaFold2 filters:
+  (a) split-DIPS (Milles & Baker, bioRxiv Aug 2026): 54/588 intact de novo DIPS formed Lys-Asn bonds (58 mg/L median yield, Tm > 95 C). When split (multi-state ProteinMPNN, AF2 pTM > 0.8, triad d < 4.2 A, SASA = 0.0 A^2), 76% (130/172) of DIPcatchers aggregated/oligomerized (worsened by adding Phe/Trp near the active site on Catcher, whereas putting Phe/Trp at K+2 on the Tag helped!). Even the monodisperse split-DIPS (sDIP01/02/03) formed tight heterodimers on SEC at RT yet showed almost ZERO covalent bond at 1 h RT — needing 60 C for 1 h or 17 days-1 month at 4 C! Notably, intact DIPS Ala-triad knockouts stayed folded on SEC, whereas fast natural SpyCatcher003/LemonCatcher sit at apo Tm = 51-56 C and jump to holo Tm = 98-105 C (+45-50 C folding-coupled stabilization).
+  (b) dnIPB-1/2/3 (Srisantitham & Tezcan, JACS 2025): Intact dnIPB-1 (108 aa) and dnIPB-2 (153 aa) formed IPBs, but split dnIPB-1 (88 aa Catcher) gave 0% yield and split dnIPB-2 (128 aa helix-buttressed Catcher) gave only ~15% yield in 1.5 M TMAO at 37 C for 24 h. Worse, dnIPB-3 passed AF2 pLDDT > 93 and motif RMSD < 0.34 A yet was 100% unfolded random coil by CD (0% IPB) due to an unpacked 28-aa linker/helix (rescued by deleting 8 linker residues).
+  (c) Proschel et al. (PLOS ONE 2017): Split bacterial domains 3kptN and 3phs remained rock-solid in 200 ns holo MD (RMSD < 1.6 A) yet were 100% insoluble in E. coli.
+
+3. OUR 5 PROPOSED DE NOVO ARCHITECTURES (FOR ADVERSARIAL ATTACK)
+All 5 retain spontaneous Lys-Asn or Lys-Asp isopeptide chemistry (after rejecting esters, disulfides, NOS bridges, and split inteins as DOA) and apply our "Tag-mounted hydrophobic lid + acidic Catcher pI 4.4-5.2" law:
+
+Concept 1 — De Novo All-Alpha-Helical Tag (13-16 aa, ~19-22 A span, Pro-capped ALFA-like) + Mini Helical-Bundle Catcher (65-85 aa, backside radial exit).
+- Claimed pros: Half the span of a beta-strand, zero amyloid risk, compact, 100% clean FTO.
+- Claimed risks: 0/69,718 monomeric natural IPDs are all-alpha; standard 9.5-11 A helix spacing and 0.5-1.5 A axial helix sliding degrade sub-Angstrom Burgi-Dunitz pre-organization and admit bridging waters; proposed rescue requires tight 7.2-8.2 A GxxxG-like crossing + flanking polar HBNet axial locks + Tag-mounted Trp/Phe lid.
+
+Concept 2 — De Novo Asymmetric U-Clasp / "Beta-Alpha U-Hook" Tag (15-18 aa, 6-9 A N-C span) + Shallow-Pocket Alpha/Beta Mini-Catcher (75-88 aa, backside exit) integrated with Two-Stage "Dock-and-Lock" kinetics.
+- Geometry (Sub-concept 2B, proposed flagship): Arm 1 = 5-6 aa catalytic beta-strand (docks into a single-strand shallow ~380-440 A^2 beta-edge cleft, keeping sub-Angstrom beta-sheet catalytic pre-organization) -> 2-3 aa rigid Pro/Gly/Asn corner turn -> Arm 2 = 6-8 aa short amphipathic return alpha/3_10-helix running antiparallel over Arm 1 (placing N and C termini 6-9 A apart!).
+- Claimed pros: Solves tight internal loops (6-9 A span without 33-aa G5S bloat) + N/C termini universally; Catcher only misses 1 strand (Spy-grade ~400 A^2 cleft, ~80 aa, >20-50 mg/L soluble); replacing the second beta-strand with a hydrophilic amphipathic helix eliminates free-terminus beta-amyloid risk AND serves as the Tag-mounted hydrophobic lid sealing water out of the triad; extra helical binding surface targets Kd ~ 10-100 nM ("Dock-and-Lock"), amplifying even modest k_chem (~5e-3 s^-1) to k2_eff ~ 1e5 M^-1 s^-1.
+- Claimed risks: Free Tag self-collapse trap (if Arm 2 packs tightly onto Arm 1 in unbound solution, hiding the docking face and crashing k_on); 6-8 aa helix fraying without strong N/C caps.
+
+Concept 3 — De Novo "Open Pass-Through Saddle" Catcher (65-80 aa, curved 4-5 strand beta-sheet backed by 1-2 alpha-helices, circularly wired backside helix apex exit) + Short Linear or Beta-Bulged Tag (11-14 aa, ~22-26 A bent span).
+- Claimed pros: Smallest Catcher (65-80 aa, 7.2-8.8 kDa), zero N/C steric walls, works on N-term, C-term, and exposed surface loops (>=12-15 A span).
+- Claimed risks: Open groove ends can leak water into triad unless central triad sits at deep nadir sealed by flanking Tag hydrophobic dams + hinged lid loop; still fails recessed 4.5 A internal turns.
+
+Concept 4 — Thermodynamically Tuned split-DIPS 2.0 (fresh FTO-clean <20% id de novo 72-86 aa CnaB-like backbones fixing Milles & Baker's two exact defects).
+- Upgrades: (i) Goldilocks apo stability (Tm_apo ~ 50-62 C -> Tm_holo ~ 95 C, deleting flanking cap strands); (ii) strict N->C Lys->Glu->Asx register with Lys + K+2 Phe/Trp cap mounted on the 12-15 aa Tag and zero Phe/Trp on apo Catcher rim; (iii) acidic Catcher pI 4.4-5.2; (iv) sculpted polar leaving-group (NH3/H2O) exit pocket <5 A from Asx O_delta + backside universal exit.
+- Claimed risks: Linear tag still fails tight 4.5 A internal loops.
+
+Concept 5 — Beyond Isopeptide: Rejected Thr-Gln esters, disulfides, NOS bridges, and split inteins; retained Two-Stage Dock-and-Lock kinetic decoupling (folded into Concept 2B) and non-Ig alpha/beta folds (Concepts 2B & 3).
+
+4. PLANNED WEEKEND CONTROL CALIBRATION EXPERIMENT (14 CONSTRUCTS)
+Before generating any de novo sequence, we plan to cross-validate our simulation stack on 14 published wet-lab controls spanning 3 axes:
+- Axis 1 (RT Kinetics & Catalysis):
+  CTL-01: SpyTag003 / SpyCatcher003 (5.5e5 M^-1 s^-1, Lys-Asp fast gold std)
+  CTL-02: SpyTag001 / SpyCatcher001 & dN1dC2 84-aa core (1.5e3 M^-1 s^-1, >110 mg/mL baseline floor)
+  CTL-03: LemonTag (VPTIVMVDAYKPYK) / LemonCatcher (SC003 + R32V/T56A/S59T/V94I/N95T; faster than SC003/ST002 at pH 7.5 AND >60% in <5 min at pH 2.5, 0 C; apo Tm 54 C -> holo 105 C)
+  CTL-04: SnoopTag / SnoopCatcher (linear Lys-Asn baseline, pH 7-9 plateau)
+  CTL-05: DogTag / DogCatcher (beta-hairpin Lys-Asn, 760 M^-1 s^-1 term / 1,000 sfGFP loop, 1.8 mM soluble, 6-8 mg/L)
+  CTL-06: split-DIPS monodisperse RT-stall (sDIP01/02/03 from Milles & Baker SI; 9N2X DIP001 split as Day-0 fallback if SI pending; tight SEC heterodimer at RT, ~0% covalent at 1 h RT, reacts at 60 C for 1 h)
+  CTL-07a/b: dnIPB-1 split (9MXW, 88 aa Catcher, 0% yield in 1.5 M TMAO) & dnIPB-2 split (9MXX, 128 aa Catcher, ~15% only in 1.5 M TMAO)
+  CTL-08a/b: SpyTag003 D117A (binds, 0% covalent) & LemonTag(PA) M115P/D117A (0% binding, 0% covalent)
+- Axis 2 (Solubility, Expression & Fold Integrity):
+  CTL-09: WT R2Catcher (2WW8 734-838; 4 mg/L, precipitates at 0.6 mM, pI 6.6 tagged / 9.19 core, 3 M^-1 s^-1 — matched 10-mutation pair vs CTL-05 DogCatcher!)
+  CTL-10: split-DIPS aggregated/homodimerizing DIPcatcher (Phe/Trp rim failing variant)
+  CTL-11: Proschel2017 3kptN (3KPT 164-255 / 258-272; 100% insoluble in E. coli despite <1.6 A RMSD in 200 ns holo MD)
+  CTL-12: dnIPB-3 intact (118 aa; AF2 pLDDT > 93 yet 100% random coil by CD, 0% IPB) vs dnIPB-3_short (-8 aa Linker 4 rescue: folded + quantitative IPB)
+- Axis 3 (Steric Clash, Internal Loop & Dye Handle):
+  CTL-13a/b: HaloTag7SS(D139-E140)-SpyTag003 + SC003 (FAIL: 0% soluble expression) vs HaloTag7SS-DogTag + DogCatcher (PASS: soluble, 98% covalent ligation)
+  CTL-14: Fab/sfGFP N- and C-term Tag + sfGFP-(0-aa vs (GGS)3)-Catcher (SC003 vs DogCatcher) AND SpyCatcher003 S49C (clean distal dye handle) vs S59C-linker (distal backside pore trap: -14 C Tm drop, kills binding).
+
+Planned Simulation Protocols & Meta-Validation Gates:
+- Protocol A (AF3 + Boltz-2, 5 seeds): apo monomer (pTM, pLDDT, packstat, dSASA_hyd, SAP_rim), apo 2x homodimer (ipTM, ipSAE), holo Michaelis complex (ipTM, ipSAE, static triad distances, rASA, Isopeptor, aromatic cap <=5 A), 2x Tag homodimer, and State C full-context HaloTag7SS/Fab/sfGFP fusions.
+- Protocol B (OpenMM AMBER ff14SB + OPC 4-point water, 150 mM NaCl, 50 ns x 2 reps):
+  MD-1A (300 K, standard pH 7.4 Lys+/Acid- protonation): water intrusion count <N_w(4.0 A of Lys Nz)> under electrostatic stress.
+  MD-1B (300 K, reactive inverse Lys0/AcidH protonation): strict Near-Attack Conformation (NAC) occupancy (d(Nz-Cg) <= 3.6 A, Burgi-Dunitz 95-120 deg, d(Acid-Asx) <= 3.3 A, N_w == 0) + leaving-group pocket <5 A from Asx Od + catalytic Acid RMSF.
+  MD-2 (335 K [62 C] temperature-switch test on Spy003/Spy001/Dog/sDIP/dnIPB): directly probe what physical observable unlocks split-DIPS at 60 C!
+  MD-3 (apo Catcher MD at 300 K & 350 K): apo core RMSD, DSSP retention, groove-collapse index, apo-vs-holo dRMSF / 350 K unfolding gap.
+- Protocol C (CPU): Ensemble PROPKA3 + PypKa (eps=4 and 8) across 100 MD snapshots -> inverse-protonation free-energy penalty dG_inv(pH 7.4); plus pI, Q7.4, NetSolP-1.0, CamSol, Aggrescan3D, SAP_rim, packstat.
+- Planned Meta-Validation Gates: Axis 1 AUROC >= 0.90, Spearman rho >= 0.80, AND strict zero-overlap separation between Spy003/Lemon/Spy001 and sDIP RT-stall (escalating to constant-pH MD or DFTB3/xTB QM/MM if classical MD fails); Axis 2 AUROC >= 0.90 with zero misses on dnIPB-3, sDIP_agg, R2Catcher, 3kptN; Axis 3 100% accuracy on HaloTag7SS & exit/S59C controls.
+
+========================================================================
+4 ADVERSARIAL AUDIT QUESTIONS FOR THE FRESH AUDITOR
+========================================================================
+
+Q1 (CATALYSIS & RT-STALL SEPARABILITY BLIND SPOT):
+Will classical fixed-charge explicit-solvent MD (300 K + 335 K, standard vs inverse protonation) + continuum PROPKA3/PypKa actually separate split-DIPS RT-stall (tight SEC complex, reacts at 60 C not 25 C) from fast SpyTag003/LemonTag/SpyTag001? Attack our assumptions ruthlessly: where do fixed-charge force fields (ff14SB/OPC) and continuum pKa tools fail on buried low-dielectric catalytic triads, tetrahedral intermediate stabilization, or apo->holo folding coupling? What exact low-cost physical upgrade (e.g., GBNeck2/explicit CpHMD, GFN2-xTB/DFTB3 QM/MM transition-state barrier, polarizable force field, or alchemical/umbrella apo-holo folding dG) should we pre-build or substitute right now?
+
+Q2 (ATTACKING THE 5 DE NOVO CONCEPTS — ESPECIALLY CONCEPT 1 ALL-ALPHA AND CONCEPT 2B BETA-ALPHA U-HOOK):
+Where do our biophysical claims for Concept 1 (all-alpha covalent bundle) and Concept 2B (15-18 aa beta-strand-turn-short-alpha-helix U-Hook + ~80 aa shallow-pocket Catcher) break down? Specifically: (a) Is an all-alpha spontaneous Lys-Asx isopeptide physically DOA due to inter-helical spacing/sliding/water trapping, or is there a concrete non-canonical helical motif (e.g., coiled-coil core kink, beta-cap hybrid) that makes it viable? (b) In Concept 2B, will a 6-8 aa short helix attached to a 5-6 aa beta-strand fail to fold cooperatively, self-collapse onto the beta-strand in unbound water (k_on death trap), or clash inside tight internal loops because an alpha-helix is 10-12 A wide (wider than a beta-strand!)? (c) What stronger de novo topology or kinetic concept are we completely overlooking?
+
+Q3 (MISSING CONTROLS, SEQUENCE GAPS & CIRCULARITY IN THE 14-CONSTRUCT MATRIX):
+What critical published positive or negative controls are missing from CTL-01..CTL-14 (for example: SdyCatcher split-junction steric clash dC6 rescue, CLIPPER 9IFR intact vs K715A Tm crash, sfGFP Loop A SpyTag003 vs DogTag, or a known fast non-Spy natural CnaB split)? Also attack the risk of domain shift / circularity: if all 5 Axis-1 positives are natural CnaB/RrgA beta-sandwiches (4 of 5 are Spy/RrgA family!) while our goal is de novo non-CnaA/CnaB architectures, how could calibrating thresholds on CTL-01..CTL-14 actively mislead or overfit us when scoring Concepts 1, 2B, and 3? And how badly does falling back to intact-split 9N2X (DIP001) distort CTL-06 if sDIP01-03 SI sequences are unavailable?
+
+Q4 (SOLUBILITY & EXPRESSION PREDICTION CEILING):
+Proschel2017 3kptN looked stable in 200 ns holo MD yet was 100% insoluble in E. coli, and 76% of split-DIPS Catchers aggregated/oligomerized despite multi-state ProteinMPNN + AF2 pTM > 0.8. Which exact observables in our plan actually have predictive power for E. coli soluble monomeric yield of split mini-catchers, which ones are likely noise or redundant, and what crucial physical determinant of split-catcher expression/solubility (e.g., co-translational folding kinetics, hydrophobic patch size distribution, partial unfolding / kinetic trapping, or dye-conjugation colloidal stability) are we missing?
+
+REMINDER — MANDATORY REPLY FORMAT: Token-efficient, information-dense, strictly plain text ONLY. Concise, zero fluff, zero markdown tables/bullets/bold/headers. Use numbered plain-text sections (1., 2., 3., 4.) and compact key:value lines with 100% technical precision.

@@ -1,0 +1,22 @@
+{
+  "shard": "shard_greedy_c3a",
+  "n_tasks": 2,
+  "tasks": [
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "greedy_c3a_apo"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "greedy_c3a_apo"
+    }
+  ]
+}

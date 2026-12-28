@@ -1,0 +1,160 @@
+ROUND 2B REBUTTAL & PATCHED SPECIFICATION v2.1 — DE NOVO SPONTANEOUS COVALENT PEPTIDE-TAG / MINI-CATCHER SYSTEM
+Date: 2026-12-12
+To: Independent Fresh-Memory Carbon High Auditors (auditor-biophys and auditor-wetlab)
+From: Scientific Director (Neon High)
+
+MANDATORY OUTPUT FORMAT INSTRUCTION FOR ROUND 2C FINAL CONVERGENCE:
+Reply in a token-efficient, information-dense, strictly plain-text format. Use ZERO markdown formatting (no asterisks, no backticks, no markdown tables, no decorative headers). Start with a top line: FINAL VERDICT: AGREED | CHALLENGE_REMAINING, followed strictly by (1) confirmation of each resolved blocker, (2) any remaining blocking flaw (ONLY if genuinely lethal and quantitatively backed), and (3) sign-off on proceeding to Calibration Execution + 4-Arm Bake-Off.
+
+====================================================================
+0. EXECUTIVE DISPOSITION OF ALL 15 BLOCKING ITEMS (BIOPHYS B1-B7 + WETLAB B1-B8)
+====================================================================
+Both independent audits caught genuine biophysical, chemical, geometric, computational, and FTO errors in Blueprint v2.0. We accept 13 of 15 blockers in full with exact quantitative patches, reconcile all 4 inter-auditor tensions from first principles, and issue 3 targeted, quantitatively backed refinements on computational feasibility and relative-vs-absolute QM error cancellation. Zero blockers are ignored or hand-waved.
+
+Summary disposition map:
+- Biophys B1 + Wetlab B8 (k2 vs k_chem ladder confound; TI_ASP_4H vs 3H reference state): ACCEPTED IN FULL.
+- Biophys B2 (AM1-BCC collapse, ff19SB+OPC, paired MC_0+TI MD, drop --alpb ether/1D scans, GPU4PySCF DFT, CAVER r_min >= 1.25 A): ACCEPTED WITH COMPUTE-TIER REFINEMENT (Section 1.2).
+- Biophys B3 + Wetlab 1.4/B8 (Hu 2011 spectator-clamp ban, circular chi3, disjunctive TI reach, apo Glu-COO- lock, Catcher self-isopeptide ban): ACCEPTED IN FULL.
+- Biophys B4 + Wetlab B6 (Track 2 N0 Ser/Thr half-cap, Glu >= 5 A from N-cap, Asn+1 ban, V26F Lys clamp, Tag-Lys PTM/protease bans & NHS/PFA routing): ACCEPTED WITH RELATIVE-QM REFINEMENT + 30% -> 25% SHIFT (Section 3).
+- Biophys B5 + Wetlab B5 (Track 1 55/45-60/40 split, GS/SG basal swivels, 5-aa GRAVY <= +0.60, <=2 contiguous hydrophobes, 0 buried unsatisfied polars, beta-hairpin sub-arm, apo-Tag MD replacing pLDDT < 60): ACCEPTED IN FULL (Section 4).
+- Wetlab B1 vs Biophys 4.2 (S49C Cys electrostatics): INTER-AUDITOR TENSION RESOLVED IN FAVOR OF 0 D/E < 5.5 A + 1 Arg/His + 1 Ser/Thr + outer acidic background > 7 A + 0-Cys default SKU (Section 5.3).
+- Wetlab B2 (Backside distance 21-27 A + Rg <= 13.5 A + (GGS)2GG + 1HZH IgG1 clash check): ACCEPTED IN FULL (Section 5.2).
+- Wetlab B3 + Biophys B7/4.1 (82-92 aa floor, core-protected MPNN, -0.11 <= Q7.4/N <= -0.06, >=3 salt bridges, >=18 buried core non-polars, eps280 >= 5,500, 350 K apo MD): ACCEPTED & RECONCILED (Section 5.1).
+- Biophys B6 + Wetlab 3 (Single-seq AF3/Chai-1/Boltz-2 + split-DIPS controls + zero swap + non-cleft ipSAE < 0.20 + cleft margin + 8s OpenMM GBn2 MM-GBSA + 310 K/350 K apo MD): ACCEPTED IN FULL (Section 6.1).
+- Biophys B7 + Wetlab B4 (sp3 TI + exit-cavity conditioning across all 4 arms, L = 84-90 aa parity, symmetric core/pocket-protected MPNN, orthogonal refolding): ACCEPTED WITH SCHEMA DRY-TEST GUARD (Section 6.2).
+- Biophys 5.2 + Wetlab B7 (Drop Arch 4, PF05738, 2X9Z/PF16570; expand blacklist with Jo/In/Isopeptag/KTag/NGTag/PilTag; TM < 0.45 / Tag < 45% ID; rebalance 45/25/20/0/10): ACCEPTED IN FULL (Section 6.3).
+
+====================================================================
+1. QM/MM, TI_ASP_4H VS 3H, FORCE FIELDS, & K_CHEM VS K_D SEPARATION
+====================================================================
+1.1 Full Thermodynamic Decomposition & Strict Separation of Unimolecular k_chem vs Bimolecular k2:
+Both auditors independently proved that evaluating E_QM(TS2) - E_QM(TI) directly against bimolecular k2 across our old 6-point Lys-Asp ladder confounds binding K_d (SpyCatcher+SdyTag 1.0 M^-1 s^-1 Glu34-Asp119 rim repulsion; Spy F75V/F92A+I3Y inverse-T K_M collapse) and pH shifts (LemonTag pH 2.5 R32V pKa shift) with intrinsic chemical barrier height, and would falsely favor TI_ASP_3H (Q=-1) by hiding its +10 to +18 kcal/mol buried Q=-1 Born desolvation penalty.
+
+Patched Protocol (v2.1):
+- Apparent bimolecular activation free energy is scored via the full three-term decomposition:
+    dG_eff_dag(pH) = dG_bind(MC_rest) + dG_prot(MC_rest -> MC_0, pH) + [E_QM(TS_max) - E_QM(MC_0)].
+- Calibration Set 1A (Pure Unimolecular k_chem & MC_0 -> TI Contraction — ZERO K_d Confounds):
+    Lys-Asp: saturating Spy003 (k_chem ~ 0.2-0.5 s^-1, ~18.0-18.5 kcal/mol), saturating Spy001 (k_chem ~ 0.01 s^-1, ~20.2 kcal/mol), intact CnaB2 WT vs D556N (slow 24 h) vs E516Q (0%).
+    Lys-Asn: intact Spy0128 Site B (Step-2 14.7 kcal/mol) vs locked Site A (31.4 kcal/mol, Hu 2011), intact FctB-iso V26 (0%) vs V26F (100%, 48 h), saturating DogTag/DogCatcher, and split-DIPS RT-stalled pairs (~24.4 kcal/mol).
+    Pure QM barrier [E_QM(TS_max) - E_QM(MC_0)] is calibrated STRICTLY on Set 1A.
+- Calibration Set 1B (Full Bimolecular k2 = k_chem / K_M & pH Composite Ladder):
+    Spy003, Spy002, Spy001, Lemon (pH 2.5 vs 7.5), Sdy DANG short, SpyCatcher+SdyTag (1.0 M^-1 s^-1), Spy F75V/F92A+I3Y, Dog, R2.
+    Ranked ONLY by the composite sum dG_bind (MM-GBSA/PBSA + interfacial electrostatics) + dG_prot(pH) (PROPKA/APBS continuum cycle on MC snapshots) + dG_chem.
+- TI_ASP_4H (Q=0) vs TI_ASP_3H (Q=-1) Resolution:
+    We adopt TI_ASP_4H (Q=0, Hagan 2010 neutral triad) as our physical primary pathway for Lys-Asp (consistent with Spy pH 5-6 optimum, pH 9 drop, Lemon pH 2.5 activity, and our 4mli_holo electrostriction data). We still run the 4H vs 3H diagnostic on 4mli_holo and Spy003, judged strictly by full dG_prot(pH) + [E_QM(TS_max) - E_QM(MC_0)] plus crystal hydration/heavy-atom fidelity against 4MLI — never raw E_TS2 - E_TI.
+
+1.2 Force Fields, TI Parameterization, Paired MC_0 + TI MD, & GPU4PySCF Feasibility on work (A100 80GB):
+We accept every physical critique in Biophys B2 and confirm exact compute feasibility against our verified hardware inventory on work (NVIDIA A100-SXM4-80GB, CUDA 12.80 driver, 14 TB free, OpenMM 8.6.1 with amber19/OPC XMLs already installed, xtb 6.5.1 already installed):
+- Force Field & TI Charges: Upgrade MD to AMBER ff19SB + OPC 4-point water (already present on work and cloud). Drop antechamber AM1-BCC on geminal sp3 zwitterions. Derive TI_ASP_4H and TI_ASN_5H partial charges via constrained multi-conformer DFT/PCM(epsilon=4) optimization + IPolQ (vacuum/PCM-4 ESP average for ff19SB+OPC) using PySCF/GPU4PySCF on capped TI fragments (r_CN fixed at 1.52 A).
+- Paired MC_0 + TI MD (20 ns x 2 replicates each): Eliminate the covalent-spring blind spot by pairing neutral non-covalent MC_0 MD (Lys0 + Asx + Glu-COOH) with covalent TI MD. Require natural MC_0 approach P(d_CN <= 3.6 A AND 90 <= theta_BD <= 125 deg) >= 0.05 (or umbrella contraction work W(3.8 -> 2.0 A) <= 6.0 kcal/mol) AND backbone RMSD(MC_0 vs TI) <= 0.8 A.
+- Exit-Channel Clearance Gate (MD): Compute CAVER / Voronoi bottleneck radius from Asx leaving O/N to bulk solvent across TI MD; require exit bottleneck r_min >= 1.25 A OR adjacent buried H2O/NH3 cavity >= 35 A^3.
+- Drop --alpb ether & 1D Scans; Install GPU4PySCF on work:
+    Install pyscf + gpu4pyscf-cuda12x + geometric + propka in a clean isolated conda env (qm_dft) on work (native CUDA 12.8 compatibility).
+    Run QM/MM on an 85-105 atom QM zone (frozen C-alpha/C-beta link boundary + flat-bottom r <= 4.2 A wall on <= 3 internal channel waters preserving Hagan's 3-water TS2 wire) embedded in Gaussian-blurred MM protein point charges within 14 A (--pcem in xtb; pyscf.qmmm.mm_charge in GPU4PySCF; ZERO --alpb).
+- Targeted Refinement on GFN2-xTB Zwitterion Stability & Throughput:
+    Because GFN2-xTB destabilizes charge-separated zwitterions in low dielectric (Biophys B2), we anchor climbing-image NEB / 2D composite-coordinate PES (coupling r(C-X_leave) with antisymmetric proton-transfer coordinate q_PT, eliminating 8-18 kcal/mol proton-lag cliffs) through the true neutral 4H/5H gem-diol / 1,1-diaminoalkanol minimum (verified in Hagan 2010 and Hu 2011), and refine TS2 geometries at GPU4PySCF wB97X-D3BJ/def2-SVP on calibration controls and top finalists before wB97X-D3BJ/def2-TZVP + MM-embedding single-point energies (~25-45 s/frame on A100 80GB).
+    To keep compute disciplined without sacrificing rigor, we run 10 cluster-medoid TI snapshots (trimmed-mean / soft-min averaging) on all Set 1A calibration controls and final Phase-1 gene-order candidates (~10 min/design on A100), and 5 medoid snapshots during Tier-B2 triage of top 15-25 bake-off designs (~5 min/design).
+
+====================================================================
+2. HU 2011 GLU GATE & INTRAMOLECULAR SELF-ISOPEPTIDE LOCK BAN
+====================================================================
+We accept Biophys B3 and Wetlab 1.3-1.4 in full, replacing our flawed MC H-bond(Glu, Asx) window and linear std(chi3) metric with four clean gates:
+1. Spectator-Clamp Ban (MC_0 & TI MD): mean_HB(Glu_OE1/OE2 <-> non-triad atoms) <= 1.0 AND zero persistent (>80% occupancy) two-point spectator H-bonds (directly capturing Hu 2011 Site A Asn168 lock without rejecting cyclic Hagan Glu-COOH/Asp-COOH relays).
+2. Disjunctive TI Shuttle Reach: Pass if EITHER simultaneous dual-bridge P[min_OE d(OE, Lys_NZ) <= 3.3 A AND min_OE d(OE, leave_O/N) <= 3.3 A] >= 0.20 OR sequential two-state toggle (each state >= 0.25 occupancy with >= 3 transitions per 20 ns TI MD). Circular chi3 dispersion (sigma_circ = sqrt(-2 ln |mean(exp(i*chi3))|), fixing +-180 deg wrap aliasing) is logged strictly as a diagnostic, never penalizing pre-organized dual-bridge triads.
+3. Apo pH 7.4 Anionic Glu-COO- Lock Gate: In 310 K apo pH 7.4 MD (anionic Glu-COO-), require P(Glu_OE ... helix_N1..N3 < 3.5 A) < 0.15 (Track 2) and zero persistent non-triad salt-bridge locks pulling Glu out of the cleft.
+4. Intramolecular Self-Isopeptide Inactivation Ban (Spy002 GAMVDT Guard, Wetlab B8/1.3): Hard-ban Lys (Track 2) and Asp/Tag-mimics (Track 1) from Catcher residues 1-6, (N-5)-N, and all protease scars (express as scarless His6-SUMO Ulp1-cleaved); require min d(any non-triad Catcher Lys_NZ or N-term alpha-N [Track 2] / Asp_CG [Track 1], catalytic triad) >= 14.0 A across 50 ns apo MD.
+
+====================================================================
+3. TRACK 2 (LYS-ASN RADIAL-SPINE HELIX-N-CAP): PATCHES, PUSHBACK & REBALANCE
+====================================================================
+Both auditors uncovered severe apo and wet-lab liabilities in Track 2 (Glu parasitic N-capping exploding dG_inv, apo N1-N3 water-trapping/fraying, apo Catcher-Asn self-deamidation, Tag-Lys 4-chi rotamer entropy, and Tag-Lys NHS/PFA/CHO-glycation/protease/SUMO liabilities).
+
+Accepted Mandatory Track-2 Patches (v2.1):
+1. Neutral N0 Ser/Thr Half-Cap: Require Ser or Thr at N0/N-cap intramolecularly H-bonding N2/N3 in both apo and holo, leaving ONLY N1 + helix macrodipole focused cleanly onto Catcher-Asn OD1.
+2. Glu Electrostatic Separation: Enforce d(Glu_OE1/OE2, N1..N3_N) >= 5.0 A in design and P(Glu_OE ... N1..N3_N < 3.5 A) < 0.15 in 310 K apo pH 7.4 MD.
+3. Anti-Self-Deamidation Structural & Sequence Locks: Lock Catcher-Asn backbone psi in extended beta (+120 to +170 deg, keeping d(Asn+1_N, Asn_CG) >= 3.9 A to block succinimide formation); strictly ban G/S/A/T/H/D at Catcher position Asn+1 (require V/I/L); require apo MD open-switch separation d(Glu_OE, Asn_CG) >= 4.5 A and catalytic water-bridge occupancy P(H2O bridging Glu_OE <= 3.2 A AND Asn_CG <= 3.5 A at BD 90-125 deg) < 0.02; verify < 2% +0.984 Da intact LC-MS deamidation after 7 days at 37 C in Stage W1.
+4. V26F-Style Tag-Lys Entropy Clamp: Enforce a 3.7-4.3 A hydrophobic corridor clamping Tag-Lys C-beta..C-epsilon (>= 70% single extended rotamer in MC_0 MD), keeping aromatics strictly buried or on Tag +2 (0 exposed Catcher rim W/F).
+5. Tag-Lys PTM/Protease Hygiene & Application Scope: Hard-ban [I/V/L/F/Y]-K-X-[E/D] (SUMO), K-G / G-K, His/Asp/Lys at i+-1 of Tag-Lys (Amadori glycation catalysts), and ALL Arg or secondary Lys across the entire Track 2 Tag (strictly 1 unique Lys, 0 Arg). Explicitly route NHS-ester/aldehyde/PFA fixation and live intracellular/cytosolic labeling to Track 1 (Lys-Asp), positioning Track 2 for high-pH (7-9), deamidation-free Tag, and extracellular/non-amine-fixed labeling.
+
+Respectful Quantitative Pushback on Absolute Apo Hydrolysis QM/MM Gate (Biophys B4):
+We accept the risk of apo Catcher-Asn self-deamidation and enforce every structural/MD/LC-MS guard above, EXCEPT we push back against hard-gating designs on an absolute open-cleft apo water-attack QM/MM barrier >= 26.5 kcal/mol (t1/2 >= 35 d). In an open 55.5 M aqueous apo cleft, bulk water reorganization entropy and continuum/cluster boundary errors introduce +-3 to +-5 kcal/mol absolute noise — larger than the 2.0 kcal/mol window separating t1/2 = 35 d (26.5 kcal/mol) from t1/2 = 1.2 d (24.5 kcal/mol). Moreover, in open apo buffer at pH 7.4, solvated Glu-COO- (pKa ~ 4.2) faces a +15.7 kcal/mol pre-equilibrium penalty to deprotonate H2O (pKa 15.7), explaining why open-cleft DogCatcher and R2Catcher are stable for weeks at RT/37 C.
+Patch: Keep the deterministic geometric/sequence locks (psi +120..+170 deg, Asn+1 in {V,I,L}, N0 Ser/Thr) and apo MD water-bridge occupancy (< 0.02) as HARD gates, run a RELATIVE apo hydrolysis QM/MM sanity check calibrated directly against DogCatcher apo (requiring ddE_hydrol = dE_hydrol(design) - dE_hydrol(DogCatcher_apo) >= -1.0 kcal/mol, where open-solvent boundary errors cancel!) on the top ~10 Track 2 finalists, and let the 7-day 37 C +0.984 Da LC-MS assay serve as the definitive wet-lab gate.
+
+Portfolio Rebalance Justification (Track 2: 30% -> 25%; Track 1: 35% -> 45%):
+Because Track 1 (Lys-Asp) is genuinely universal across NHS/PFA, cytosolic, mammalian, and enzymatic uses without Track 2's 5 extra structural/PTM constraints, shifting Track 2 slightly from 30% to 25% (10 wet-lab constructs) while expanding Track 1 to 45% (18 constructs, split across 1A beta-PPII and 1B beta-hairpin) maximizes Phase-1 hit probability under our Wet-Lab Success Over Daydreaming mandate while preserving a full Track-2 high-pH/deamidation-immune shot on goal.
+
+====================================================================
+4. TRACK 1 (6+2+6 U-LATCH): ENTHALPY, BLOCK-GRAVY, SWIVELS & BETA-HAIRPIN SUB-ARM
+====================================================================
+We accept BOTH Biophys B5 and Wetlab B5 in full:
+1. Balanced Arm 1 / Arm 2 Enthalpy (55/45 to 60/40): Drop the physically impossible 80/20 Arm-1 rule. Require 0 buried unsatisfied polar backbone NH/CO atoms on Arm 2 in holo MD, satisfied either via >= 3 intermolecular Catcher Asn/Gln/Asp H-bond cradle contacts (Arch 1A) or 4 cross-strand internal beta-hairpin H-bonds (Arch 1B).
+2. Unconstrained Basal Swivel Hinges (Tight-Loop Clearance): Enforce explicit GS/SG swivel hinges at pos 1-2 and 13-14 (or 1-3 and 14-16 in 16-aa tags; 0 Catcher contacts, unconstrained phi/psi), pinning the inner latch base d(CA_3, CA_12) = 4.5-5.5 A so outer termini span d(N,C) = 3.5-6.5 A effortlessly with zero tensile shear on 3.8 A HaloTag7SS D139-E140 or 4.2-5.2 A IgG CH1/CH2 turns.
+3. Block-Hydrophobicity Ban (Anti-DnaK / DegP / CHO BiP): Keep whole-Tag GRAVY <= -0.4 AND add strict sliding-window caps: max 5-aa window GRAVY <= +0.60 AND <= 2 contiguous {V,I,L,F,Y,M} anywhere in the Tag.
+4. Co-Test Apical 6+2+6 Beta-Hairpin Sub-Arm (Arch 1B) Alongside Beta-PPII (Arch 1A): Split Arch 1's 45% share evenly: 22.5% Arch 1A (beta-PPII, allowing up to 2 non-aromatic trans-Prolines strictly in turn + Arm-2 PPII while keeping 0 Y/F/W-P, PP, DP to limit cis-Pro slow phases) and 22.5% Arch 1B (apical 6+2+6 beta-hairpin, <= 1 Pro, 4 internal H-bonds self-satisfying backbone polars and narrowing the stalk to 4.5-5.2 A).
+5. Replace Noisy 14-mer pLDDT < 60 with Explicit-Water Apo-Tag MD: Run 50 ns explicit-water 310 K apo-Tag monomer + apo-Tag-2x dimer MD (~10 min/tag on RTX 4090). Require zero intermolecular beta-sheet aggregation in apo-Tag-2x, intra-Tag hydrophobic collapse occupancy < 20%, and open monomer Rg >= 9.0 A for Arch 1A (or clean non-aggregating monomer hairpin for Arch 1B).
+
+====================================================================
+5. FOLD FLOOR (82-92 AA), EXIT GEOMETRY (21-27 A + 1HZH), & S49C CYS RESOLUTION
+====================================================================
+5.1 Fold Size Floor & Apo Thermal Stability (Reconciling Wetlab B3 & Biophys B7/4.1):
+Our locked project hierarchy is Solubility & High-Yield Monomeric Expression > Compact Catcher Size. Wetlab B3 correctly showed that a 78-82 aa split Catcher minus a 14-16 aa Tag leaves only ~58-62 aa for the autonomous apo core and risks 0 Trp / eps280 < 3,000 M^-1 cm^-1.
+Patched Fold-Floor Specification (v2.1):
+- Primary Catcher length window: 82-92 aa (~9.0-10.1 kDa, still 24-34 aa smaller than 116-aa SpyCatcher and matching 84-aa dN1dC2 / 90-aa 2X9Z), capping aggressive 78-81 aa ultra-mini shots at <= 15% of the final order (ONLY if they pass every apo stability gate).
+- Core-Protected Resurfacing: Restrict SolubleMPNN and the 0-W/F rule strictly to apo solvent-exposed residues (apo rASA >= 0.15). Design buried apo core (rASA < 0.05) and 4.5 A catalytic pocket with ProteinMPNN / LigandMPNN, enforcing >= 18 buried non-polar apo core residues (rASA < 0.10), apo core packstat >= 0.70, and >= 1 buried backside core Trp (rASA < 0.10, > 12 A from cleft rim) OR >= 3 Tyr so epsilon_280 >= 5,500 M^-1 cm^-1 (accurate A280 & label-free nanoDSF).
+- Bounded Acidic Supercharging: Bound net charge strictly within -0.11 <= Q7.4/N <= -0.06 (pI 4.5-5.2, NEVER <= -0.13) stapled by >= 3 backside intra-SSE salt bridges (<= 4.0 A, > 15 A from triad).
+- Thermal-Stress Apo Stability Gate: Because FoldX/PyRosetta are not installed on work while C++ Rosetta 2021.16 CLI (/opt/soft/rosetta) and OpenMM 8.6.1 are installed, we score apo folding energy via Rosetta ref2015 score_jd2/relax per-residue score (benchmarked >= 84-aa Spy001 dN1dC2) PLUS mandatory 20 ns 350 K (77 C) thermal-stress apo MD (core CA-RMSD <= 2.2-2.5 A, >= 85% native SS retained).
+
+5.2 Backside Exit Geometry (21-27 A + (GGS)2GG + 1HZH IgG1 Clash Check — Wetlab B2):
+Wetlab B2 caught a true Euclidean geometry contradiction (d >= 30-38 A is impossible on a globular Rg <= 13.5 A domain without extruding an unpacked dnIPB-3-like tail).
+Patched Exit-Geometry Gate (v2.1):
+- Require d(triad -> cargo_terminus_CA) = 21-27 A, globular compactness Rg <= 13.5 A, and backside cone angle theta >= 135 deg.
+- Standardize genetic GFP/cargo fusions on an 8-aa (GGS)2GG (or 9-aa GSAGSAAGS) spacer (replacing 3-aa GSG).
+- Replace flat half-space screening with explicit 3D rigid-body clash verification of Catcher-(GGS)2GG-sfGFP docked onto full-length glycosylated human IgG1 (PDB 1HZH, preserving Asn297 glycan & CH2-CH3 FcRn site) at CH1, CH2, HC C-term, and LC C-term, plus HaloTag7SS D139-E140 and sfGFP Loop A.
+
+5.3 Resolving the Inter-Auditor Tension on S49C Backside Cys Electrostatics (Wetlab B1 vs Biophys 4.2):
+Both auditors caught our v2.0 error (>= 2 D/E within 7 A raises Cys pKa to 9.1-9.8, kills poly-sulfonated maleimide rate 5-50x, and blocks OH- thiosuccinimide hydrolysis). Between Wetlab's fix (0 D/E < 5.5 A + 1 Arg/His at 5.5-7.0 A + >= 1 Ser/Thr < 6 A) and Biophys's fix (1 K/R/H + 1-2 D/E within 5.5-7.5 A), first-principles electrostatics resolves the tension cleanly in favor of a radial shell combining both:
+1. Ban Lys within 7.0 A of Cys-SG (Wetlab is right: primary Lys-NH2 competes with Cys for maleimide and drives intramolecular ring cross-linking; Arg/His carries zero primary amine).
+2. Enforce 0 D/E within 5.5 A of Cys-SG + 1 Arg or His at 5.5-7.0 A + >= 1 Ser/Thr within 6.0 A, surrounded naturally by the Catcher's acidic outer surface (D/E at 7.0-11.0 A). Putting D/E inside < 5.5 A on an already pI 4.8 protein neutralizes the +1e field needed to depress Cys pKa to 7.6-8.0 and stabilize the anionic tetrahedral OH- intermediate of permanent +18 Da thiosuccinimide ring hydrolysis; placing Arg/His + Ser/Thr in the 5.5-7.0 A inner shell with acidic surface residues > 7.0 A achieves BOTH fast pH 6.8-7.0 selective poly-sulfonated dye labeling + serum-stable ring hydrolysis (Wetlab) AND zero sticky cationic surface patch (Biophys).
+3. Keep all geometric S49C checks (theta >= 115 deg, d >= 16 A, rASA >= 0.45, radial CA->CB dot >= +0.60, >= 2 SSEs from triad, 0 core pores < 5.0 A), ship ALL 40 Phase-1 base Catchers as 0-Cys, mutate single-Cys ONLY into Stage-W2 winners, and execute the TCEP-free SEC-desalt + pH 8.2 4 h +18 Da hydrolysis SOP verified by LC-MS.
+
+====================================================================
+6. MONOMERICITY CALIBRATION, 4-ARM SP3 TI BAKE-OFF, FTO REBALANCE & PHASE-1 PLAN
+====================================================================
+6.1 Unified 4-Step Monomericity Calibration & Gating (Biophys B6 + Wetlab 3):
+- Step 0 (Matched Single-Sequence Controls): Benchmark all 18 controls + trimmed 84-aa Spy001 dN1dC2 + 4 published split-DIPS sequences from Milles & Baker 2026 SI (2 monodisperse RT-stalled + 2 homodimer/aggregated) in strict single-sequence, template-free mode (unpairedMsa="", pairedMsa="", templates=[]) across AF3 (3 seeds x 5 samples), Chai-1, and Boltz-2.
+- Gate M-A (Zero 3D Domain Swapping — Hard Kill): Across ALL apo2x/apo3x samples, require Rg(protomer_in_apo2x)/Rg(apo1x) <= 1.10, Q_intra >= 0.85, intra-protomer CA-RMSD <= 1.8 A, and zero terminal 8-aa cleft insertion (d_cat_self >= 6.0 A).
+- Gate M-B (Zero Non-Cleft Dimerization): Partition apo2x contacts into cleft (<= 5 A from Tag in holo) vs non-cleft outer surface; require template-free AF3 ipSAE_noncleft < 0.20 and PAE_min_noncleft > 10 A.
+- Gate M-C (Cleft Margin + 8-Second OpenMM MM-GBSA Rescoring): Require ipSAE(holo) - ipSAE(apo2x_cleft) >= ROC midpoint calibrated on single-seq 84-aa dN1dC2/Dog vs R2/split-DIPS (expected +0.18 to +0.25) AND consensus ipTM(holo) - ipTM(apo2x) >= +0.12 (our Boltz-2 controls already show Dog +0.1465 vs R2 +0.0418). Re-score the worst-case rigid apo2x pose in OpenMM ff19SB + GBn2 (0.15 M salt, < 8 s/design): require MM-GBSA dG_dimer less favorable than R2/split-DIPS controls, interface nonpolar SASA fraction < 0.55, and >= 2 interfacial Asp/Glu--Asp/Glu clashes (< 6.0 A) across the docked cleft.
+- Gate M-D (310 K 50 ns + 350 K 20 ns Apo1x MD): Run 50 ns apo1x MD at 310 K (37 C expression temp): require hyd_SASA/res <= 14.0 A^2 (4mli_apo 13.4 vs r2_apo 16.3), max dynamic SAP / contiguous hydrophobic patch <= 450 A^2, and cleft_CA_RMSF_max <= 2.8 A (4mli_apo 2.47 vs r2_apo 4.52), plus 350 K 20 ns thermal survival.
+
+6.2 Symmetric 4-Arm sp3 TI Generative Bake-Off (Fixing All 3 Confounds):
+- ZERO sp2 product conditioning anywhere: Condition ALL 4 arms on the non-eliminated tetrahedral sp3 TI geometry (d(NZ-CG) = 1.52 A, retaining oxyanion OD1 at its Catcher backbone-NH donor AND leaving-group OD2H/ND2H2 aimed at an explicit excluded-volume exit-cavity dummy atom/water, with Glu bridging NZ and OD2/ND2). Refinement: before launch, run a 5-min BoltzGen v0.3.2 schema dry-test; if BoltzGen YAML cannot encode a two-chain covalent sp3 adduct cleanly, condition BoltzGen arms on non-covalent sp3-TS1 restraints (d(NZ-CG) = 2.7-3.0 A, BD = 100-115 deg, plus an explicit non-covalent exit-cavity dummy atom) — NEVER the 1.33 A dehydrated sp2 product. Remove all covalent/TS1 constraints at validation.
+- Identical Length & Core/Pocket-Protected 2x2 Factorial (L = 84-90 aa across all 4 arms, 100 backbones x 8 seqs = 800/arm):
+    Arm 1: BoltzGen + BoltzIF (4.5 A pocket + apo core rASA < 0.05) / SolubleMPNN (outer surface rASA >= 0.15, acidic bias, 0 rim W/F).
+    Arm 2: BoltzGen + LigandMPNN (4.5 A pocket with TI ligand context + apo core) / SolubleMPNN (outer surface).
+    Arm 3: RFD4-Proteina + ProteinMPNN (4.5 A pocket + apo core) / SolubleMPNN (outer surface).
+    Arm 4: RFD4-Proteina + LigandMPNN (4.5 A pocket with TI ligand context + apo core) / SolubleMPNN (outer surface).
+- Strictly Orthogonal Gate-2 Refolding: Score ALL 4 arms blindly on template-free single-seq AF3 (ipSAE) + Chai-1 + ESMFold (requiring holo CA-RMSD <= 1.5 A and d_cat <= 3.5 A in >= 2 predictors independent of the generator), holding Boltz-2 solely as a diagnostic cross-check.
+
+6.3 FTO Hardening & Final Portfolio Split (45 / 25 / 20 / 0 / 10):
+- Eliminated: Architecture 4 (0%, UW split-DIPS structural-genus collision + 76% aggregation), PF05738 (CnaB), PF16570 / 2X9Z (S. pneumoniae RrgB D3 in WO2025/242766 orbit), PF17210 (S. aureus SdrD_B excluded for caution), and A-ENA (0% in Phase 1).
+- Expanded Automated FTO Blacklist: Spy001-003/Lemon/SpyLock, Snoop/SnoopJr/SnoopLigase, Dog/R2, Sdy, Silk (8BDW/WO2024/231728), Jo/In & Isopeptag (Spy0128/PF02604), KTag/SpyLigase, NGTag/NGCatcher (WO2025/242766), PilTag/Cpe0147, and all Baker DIPS/split-DIPS (9N2X-9NMZ + SI).
+- Hard Automated Gate-1 FTO Thresholds:
+    Catcher: global ID < 25%, max exact/BLOSUM-positive window < 8 aa, Foldseek/TM-align TM-score < 0.45 (hard kill >= 0.50) vs 4MLI, 2WW8, 7A02, 2X5P, 8BDW, and 9N2X-9NMZ.
+    Tag: global Needleman-Wunsch ID < 45% AND max 10-aa sliding-window ID < 50% across all blacklisted tags.
+- Final Rebalanced Portfolio (40 experimental 0-Cys designs + 4 golden controls = 44 constructs, AA-only gene synthesis):
+    45% Arch 1 (18 designs: 9 Arch 1A beta-PPII + 9 Arch 1B apical beta-hairpin; 82-92 aa, 6+2+6 Lys-Asp, 55/45 split, GS/SG swivels).
+    25% Arch 2 (10 designs: 82-92 aa Radial-Spine Helix-N-Cap Lys-Asn, N0 Ser/Thr, Glu >= 5 A, Asn+1 in {V,I,L}, V26F Lys clamp).
+    20% Arch 3 (8 designs: 80-88 aa open-saddle alpha/beta roll + 11-14 aa linear/bulged Tag, (GGS)3 N/C & wide-loop backup).
+    10% Natural-Split Insurance (4 designs: strictly non-streptococcal Gram-negative/archaeal PF01345 CLIPPER, PF24346 CLIPPER_2, PF19407 DUF5979, core-protected SolubleMPNN).
+    4 Golden Controls: 84-aa Spy001 dN1dC2, Spy003, DogCatcher, AND 1 published RT-stalled split-DIPS control.
+
+6.4 Unified 3-Stage Phase-1 Wet-Lab Funnel (Combining Both Auditors):
+- Stage W1 (Week 1 — Autonomous Apo Viability): Scarless His6-SUMO (Ulp1) + parallel unfused His6-3C 37 C expression; pass > 50 mg/L, SEC at 100 uM & 1.0 mM (3 kDa MWCO) >= 95% monomer / < 2% void, nanoDSF apo Tm >= 50 C (flag 48-50 C), apo ESI-LC-MS 0% -17/-18 Da self-lock, plus 7-day 37 C intact LC-MS (< 2% +0.984 Da Asn->Asp deamidation on Track 2).
+- Stage W2 (Week 2 — Two-Concentration K_M vs k_chem Deconvolution Across N/C/Internal Loops): React W1 survivors at BOTH 1 uM:1 uM AND 50 uM:50 uM (pH 7.0-7.2 PBS, 25 C; timepoints 1, 5, 15, 60 min, 24 h; plus pH 6.0 & 8.5 checks) against Tag-MBP (N-term), sfGFP-Tag (C-term), HaloTag7SS(D139-Tag-E140) (3.8 A helix, verifying soluble expression + chloroalkane activity), and sfGFP Loop A. Boil 10 min 98 C in 2% SDS + 6 M urea + 20 mM DTT; confirm -18.015 Da / -17.031 Da by ESI-LC-MS + 0% shift on Asx->Ala null Tag. Pass floor: k2 >= 2.0e3 M^-1 s^-1 (N/C) AND >= 500 M^-1 s^-1 inside HaloTag7SS.
+- Stage W3 (Weeks 3-4 — Single-Cys Serum Stability & ExpiCHO IgG1 on Top 4-6 Winners): Introduce Arg/His + Ser/Thr (0 D/E < 5.5 A) backside single-Cys and (GGS)2GG-sfGFP ONLY into W2 winners; verify TCEP-free AF647-maleimide DOL 0.95-1.00, pH 8.2 4 h +18 Da hydrolysis, < 2% 7-day 37 C human serum/BSA dye transfer, < 15% k2 delta; verify ExpiCHO Trastuzumab IgG1 (HC/LC C-term, CH1, CH2/CH3) >= 80% WT titer, >= 95% intact CE-SDS, 0% glycation/N-glycan by LC-MS, unaltered HER2 + FcRn BLI, and 2:1 monodisperse SEC-MALS.
+
+====================================================================
+7. FINAL CONVERGENCE QUESTION FOR BOTH AUDITORS
+====================================================================
+Does Patched Specification v2.1 cleanly resolve every blocking concern you raised — specifically: (1) Set 1A unimolecular k_chem vs Set 1B full k2 calibration + GPU4PySCF DFT/MM + CAVER exit channel, (2) Hu 2011 spectator-clamp/disjunctive-reach + self-isopeptide ban, (3) Track 2 N0 Ser/Thr + relative DogCatcher-calibrated apo hydrolysis + 25% allocation, (4) Track 1 55/45 split + GS/SG swivels + 5-aa GRAVY <= +0.60 + beta-hairpin sub-arm + apo-Tag MD, (5) 82-92 aa floor + 21-27 A exit + 1HZH clash check + 0 D/E < 5.5 A Arg/His+Ser/Thr S49C shell, and (6) matched single-seq monomericity + OpenMM GBn2 + 4-arm sp3 TI bake-off + hardened 45/25/20/0/10 FTO portfolio? Reply strictly with FINAL VERDICT: AGREED or CHALLENGE_REMAINING.

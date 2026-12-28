@@ -1,0 +1,172 @@
+EXTERNAL ADVERSARIAL AUDIT BRIEF — EMPIRICAL 3-WAY CALIBRATION OF STRUCTURE PREDICTORS, IMPLICIT-SOLVENT DIMER SCORING, AND NEUTRAL-TRIAD MOLECULAR DYNAMICS FOR SPONTANEOUS COVALENT PEPTIDE-TAG / CATCHER PROTEIN DESIGN
+Date: 2026-12-12 (UTC)
+Target Auditor: Fresh-memory senior biophysical / computational protein-design referee (zero prior project context assumed)
+
+MANDATORY REPLY FORMAT INSTRUCTION:
+Reply in a token-efficient, information-dense, strictly plain-text format. Use zero markdown formatting (no bold, no italics, no headers with #, no markdown tables, no code fences, no bullet decorations), zero pleasantries, and zero filler while preserving 100% quantitative and biophysical precision. End with a single line starting with VERDICT: AGREED or VERDICT: REVISE followed by numbered concrete amendments.
+
+================================================================================
+1. BIOLOGICAL GOAL AND DESIGN CONSTRAINTS
+================================================================================
+We are designing a patent-free, de novo spontaneous covalent linear mini-tag (14-16 aa) plus a single universal compact Catcher protein (target 82-92 aa, ~9-10 kDa; well below full-length SpyCatcher ~12.3 kDa) that forms a spontaneous intramolecular-like isopeptide bond (Lys-Asp or Lys-Asn, catalyzed by a buried Glu general acid/base without external enzyme or cofactor) at pH 7.0-7.4 and 25 C across N-terminal, C-terminal, and tight internal protein loop insertions (specifically HaloTag7SS D139-E140 and sfGFP Loop A) without perturbing host enzyme activity or antibody binding.
+
+Strict optimization priority order:
+1) Solubility and high-yield monomeric expression (>50 mg/L in E. coli, >=95% monomer at 1 mM, Tm >= 50 C) > 2) Compact Catcher size (82-92 aa), with 3) RT spontaneous covalent reactivity (k2 >= 2.0e3 M^-1 s^-1 on N/C-termini and >= 500 M^-1 s^-1 inside HaloTag7SS loop) treated as a Pass/Fail threshold gate.
+90% of our wet-lab portfolio will be de novo proteins (zero natural evolutionary MSA, N_eff = 1); 10% will be non-streptococcal natural split-protein backups.
+
+Before generating 3,200 de novo candidates, we benchmarked three structure predictors (AlphaFold 3, Boltz-2, Chai-1), implicit-solvent GBn2 MM-GBSA (0.15 M salt, Amber ff19SB) on homodimer apo2x models, PROPKA 3.5.1, and Amber19 ff19SB+OPC explicit-water molecular dynamics (neutral 4H triad per Hagan 2010 vs standard charged triad) on 18 experimentally characterized covalent peptide-tag/Catcher controls.
+
+================================================================================
+2. EXPERIMENTAL METHODOLOGY AND MSA-MODE ACCOUNTING (149 PREDICTIONS TOTAL)
+================================================================================
+- AlphaFold 3 (AF3): 53 jobs x 10 samples (2 seeds x 5 samples = 530 models). Template-free. 48 jobs ran with MSA (18 Axis-1 holo, 11 Axis-2 apo1x, 11 Axis-2 apo2x, 8 Axis-3 intact host-loop insertions); 5 jobs ran strict single-sequence (unpairedMsa="", pairedMsa="", templates=[]) on Axis-2 apo2x (dog, r2, sdy_dC6, sdy_long, spy001_dN1dC2).
+- Boltz-2 (patched v2): 63 jobs x 5 diffusion samples (315 models). Template-free with MSA across Axes 1, 2, 3. Note: Boltz-2 PAE export was not enabled in this run, so ipSAE is NaN for Boltz-2; ipTM, pTM, complex_pLDDT, triad distances, Rg_ratio, and GBn2 MM-GBSA were all measured.
+- Chai-1: 33 jobs x 5 samples (165 models). Strictly offline single-sequence mode (ESM2 embeddings only, zero MSA, zero templates) across 13 Axis-1 holo, 9 Axis-2 apo1x, 7 Axis-2 apo2x, 4 Axis-3 loop.
+- Known Gap Flagged Upfront: AF3 single-sequence holo/loop controls and 4 published de novo split-DIPS controls (2 monodisperse RT-stalled vs 2 homodimer/aggregated) have not yet been run. Also, the Axis-3 sfGFP_LoopA host_core_rmsd_A script has a residue-offset bug producing ~8.06 A identically across all 4 sfGFP models (HaloTag7SS host RMSD is unaffected).
+
+================================================================================
+3. COMPLETE MEASURED DATA — AXIS 1 (HOLO BINDING, TRIAD GEOMETRY, PROPKA)
+================================================================================
+Summary AUROC & Spearman (Common n=13 / n=12 binding / n=9 k2; All available n=18 / n=14 / n=11 AF3, n=10 Boltz-2):
+Metric                           AF3_c13  B2_c13  C1_c13 | AF3_all  B2_all
+Activity AUROC (ipTM)             0.7976  0.5476  0.7857 |  0.8148  0.6296
+Activity AUROC (ipSAE)            0.6905     NaN  0.8333 |  0.8025     NaN
+Activity AUROC (-d_lys_asx)       0.6667  0.6571  0.8333 |  0.6667  0.6667
+Binding AUROC (ipTM)              0.7571  0.6000  0.8286 |  0.8000  0.6444
+Binding AUROC (ipSAE)             0.6286     NaN  0.8571 |  0.6889     NaN
+Spearman log10(k2) vs ipTM        0.2092  0.2678  0.2678 |  0.1279  0.1155
+Spearman log10(k2) vs ipSAE      -0.0921     NaN  0.3598 | -0.0364     NaN
+Spearman log10(k2) vs -d_lys_asx  0.3515  0.6611  0.4603 |  0.3417  0.5957
+
+Per-Control Axis 1 Table (dKA = distance Lys_NZ to Asx_CG in Angstroms; PROPKA on best AF3 holo model):
+control_id                  chem  gt  k2(M-1s-1)  AF3_ipTM AF3_ipSAE AF3_dKA  B2_ipTM B2_dKA  C1_ipTM C1_ipSAE C1_dKA  PROPKA_Lys/Glu/Asp
+ctl_lemon                   K-D   1   600000      0.840    0.751     2.65     0.947   2.87    0.730   0.795    2.67    9.87 / 7.33 / 3.57
+ctl_spy003                  K-D   1   550000      0.800    0.701     2.60     0.948   3.20    0.267   0.022   17.35    9.79 / 7.80 / 4.09
+ctl_spy001                  K-D   1   1550        0.830    0.749     2.66     0.939   2.29    0.713   0.736    2.63    9.83 / 7.79 / 3.85
+ctl_spy001_dN1dC2 (84aa)    K-D   1   1550        0.900    0.887     2.74     0.908   2.45    0.857   0.827    2.62   10.00 / 7.28 / 3.70
+ctl_dog                     K-N   1   760         0.890    0.807     2.77     0.953   3.56    0.819   0.798    2.98    7.29 / 6.95 / NA
+ctl_snoop                   K-N   1   qual+       0.900    0.869     2.93     0.974   3.99    0.863   0.854    3.26    7.60 / 3.78 / NA
+ctl_snoopjr_snoopc          K-N   1   qual+       0.900    0.872     2.91     0.976   3.90      NA      NA      NA      7.72 / 3.77 / NA
+ctl_sdy_dang_short          K-D   1   75          0.850    0.706     4.02     0.945   3.22    0.683   0.570    2.75   11.03 / 7.21 / 5.52
+ctl_dog_r2c                 K-N   1   30          0.870    0.810     2.68     0.956   3.02      NA      NA      NA      7.20 / 6.92 / NA
+ctl_sdy_dang_long (autoinh) K-D   0   26pct_40m   0.750    0.394     4.30     0.951   3.10    0.729   0.660    2.67   10.79 / 7.87 / 6.33
+ctl_sdy_wt_short (steric)   K-D   0   30pct_40m     NA       NA       NA      0.948   3.50      NA      NA      NA       NA
+ctl_spy001_e77d (catalytic) K-D   0   <1pct_24h   0.810    0.672     2.64     0.946   3.32      NA      NA      NA      9.64 / 6.90 / 3.82
+ctl_spy001_f75v_f92a_i3y    K-D   0   impaired    0.580    0.161     7.53       NA     NA       NA      NA      NA      9.57 / 5.38 / 4.76
+ctl_spy001_sdytag (cross)   K-D   0   1.0         0.880    0.735     3.81       NA     NA       NA      NA      NA     10.78 / 7.61 / 6.08
+ctl_r2 (slow+insol)         K-N   0   3.0         0.870    0.836     2.71     0.962   2.97    0.162   0.013   29.51    7.14 / 7.03 / NA
+ctl_dnipb2_split (TMAO)     K-N   0   0.1         0.820    0.782     2.35     0.862   3.25    0.493   0.299    3.64    8.73 / 5.01 / NA
+ctl_dnipb1_split (0pct)     K-N   0   0           0.790    0.744     3.68     0.933   3.85    0.718   0.616    4.24   10.04 / 4.73 / NA
+ctl_3kptN (insol/dead)      K-N   0   0             NA       NA       NA      0.933  19.70      NA      NA      NA       NA
+ctl_lemon_dead (Asp->Ala)   Dead  0   0           0.610    0.235     2.82     0.921   3.78    0.277   0.022   10.46    9.74 / 5.05 / NA
+ctl_snoopjr_dogc_nonreact   K-N   0   0           0.850    0.717    18.58     0.964   NaN     0.440   0.167   20.06   10.72 / 7.39 / NA
+
+Threshold Pass/Fail Counts on Axis 1:
+- AF3 ipTM>=0.80 & ipSAE>=0.70 & dKA<=4.1: TP = 9/9, FP = 3/9 (spy001_sdytag, r2, dnipb2_split; e77d is 0.672 so narrowly caught).
+- Boltz-2 ipTM>=0.90 & dKA<=4.0: TP = 9/9, FP = 6/9 (passes lemon_dead at ipTM 0.921, sdy_long 0.951, e77d 0.946, r2 0.962, dnipb1 0.933, sdy_wt 0.948).
+- Chai-1 ipSAE>=0.50 & dKA<=3.5: TP = 6/7 (misses Spy003 single-seq collapse 0.022!), FP = 1/6 (only sdy_long 0.660).
+
+================================================================================
+4. COMPLETE MEASURED DATA — AXIS 2 (APO MONOMERICITY, AUTOINHIBITION, GBn2, APO MD)
+================================================================================
+Summary Axis 2 Metrics:
+- apo1x pTM AUROC (soluble monomer vs insoluble R2/3kptN): AF3 = 0.3333 (n=11), Boltz-2 = 0.1250 (n=14), Chai-1 = 0.2857 (n=9). ALL THREE FAIL completely.
+- Soluble monomer apo2x false positives at ipTM >= 0.50: AF3 = 4/9, Boltz-2 = 12/12 (100% FP!), Chai-1 = 1/6 (only 84-aa spy001_dN1dC2 at 0.631).
+- Soluble monomer apo2x false positives at ipSAE >= 0.30: AF3 = 2/9 (spy001_dN1dC2 0.643, sdy_long 0.541), Chai-1 = 0/6 (max 0.295 on spy001_dN1dC2).
+- Soluble monomer hallucinated domain swaps (Rg_ratio > 1.10): AF3 = 4/9 (spy003 1.669, lemon 1.423, snoop 1.254, dnipb1 1.111 — ALL with ipSAE 0.000-0.039!), Boltz-2 = 8/12 (67%), Chai-1 = 0/3.
+- GBn2 apo2x MM-GBSA diff (R2 minus Dog, negative = R2 stronger dimer): AF3 = +1.38 kcal/mol (tie/wrong sign), Boltz-2 = -20.31 kcal/mol, Chai-1 = +47.92 kcal/mol (strongly inverted).
+
+Per-Control Axis 2 Table (m_ae = ipSAE_holo - ipSAE_apo2x; Rg = Rg(protomer_in_apo2x)/Rg(apo1x); dG = GBn2 kcal/mol at 0.15M salt):
+control_id            gt | AF3: 1x_pTM 2x_ipTM 2x_ipSAE m_ae     Rg_rat  dG_GBn2 | B2: 1x_pTM 2x_ipTM Rg_rat  dG_GBn2 | C1: 1x_pTM 2x_ipTM 2x_ipSAE m_ae    Rg_rat  dG_GBn2
+spy001_dN1dC2 (84aa)  1  |      0.840  0.830   0.6427   +0.2444  1.0032 -101.88  |     0.890  0.766   1.0102  -66.13  |     0.873  0.6305  0.2949  +0.5317 0.9936  -79.33
+spy001_dN1dC2 (1seq)  1  |      0.840  0.840   0.6745   +0.2126  0.9999  -95.00  |       NA     NA      NA       NA   |       NA     NA      NA       NA     NA      NA
+spy001                1  |        NA     NA      NA        NA      NA       NA   |     0.805  0.897   1.2722 -156.25  |       NA   0.3810  0.0354  +0.7006   NA   -153.65
+spy003                1  |      0.720  0.400   0.0270   +0.6739  1.6689 -168.92  |     0.821  0.866   1.2986 -174.18  |     0.746    NA      NA       NA     NA      NA
+dog                   1  |      0.790  0.530   0.2175   +0.5897  1.0172  -64.72  |     0.866  0.806   1.0102  -68.68  |     0.822  0.3264  0.0296  +0.7679 0.9979  -72.77
+dog (AF3 1seq)        1  |      0.790  0.390   0.0122   +0.7950  0.9900  -23.61  |       NA     NA      NA       NA   |       NA     NA      NA       NA     NA      NA
+lemon                 1  |      0.730  0.420   0.0284   +0.7226  1.4226 -166.36  |     0.830  0.862   1.2474 -219.53  |     0.752  0.2704  0.0114  +0.7835 1.0877 -102.87
+snoop                 1  |      0.810  0.180   0.0000   +0.8693  1.2539 -211.44  |     0.830  0.850   0.9967  -17.55  |     0.708    NA      NA       NA     NA      NA
+sdy_dang_short        1  |      0.740  0.550   0.1706   +0.5352  0.9913 -166.56  |     0.777  0.703   1.3907 -136.22  |     0.743    NA      NA       NA     NA      NA
+sdy_dang_long (auto)  1* |      0.750  0.670   0.5411   -0.1467  1.0010  -88.45  |     0.749  0.667   1.3519 -110.23  |     0.752    NA      NA       NA     NA      NA
+sdy_dang_long (1seq)  1* |      0.750  0.280   0.0000   +0.3944  0.8059  -28.20  |       NA     NA      NA       NA   |       NA     NA      NA       NA     NA      NA
+dnipb1_split          1  |      0.420  0.450   0.0392   +0.7043  1.1113 -160.81  |     0.685  0.919   1.2120  -83.23  |       NA   0.1418  0.0000  +0.6164   NA    -32.70
+dnipb2_split          1  |      0.780  0.180   0.0000   +0.7821  0.9858  -71.41  |     0.765  0.794   1.0260  -33.98  |       NA   0.1003  0.0000  +0.2986   NA    -18.17
+r2 (insol 0.6 mM)     0  |      0.800  0.340   0.0139   +0.8220  1.0108  -63.34  |     0.882  0.920   1.0276  -89.00  |     0.811  0.1527  0.0000  +0.0129 1.0029  -24.86
+r2 (AF3 1seq)         0  |      0.800  0.080   0.0000   +0.8359  0.9744  +44.03  |       NA     NA      NA       NA   |       NA     NA      NA       NA     NA      NA
+3kptN (100pct insol)  0  |      0.770  0.290   0.0103      NA    1.0226  -31.07  |     0.863  0.745   1.1340 -176.96  |     0.789    NA      NA       NA     NA      NA
+
+Explicit-Water Apo1x MD Comparison (50 ns, 20-50 ns equilibrated window):
+- Soluble 4mli_apo (84 aa): total_SASA = 5637.3 A^2, hydrophobic_SASA = 1114.2 A^2 (13.26 A^2/res, 19.8%), cleft_CA_RMSF_max = 2.47 A.
+- Insoluble r2_apo (104 aa, precipitates 0.6 mM): total_SASA = 7240.9 A^2, hydrophobic_SASA = 1694.1 A^2 (16.29 A^2/res, 23.4%), cleft_CA_RMSF_max = 4.52 A.
+
+================================================================================
+5. COMPLETE MEASURED DATA — AXIS 3 (INTACT HOST LOOP INSERTIONS)
+================================================================================
+Summary AUROC (n=4 labeled: Dog pass vs Spy003 fail in HaloTag7SS and sfGFP LoopA):
+- AF3: ipTM AUROC = 1.000, ipSAE AUROC = 1.000, -dKA AUROC = 0.000.
+- Boltz-2: ipTM AUROC = 1.000 (but sfGFP margin is only 0.021!), -dKA AUROC = 1.000.
+- Chai-1: ipTM AUROC = 0.750, ipSAE AUROC = 0.750 (collapses on HaloTag7SS!).
+
+Per-Control Axis 3 Table:
+host_loop    control_id      exp_gt | AF3_ipTM AF3_ipSAE AF3_dKA AF3_hostRMSD AF3_clash | B2_ipTM B2_dKA  | C1_ipTM C1_ipSAE C1_dKA C1_clash
+HaloTag7SS   ctl_dog         1      | 0.890    0.6844    2.81    0.523        0         | 0.881   2.82    | 0.203   0.0000   35.04  3
+HaloTag7SS   ctl_spy003      0      | 0.690    0.3740    2.63    1.762        1         | 0.686   4.13    | 0.253   0.0000   32.68  0
+HaloTag7SS   ctl_snoop       lin    | 0.570    0.0146    3.01    6.249        0         |   NA     NA     |   NA      NA       NA   NA
+HaloTag7SS   ctl_snoopjr     lin    | 0.680    0.1305    3.11    5.873        0         |   NA     NA     |   NA      NA       NA   NA
+sfGFP_LoopA  ctl_dog         1      | 0.870    0.6644    2.86    8.061(bug)   0         | 0.887   2.81    | 0.699   0.4339    2.84  0
+sfGFP_LoopA  ctl_spy003      0      | 0.570    0.1360    2.67    8.057(bug)   0         | 0.866  25.07    | 0.125   0.0000   21.96  1
+sfGFP_LoopA  ctl_snoop       lin    | 0.490    0.0133    3.04    8.078(bug)   5         |   NA     NA     |   NA      NA       NA   NA
+sfGFP_LoopA  ctl_snoopjr     lin    | 0.440    0.0000    3.02    8.068(bug)   0         |   NA     NA     |   NA      NA       NA   NA
+
+================================================================================
+6. FIRST AMBER19 ff19SB+OPC NEUTRAL 4H MD + PROPKA PROOF (4MLI HOLO)
+================================================================================
+Comparison of SpyTag001/SpyCatcher001 (4MLI) 50 ns holo MD:
+- Previous Charged Triad MD (Lys+/Asp-/Glu-, ff14SB+TIP3P, 20-50 ns equil):
+  waters_4p5_center = 2.023 (4.168 triad), d_nz_cg = 3.889 A, Burgi-Dunitz (BD) = 29.59 deg (0.0% in 95-120 deg), PROPKA Lys31 pKa (5 snaps) = 11.43-11.59 (mean 11.50, shift +1.00), Asp117 pKa = 3.33-5.15 (mean 4.07).
+- New Neutral 4H Triad MD (Lys0/Asp-COOH/Glu-COOH per Hagan 2010, amber19/ff19SB+OPC, 50 ns, 881 ns/day):
+  Full 0-50 ns: waters_4A_nz = 0.011, d_nz_cg = 3.750 +/- 0.327 A, BD = 75.79 deg, p_mc_approach (d<=3.6 & BD 90-125) = 0.019, mean_n_hb_glu_spectator = 0.930 (chi3_circ_std = 17.55 deg), d_glu_ncap = 2.941 A (99.2% <3.5 A), mean_p_dual_reach = 0.231, mean_p_shuttle = 0.024, core_rmsd = 1.341 A (max 1.903 A).
+  Equil 20-50 ns: waters_4A_nz = 0.018, d_nz_cg = 3.652 +/- 0.285 A (48.8% <=3.6 A), BD = 73.19 deg, p_mc_approach (BD 90-125) = 0.025 (BD 80-125 = 0.058; BD 70-125 = 0.165), mean_n_hb_glu_spectator = 0.935, mean_p_dual_reach = 0.073 (0.072 for >20 ns).
+  PROPKA 3.5.1 on 5 neutral-4H MD snapshots (10, 20, 30, 40, 50 ns):
+  Lys31 pKa = 10.07, 10.34, 10.13, 10.45, 10.12 (mean 10.22, shift -0.28; flipped -1.28 pKa units from charged MD).
+  Glu77 pKa = 3.80, 6.17, 4.02, 4.17, 5.04 (mean 4.64).
+  Asp117 pKa = 6.48, 3.97, 3.89, 5.34, 4.12 (mean 4.76; confirms Asp-COOH protonation accessibility up to pKa 6.48).
+
+10 ns Time-Bin Breakdown of 4mli_holo_mc_4h Explaining the p_dual_reach Drop (0.470 -> 0.072):
+window   d_nz_cg  BD_deg  d_glu_lys  d_glu_leave  d_glu_asx_cg  hb_od1_triad  hb_od1_wat  wat_4A_od1  wat_4A_nz  p_dual_reach
+00-10ns   3.938   79.74    3.238       3.110        3.531          0.935        0.000       0.000       0.000       0.500
+10-20ns   3.857   79.68    3.198       3.246        3.586          0.990        0.000       0.000       0.000       0.440
+20-30ns   3.748   74.03    3.113       3.914        3.798          1.000        0.000       0.010       0.000       0.155
+30-40ns   3.677   77.39    3.158       3.985        3.824          0.850        0.090       0.130       0.000       0.055
+40-50ns   3.530   68.13    3.086       4.579        4.582          0.025        0.795       1.400       0.055       0.005
+Correlation over 1000 frames: r(d_glu_leave, n_hb_od1_water) = +0.599, r(d_glu_leave, waters_4A_od1) = +0.586, r(d_glu_leave, d_glu_asx_cg) = +0.754. Glu77 stayed H-bonded to Lys31 throughout (d_glu_lys <= 3.3 A in 79.5% of 20-50 ns), while untethered sp2 Asp117-COOH rotated its leaving -OH toward an exit-channel water entering at 35-50 ns.
+
+================================================================================
+7. PROPOSED EMPIRICALLY CALIBRATED GATE-2 / TIER-B THRESHOLDS TO AUDIT
+================================================================================
+1. Axis 1 Holo Gate: Primary AF3 (ipTM >= 0.80, ipSAE >= 0.70, d_lys_asx <= 3.5 A strict / 4.0 A soft) + De Novo Orthogonal Chai-1 (ipSAE >= 0.50, d_lys_asx <= 3.5 A; Track 5 natural splits exempt from Chai-1 solo kill) + Boltz-2 diagnostic triad-geometry co-scorer (d_lys_asx <= 3.6 A) + AF3-holo PROPKA pre-MD filter (Lys-Asp: Glu pKa >= 6.5 & Lys pKa <= 10.5; Lys-Asn: Lys pKa <= 8.5).
+2. Axis 2 Monomericity & Solubility Gate:
+   - PERMANENTLY BAN Boltz-2 apo2x from gating (12/12 FPs, 8/12 swaps).
+   - DEMOTE GBn2 apo2x MM-GBSA from hard gate to diagnostic-only (computed only when Rg_ratio <= 1.10 and apo2x_ipSAE >= 0.25).
+   - Conditioned Domain-Swap Kill (Gate M-A): Hard kill ONLY when (Rg_ratio > 1.10 AND apo2x_ipSAE >= 0.20) in AF3 or Chai-1 (fixing 4/9 soluble monomer false kills from zero-confidence AF3 tail entanglements), plus enforce <= 3 aa terminal tails in de novo designs.
+   - Composite Autoinhibition/Cleft Gate (Gate M-C): AF3 (ipSAE_holo - ipSAE_apo2x) >= +0.20 AND Chai-1 apo2x ipSAE < 0.35 (rescues 84-aa Spy001 dN1dC2 while catching sdy_long at -0.147).
+   - Mandatory Colloidal Solubility Gate (Gate M-D): apo1x pTM >= 0.75 (foldability only), pI 4.5-5.2 (-0.11 <= Q7.4/N <= -0.06), 0 exposed cleft-rim W/F, plus 310 K 50 ns apo1x MD (hyd_SASA/res <= 14.0 A^2, cleft_CA_RMSF_max <= 2.8 A) and 350 K 20 ns thermal survival.
+3. Axis 3 Intact Loop Gate: AF3 ONLY primary (ipSAE >= 0.55 [target >= 0.60], ipTM >= 0.78, d_lys_asx <= 3.5 A, heavy_clashes_lt2p2A == 0, host_core_rmsd <= 1.2 A after fixing the sfGFP residue-offset bug). Permanently ban Chai-1 and Boltz-2 ipTM from Axis-3 gating.
+4. Neutral 4H MC_0 vs Covalent TI MD Gates:
+   - Move p_dual_reach >= 0.20 (or two-state toggle) strictly to covalent TI MD (NOT equilibrated MC_0 MD).
+   - Recalibrate non-covalent MC_0 approach gate from theoretical P(d<=3.6 & BD 90-125) >= 0.05 (which fails wild-type 4MLI at 0.019-0.025!) to P(d<=3.6 & BD 80-125) >= 0.04 (or BD 90-125 >= 0.015 paired with umbrella contraction work W(3.8->2.0 A) <= 6.0 kcal/mol), plus waters_4A_nz <= 0.50 and mean_n_hb_glu_spectator <= 1.05.
+
+================================================================================
+8. FOUR FOCUSED AUDIT QUESTIONS
+================================================================================
+Q1 (MSA-to-Single-Sequence Distribution Shift & Gate-2 Threshold Risk):
+In our calibration set, AF3 used MSA on 48/53 natural controls while Chai-1 ran strictly single-sequence; our 90% de novo production designs have N_eff = 1 (zero MSA). Looking at the 5 AF3 single-seq apo2x controls (where spy001_dN1dC2 reproduced MSA almost identically at ipSAE 0.675 vs 0.643, whereas natural sdy_long underfolded to pLDDT 62.9 / ipSAE 0.000) and Chai-1's single-seq collapse on Spy003/R2/HaloTag7SS, are our proposed Axis-1 (AF3 ipTM>=0.80, ipSAE>=0.70 + Chai-1 ipSAE>=0.50), Axis-2 (AF3 ipSAE_margin>=+0.20 + Chai-1 apo2x ipSAE<0.35), and Axis-3 (AF3 ipSAE>=0.55) thresholds statistically and biophysically sound for single-seq de novo scaffolds, or where is the sharpest hidden false-negative or false-positive trap? Which exact minimal single-seq control jobs MUST finish before locking production filtering?
+
+Q2 (Conditioned Domain-Swap Gate M-A & GBn2 Demotion):
+Is conditioning Gate M-A on (Rg_ratio > 1.10 AND apo2x_ipSAE >= 0.20) safe against true domain-swapping de novo designs, or could a genuine weak/kinetic domain swap hide at ipSAE 0.10-0.19? And do you agree with demoting GBn2 apo2x MM-GBSA completely from hard gating to diagnostic-only given its swapped-core phantom energies (-160 to -220 kcal/mol on soluble monomers) and AF3/Chai-1 inversion on R2/3kptN, or is there any modified non-swapped interface metric (e.g., interface hydrophobic BSA or SAP) that should replace it?
+
+Q3 (AF3-Holo PROPKA Pre-MD Filter Validity):
+The AF3-holo PROPKA 3.5.1 data cleanly separated pocket-impaired Lys-Asp mutants (F75V/F92A/I3Y Glu pKa 5.38; Lemon_dead 5.05) from fast Lys-Asp actives (Glu pKa 7.21-7.80), and separated fast Lys-Asn actives (Dog/Snoop Lys pKa 7.14-7.72) from stalled dnIPB-1/2 (Lys pKa 10.04/8.73). However, notice that SnoopCatcher (active Lys-Asn) has Glu pKa = 3.78 (11% buried) and 4MLI neutral-4H MD snapshots fluctuate widely in Glu77 pKa (3.80-6.17) and Asp117 pKa (3.89-6.48). Should AF3-holo PROPKA be a hard kill gate or a soft ranking/triage filter before MD, and what exact Lys-Asp vs Lys-Asn cutoffs avoid false kills?
+
+Q4 (4MLI 4H MC_0 Trajectory — p_dual_reach Drop, Exit-Channel Hydration & MC_0 BD Calibration):
+In 4mli_holo_mc_4h, waters_4A_nz dropped 184x (2.023 -> 0.011), Lys31 PROPKA pKa flipped sign (11.50 -> 10.22), and BD shifted +46 deg (29.6 -> 75.8 deg), yet: (a) p_mc_approach at BD 90-125 deg was only 0.019-0.025 (failing our theoretical 0.05 threshold), and (b) at 35-50 ns an exit-channel water entered the Asp117 OD1 pocket (waters_4A_od1 0.00 -> 1.40, n_hb_od1_water -> 0.795) while Asp117 rotated away from Glu77 (p_dual_reach 0.470 -> 0.005 in 40-50 ns). Is that 40-50 ns exit-channel hydration of Asp117-COOH a benign artifact of untethered sp2 MC_0 (confirming p_dual_reach >= 0.20 belongs strictly in covalent TI MD), or a genuine warning about ff19SB+OPC neutral Asp-COOH / Hagan 4H stability? And what exact calibrated MC_0 approach cutoff (BD window + probability + umbrella work) do you lock?

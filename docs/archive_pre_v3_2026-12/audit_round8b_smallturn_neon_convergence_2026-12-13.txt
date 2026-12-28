@@ -1,0 +1,75 @@
+INDEPENDENT RECURSIVE VERIFICATION AUDIT - ROUND 8B
+REVIEWER: sci-r8b-turn (fresh-memory neon-high scientist)
+DATE: 2026-12-13
+FILES VERIFIED:
+- docs/audit_round8a_smallturn_carbon_2026-12-13.txt
+- reference/lit_2026-12-10/fulltext/10.1016_j.chembiol.2021.07.005.txt (Keeble et al. 2022 full text)
+- docs/neon_deepread_A_catalysis_kinetics_2026-12-12.md
+- docs/neon_deepread_C_loop_sterics_developability_2026-12-12.md
+- docs/r7_wave3_autopsy_and_wave4_binder_first_2026-12-13.md
+- docs/audit_round7b_neon_rebuttal_2026-12-13.txt & docs/audit_round7c_carbon_convergence_2026-12-13.txt
+- results/controls_r2/dog_apo_310K_summary.json
+
+1. VERIFICATION OF GEOMETRY CLOSURE, BSA MATH, AND ALTERNATIVE SMALL-TURN MOTIFS
+
+1A. Backbone Closure Arithmetic (100% VERIFIED, ZERO ERRORS):
+- Independent recalculation confirms every number in Round 8A Sec 1A-1B to 2 decimal places:
+  10-aa beta-strand span = 9 x 3.32 = 29.88 A (9-aa = 26.56 A; 11-aa = 33.20 A).
+  10+4 (2 turn + 2 return): L_return = 3.32 A, dz = 26.56 A, d_NC = sqrt(26.56^2 + 4.80^2) = 26.99 A; even the unphysical zero-volume triangle-inequality lower bound (4 x 3.80 = 15.20 A) forces d_NC >= 14.68 A.
+  10+6 (2 turn + 4 return): L_return = 9.96 A, dz = 19.92 A, d_NC = 20.49 A (9+6 = 17.28 A; 11+6 = 23.73 A; maximally stretched 4-step 3.63 A/res return = 16.09 A).
+  Solving sqrt(dz^2 + 4.80^2) <= 9.0 A gives dz_max = 7.61 A -> |n1 - n2|_max = 2 res (d_NC = 8.19 A).
+- Host Exclusion Half-Space proof holds rigorously: any 2-aa axial overhang on Arm 1 sits on the host side of CA_N (or tilts the hairpin ~54 deg sideways into the host barrel/helix), making it unusable for Catcher burial in tight loops and reducing the bound core to 1.0 : 1.0 equal axial length. Strongly kinking a 10-aa strand to shorten CA_1-CA_10 simply converts it back into a 5+turn+5 equal-arm U-turn.
+
+1B. BSA & Loop-Competition Math (100% VERIFIED):
+- A closed 16-18 aa U-hairpin starts at ~2,320-2,600 A^2 unfolded SASA, loses ~450-650 A^2 to intra-hairpin packing and ~150-250 A^2 to basal host-clearance stems, leaving ~1,450-1,850 A^2 total accessible SASA (~725-925 A^2 per arm).
+- Leaving Arm 2 weakly bound (<= 150 A^2 2-sided) caps total tag_bsa_2sided at ~1,040-1,250 A^2 — squarely inside our measured Wave-3 failure zone (bb06: 1,146-1,277 A^2, bb02_direct: 1,228-1,282 A^2 -> 0/140 Chimeric-MSA loop hits against random 1-sided host non-Tag BSA of median 879.2 A^2 on HaloTag7SS and 977.2 A^2 on sfGFP).
+- Equal-arm polar-Arm-2 rescue fails all three physical gates: Face-A slot exhaustion (only 2-3 non-catalytic inward slots on 7-8 aa Strand-1), active-site water flooding next to Lys-Asp-Glu (4.8 A away), and host C-flank splaying (dnIPB-1 0%-yield failure).
+
+1C. Exhaustive Check of Additional Unexamined Small-Turn Motifs (ALL FAIL VS WAVE-4):
+- Extended 20-aa alpha-turn-beta (12-aa alpha [16.5 A] + 2-aa turn + 6-aa beta [16.6 A]): Fixes the 8-9 aa alpha stub's height/BSA deficit, closing at d_NC ~ 7.5-8.5 A <= 9.0 A. Still loses decisively to Wave-4: alpha-helix cylinder width (~10-12 A) doubles basal stem width/span (~14-16 A stem, d_NC 7.5-9.0 A vs Wave-4 4.5-5.5 A), offers only 3-4 apical intermolecular beta H-bonds (vs 6-9), pays Zimm-Bragg nucleation (~+3.4 kcal/mol), requires >= 6-7 hydrophobics, and forces a wider/larger Catcher (>= 110-120 aa).
+- MAP8-style compact 8-12 aa Omega-loop (Wakasa 2020, 6LZ4): Works with a ~25 kDa 6-CDR Fab wrapping ~270 deg around the apex (non-covalent only), but on a ~90-100 aa mini-Catcher hits a hard ~900-1,250 A^2 2-sided BSA ceiling (Wave-3 failure zone), lacks room for a sealed Lys-Asp-Glu catalytic pocket + water-excluding lid, and cannot sustain >= 6 beta H-bonds without an apo-unstable/apo2x-dimerizing jaw.
+- Beta-PPII return arm (6+2+6 / 7+2+7): Sacrifices 5-6 intra-hairpin backbone H-bonds (increasing loop-splaying risk), widens stem dy to ~5.8-6.8 A, and introduces a 5-35% slow cis-Pro isomerization trap if Pro-rich.
+- Disulfide/metal-stapled turns: Hard-DOA (0 Cys in Tag; zero cofactors).
+
+2. CRITICAL VERBATIM CITATION AUDIT OF KEEBLE ET AL. 2022 (PMC8878318)
+
+Direct line-by-line check against fulltext/10.1016_j.chembiol.2021.07.005.txt:
+- AviTag-DogTag-MBP (unconstrained N-term): 760 +- 20 M^-1 s^-1 (L303-307, PBS pH 7.5, 25 C) -> VERBATIM MATCH. (Minor precision note: AviTag sits N-terminal to DogTag, though Keeble L378/L417/L1269 explicitly designates it "non-constrained" / "terminal DogTag fusion".)
+- DogTag Gre2p Loop B (GGGGS flanks): 850 +- 12 M^-1 s^-1 (L470-473, PBS pH 7.5, 25 C) -> VERBATIM MATCH.
+- DogTag sfGFP Loop A (GGGGS flanks): 1.0 +- 0.08 x 10^3 M^-1 s^-1 = 1,000 +- 80 M^-1 s^-1 (L409-417) -> VERBATIM MATCH.
+- SpyTag003/SpyCatcher003 terminal: 5.5 +- 0.6 x 10^5 M^-1 s^-1 (L423-428, citing Keeble 2019); sfGFP Loop A: 87 +- 8 M^-1 s^-1 (6,000-fold slower, L419-423); Gre2p Loop B: 156 +- 14 M^-1 s^-1 (L474-478) -> VERBATIM MATCH.
+- R2Tag/R2Catcher (3 +- 0.1 M^-1 s^-1, L239) -> DogTag/R2Catcher (30 +- 2 M^-1 s^-1, L253, G842T/N847D/D848G, 10x) -> DogTag/DogCatcher (760 +- 20 M^-1 s^-1, 25x Catcher / 250x total, L303-316) -> VERBATIM MATCH.
+- SnoopTag/SnoopCatcher slower than DogTag/DogCatcher and requires 1.5 M TMAO for optimal reaction (L574-576) -> VERBATIM MATCH.
+- End-pinning ratios: 850/760 = 1.12x (-0.07 kcal/mol) and 1000/760 = 1.32x (-0.16 kcal/mol); gap vs Spy003 = 724x terminal / 550x loop -> EXACT ARITHMETIC.
+
+ONE MINOR EXTRAPOLATION FLAGGED + ONE IMPORTANT BIOPHYSICAL NUANCE:
+- FLAGGED EXTRAPOLATION (Round 8A L44): Round 8A wrote "DogTag HaloTag7SS internal helix: ~760-1,000 M^-1 s^-1". Keeble 2022 NEVER published a numeric k2 for HaloTag7SS-DogTag; L378-386 states only qualitatively (Fig. 4B time course, 5 uM) that HaloTag7SS-DogTag showed "similar reactivity" / "similar rate" to AviTag-DogTag-MBP (760 M^-1 s^-1). Correct citation: "qualitatively similar to 760 M^-1 s^-1 (no numeric k2 reported)". Does NOT alter the conclusion.
+- BIOPHYSICAL NUANCE (Keeble 2022 L566): Both sfGFP and Gre2p insertions used 5-aa GGGGS linkers on both flanks (10 aa total flexible tether), and Keeble 2022 L566 explicitly notes that comparable terminal vs loop rates may reflect partial cancellation between greater steric accessibility at the terminus vs conformational pre-organization inside the loop. Even allowing a 2-5x steric occlusion penalty on loops, true loop pre-pinning is at most ~3-7x (~0.6-1.1 kcal/mol) — still ~100x too small to explain the 550-720x Spy003 gap.
+
+3. HONEST DECOMPOSITION OF THE 550-720x GAP & WHAT WAVE-4 SOLVES VS WHAT REMAINS UNPROVEN
+
+3A. Correction to Round 8A's Gap Attribution (L46):
+- DogTag/DogCatcher (760-1,000 M^-1 s^-1) is within 2.2x of first-generation linear Lys-Asp SpyTag001/SpyCatcher001 (1,700 M^-1 s^-1, Keeble 2017; 322 M^-1 s^-1 on EGFP, Tan 2016).
+- The 324x jump from Spy001 to Spy003 (5.5 x 10^5 M^-1 s^-1) occurred on the EXACT SAME Lys-Asp triad via 3 generations of affinity/electrostatic maturation (Kd ~ 10 nM, Vester 2022; acidic Catcher pI ~4.1 + basic +3 KRYK Tag electrostatic steering). Thus Lys-Asp chemistry alone does NOT automatically confer 500x faster rates.
+- Furthermore, our own 50 ns apo MD of DogCatcher (results/controls_r2/dog_apo_310K_summary.json) measured a well-folded core (mean_core_rmsd = 1.34 A, max 2.11 A), so attributing 10-25x to gross apo-core unfolding is overstated.
+- The verified drivers of DogCatcher vs SpyCatcher003 (550-720x) are:
+  (i) Lys-Asn chemistry & catalytic alignment: +5.4 kcal/mol inverse-protonation pre-equilibrium (Hu 2011) plus measured suboptimal holo Glu803 alignment in our R2 controls (ti_dog_5h p_dual_reach = 0.15-0.20, d_glu_asx = 4.02-4.07 A vs Spy003 0.64 / 3.44 A and 4MLI 0.57 / 3.44 A; GPU4PySCF dE_dag_eff ~54 vs 23.4 kcal/mol).
+  (ii) Non-covalent affinity (Kd) & electrostatic funneling: DogCatcher had only 1 phage-evolution round (25x via F802I/A820S/Q822R) and DogTag (net charge -1 at pH 7.5) lacks Spy003's strong opposite-charge steering + 10 nM affinity.
+  (iii) Residual hairpin folding/docking optimization (~3-10x, evidenced by R2Tag -> DogTag 10x gain and loop pre-organization vs steric balance).
+
+3B. Strict Scientific Honesty on Wave-4 Deep-Groove U-Hairpin:
+- SOLVED BY CONSTRUCTION / LOCKED DESIGN GATES (Round 7C & 7F specs):
+  (1) Universal N/C/internal-loop geometry (16-18 aa equal-arm U-hairpin, d_NC = 4.5-5.5 A, 0 sfGFP barrel contact on 2-aa stems, Spec v2.1 universal 7-of-7 exit & S49C-like single-Cys gates).
+  (2) Thermodynamic decoy-competition floor (tag_bsa_2sided >= 1,550 A^2, bb_hbs >= 6, bare-host negative controls).
+  (3) Antibody/mammalian developability & FTO (0 N-[^P]-[ST], 0 DG/NG/DS/DN/DP, 0 Cys/Pro/non-cat Lys, symTM < 0.38).
+  (4) Lys-Asp 4H chemistry with explicit Glu hydrophobic collar, leaving-water pore, and calibrated MD + GPU4PySCF (dE_dag_eff <= 26.0 kcal/mol) gating.
+- EXPLICITLY NOT YET PROVEN (ZERO GPU OR WET-LAB DATA YET):
+  (1) Wave-4 is currently a locked specification — zero Wave-4 backbones, triad grafts, AF3 loop passes, or QM/MM barriers have been executed yet.
+  (2) Free-terminus sequential dock-and-zipper kinetics (Round 8A Sec 3D) is a plausible physical hypothesis, NOT demonstrated: free-Tag hydrophobic self-collapse, kinetic trapping, or sub-optimal k_on remain real risks until measured by apo-Tag MD and wet-lab kinetics. Moreover, because Wave-4 intentionally bans SpyTag003's dibasic KRYK tail (OmpT/SEC-tailing hygiene), Round-1 de novo hits should realistically target Spy001/Spy002-class universal rates (~10^3-2x10^4 M^-1 s^-1 across N/C/loops) rather than expecting instant 5.5x10^5 M^-1 s^-1 without affinity maturation.
+  (3) Post-binder triad installation retaining tight Kd AND fast RT k_chem (avoiding split-DIPS's 24.4 kcal/mol RT-stall trap) has not yet been proven experimentally in de novo design; wet-lab 25 C pH 7.4 SDS-PAGE kinetics + SEC-MALS monomeric yield remain the ultimate decisive proof.
+
+4. BOTTOM-LINE CONVERGENCE
+
+Neither the minor HaloTag7SS citation extrapolation nor the honesty caveats on Wave-4 rescue the asymmetric small-turn proposal: the 10-aa strand + 4-6 aa return hook is geometrically impossible for tight loops (d_NC = 17-27 A), fails BSA/water-sealing in equal-arm polar-return form, and is beaten by Wave-4 across every rescue variant (including 20-aa alpha-turn-beta and MAP8-like Omega-loops). Skip the small-turn diversion, proceed with the locked Round 7C/7F Wave-4 Deep-Groove U-Hairpin specification, and illustrate the current working Wave-4 Deep-Groove U-Hairpin in 3D HTML with clear labeling of what is design-locked vs pending GPU/wet-lab proof.
+
+FINAL VERDICT: DECLINE_AGREED

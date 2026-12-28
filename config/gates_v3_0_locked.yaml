@@ -1,0 +1,84 @@
+# config/gates_v3_0_locked.yaml
+gates_version: "3.0.0"
+status: "FROZEN_FOR_WAVE12A"
+
+
+hard_hygiene:
+  max_cys: 0
+  forbid_nxst_sequon: true
+  forbid_furin_site: true
+  clean_fto_required: true
+  max_isoelectric_point: 7.8
+  camsol_min7_blowout_floor: -1.20   # soft ranking above -1.20
+
+
+pre_af3_harvest:                     # applied to MPNN-packed static models
+  ros_dG_max: -58.0
+  ros_dG_overpack_warn: -98.0
+  ros_pack_min: 0.58
+  pka_acid_min: 6.2
+  dpka_max: {KD: 3.8, KN: 2.8}
+  cycA_max: 3.8
+  intA_min: 4.5
+  rism_ion_max: 0.80                 # optional pre-AF3; required post-AF3
+  max_seqs_per_parent_backbone: 2
+  target_af3_batch_cap: 240
+
+
+stage1a_post_af3:                    # single unified flag: stage1a_pass (retires v21 vs v30 split)
+  apo1x_ptm_mean_min: 0.65
+  holo_ipsae_mean_min: 0.60
+  apo2x_ipsae_blowout_max: 0.70      # demoted from 0.30; 0.30-0.70 is soft ranking penalty
+  p0b_max_nnHB: 5                    # relaxed from <5 to <=5 when rism_ion <= 0.50
+  ros_dG_max: -65.0
+  ros_pack_min: 0.59
+  ros_sc_min: 0.68
+  pka_acid_min: 6.5
+  dpka_max: {KD: 3.5, KN: 2.5}
+  cycA_max: 3.8
+  rism_ion_max: 0.65
+  use_qC_x_qT_hard_gate: false       # retired (AUROC 0.304; fails ctl_dog)
+
+
+stage2a_b1_holo_neut_10ns:           # run FIRST (1 pilot rep per parent backbone)
+  common:
+    glu_ok: true
+    min_img_gate_pass: true
+    p_tag_retained_lt4A_min: 0.80
+    mean_tag_aligned_rmsd_A_max: 3.50
+    d_nz_cg_mean_A_max: 4.50
+    wat4_max: {KD: 0.20, KN: 0.15}
+  kd_triad:
+    primary_d_glu_leave_max: 3.60
+    primary_hb_total_min: 0.50
+    primary_hb_tri_min: 0.25
+    primary_dir_he2_od2_min: 0.30
+    bridge_fallback:                 # pre-attack Glu-Lys / OD1 polarization mode
+      d_glu_leave_max: 3.85
+      wat4_max: 0.05
+      hb_tri_min: 0.70
+      d_glu_lys_max: 3.40
+      p_tag_retained_lt4A_min: 0.80
+  kn_triad:
+    primary_d_glu_leave_max: 3.70
+    bridge_fallback:
+      hb_tri_min: 0.50
+      d_glu_lys_max: 3.50
+  sequential_triage:
+    fold_kill_1rep_pRet_max: 0.62    # if paired with tagR_last5ns >= 3.80 or wat4 >= 0.35
+    fold_kill_2sib_pRet_max: 0.75    # close parent backbone if 2 distinct siblings fail
+    zone2_band_sigma_mult: 2.0       # triggers rep2 + rep3; require >=2/3 pass & 3-rep median pass
+
+
+stage2b_ti_3x2ns:                    # covalent tetrahedral intermediate check
+  min_reps_pass: 2                   # out of 3
+  ti_wat4_med_max: {KD: 0.20, KN: 0.15}
+  ti_d_leave_med_max: {KD: 3.25, KN: 3.70}
+  ti_hb_tot_med_min: {KD: 0.50, KN: 0.50}
+
+
+stage2c_apo_5ns:                     # monomeric expression & thermal blowout guard
+  apo310_core_rmsd_max: 3.00
+  apo350_last_half_core_rmsd_blowout_max: 3.50
+  apo350_last_half_hyd_sasa_blowout_max: 25.0   # soft ranking between 21.0 and 25.0
+  apo350_last_half_max_patch_blowout_max: 950.0 # soft ranking between 700.0 and 950.0

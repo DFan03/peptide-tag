@@ -1,0 +1,51 @@
+Literature-Grounded Audit of Pipeline Cutoffs Against 2024–2026 Experimental Benchmarks
+Each [UNBENCHMARKED] and literature-cited threshold across v2.1, v3.0, and proposed v3.1 is audited below against primary 2024–2026 de novo peptide/protein binder and enzyme benchmarks. Where primary excerpts report Average Precision (AP) or graphical curves rather than exact numeric AUROCs, that absence is stated explicitly.
+Cutoff Validity Against Primary Experimental Benchmarks
+Pipeline Metric & Cutoff (v3.0 / Proposed v3.1)
+	Internal Performance (Finite Locked Table 4.1 & Nested 6-Lineage LOCO BACC)
+	Primary 2024–2026 Experimental Benchmark (N, Hit Rate, AUROC/AP)
+	Audit Verdict for 12–16 aa Tag / Covalent Catcher
+	AF3 holo_ipSAE_max ≥ 0.60 & ipsae_min (≥ 0.21 mean / 0.28 best in A3.3)
+	In-sample AUROC 0.696 (n=23, 0.692 full-prec Table 3A) / 0.752 (n=22); Nested LOCO BACC 51.7% / 58.6%
+	Overath 2025 (bioRxiv 670059, N = 3,766, 15 targets, 11.6% hit rate): AF3 ipSAE_min yields 1.4× AP over AF2 ipAE (target precision 0.1–1.0; individual numeric AUROCs not printed in excerpt; Adaptyv Bio's QC guide cites 0.64–0.66 single-metric ROC-AUC; arXiv:2610.33195 reports ROC-AUC = 0.78, AP = 0.47–0.51). Dunbrack IPSAE2 (bioRxiv 763449, Nov 2026, N = 102, Test82, small-molecule ligands): fixed d0 = 2.0 Å gives AF3 BACC 0.938 (0.50 cutoff), Boltz-2 0.862 (0.80).
+	Drop N = 23-tuned AF3 cutoffs. ipSAE_min > 0.61 breaks mathematically at L_tag ≤ 27 (0/8 sensitivity); nested LOCO fails (51.7–58.6%). Use minimal sanity floor (holo_ipSAE_max ≥ 0.55 or IPSAE2(C→T, d0=2.0) ≥ 0.45) and gate on AF3/Boltz-2 Tag CA-RMSD ≤ 2.5 Å.
+	Pinc (v3.0 Lorentzian; v3.1 A3.3 sphere intersection at R_c = 8 Å)
+	Lorentzian n = 22 AUROC 0.595 (v3.1 reports 0.642 at 8 Å)
+	Badonyi & Tóth-Petróczy (Protein Sci. 2026, PMC13488364): fixes R_c = 12 Å on heavy-atom COM across 5 benchmarks (40+40 Dunbrack dimers, 249 Genz dimers, multimers, de novo complexes, Veinstein SLiM dimers, plus 59 protein–NA); beat ipTM/ipSAE on de novo set; cutoff 0.45 yields < 5% FPR (exact AUROC numbers plotted in Fig. 4a, not printed in excerpt).
+	BUG IN v3.1 A3.3! Setting R_c = 8 Å (CB) instead of 12 Å (heavy-atom COM) excludes 8–12 Å contacts and shifts Pinc by -0.867 at d = 9 Å, PAE = 2 Å, invalidating the 0.45 < 5%-FPR cutoff. Fix R_c = 12.0 Å before C3/C5.
+	Rosetta dG_separated ≤ -65.0, ia_packstat ≥ 0.675, sc_value ≥ 0.755 (v3.0 triage 0.60/0.72)
+	In-sample AUROC 0.867 / 0.846 / 0.788 (0.850/0.800 full-prec); Nested LOCO BACC 80.4% / 58.8% / 61.3%
+	BindCraft (Nature 2025, PMC12507698, 12 targets, 10–100% hit rate; external analysis of SI reports 65/212 = 30.7%): sc > 0.60. Overath 2025 (N = 3,766): input_sc > 0.62, ipSAE_min × (dG/dSASA) < -1.5. 2025 BindCraft peptide study (PMC12723675, 10–20 aa): 7/15 (46.7%) MDM2, 6/9 (66.7%) WDR5, 0/12 (0%) PD-1/PD-L1. Vázquez Torres (Nature 2024, helical peptides): 44/192 (22.9%) PTH (Kd = 6.04 nM). Zhang 2026 (arXiv:2610.24437, 192 de novo enzymes): Rosetta repulsion AUROC = 0.80.
+	dG_separated ≤ -65 generalizes; packstat ≥ 0.675 and sc ≥ 0.755 are CnaB2-overfit. Retain dG ≤ -65, delete L_tag ≤ 13 carving, and use fold-stratified sc ≥ 0.68, packstat ≥ 0.60 gated by explicit hydration (3D-RISM/TI wat4) rather than beta_frac < 0.25 alone (which still penalizes NAT-SPLIT-94A at pack = 0.646).
+	0-MSA Apo Cleft Retention (Pillar 0b) & preformed_core_bb_hb (v3.1 A3.4: frac ≥ 0.75, |i-j|≥4 ≥ 15)
+	[UNBENCHMARKED] on 0-MSA insoluble de novo; v3.0 (|i-j|≥5 ≥ 7) broke α-helical folds
+	PMC13370982 (2026): AF3/Chai-1/Boltz-2 collapse 96–100% of apo LAO to closed holo (0.20–0.58 Å). Setsu & Tsuboyama (bioRxiv 763507, 39,728 proteins): AF2 confidence yields only moderate enrichment of monomeric yield.
+	Cheap pre-filter only after A3.4 (|i-j| ≥ 4) fix; cannot replace apo MD. Single-state co-folder bias hides apo cleft closure (DN-HP-106A/B shut 99.8–100% in 50 ns apo MD).
+	Scrambled-Tag Decoy (scr_v2 < 0.30 / < 0.50)
+	[UNBENCHMARKED] (0/23 controls); caught 3 hydrophobic traps
+	Smorodina 2026 (bioRxiv 709004, 2.1M structures, AF3/Boltz-2/Chai-1): native confidence poorly separates cognate vs non-cognate (numeric AUROCs omitted from excerpt). Promera 2026 (bioRxiv 729267): weak shuffled-partner discrimination in Boltz-2/Protenix-v1. EvoBind2 (Commun. Chem. 2025, 8–20 aa linear peptides): 6/13 (46%, Kd = 19 nM–7.93 µM), adversarial AFM filter tripled hit rate (6/13 vs 2/13).
+	Useful trap rejector, insufficient proof of specificity. Single-model AF3 decoys cannot certify non-stickiness; mandate 3 deterministic scrambles + cross-cognate SpyTag003/DogTag in both AF3 and Boltz-2 (C4) plus apo1x PPC/SAP.
+	PROPKA 3.5.1 (pKa_acid ≥ 6.5/5.8, dPKa ≤ 3.5/2.5, cycA ≤ 3.8) + v3.1 B3 GBNeck2 CpHMD
+	In-sample AUROC 0.830 / 0.839 (n=22); Nested LOCO BACC 75.9% / 58.0%; ctl_spy001_e77d leaked v3.0
+	PKAD-2 (PMC12892328, 1,167 train / 83 test): PROPKA3.5.1 R ≈ 0.50, ligand-adjacent outliers up to +6.0 (1BVI Glu58: 9.96 vs 3.96). KaML (PMC12323819): PROPKA3 RMSE = 1.20 (MAXE = 5.04), 2.4–6× higher CER than KaML-CBtree. Zhang 2026 (432 BglB variants): PROPKA3 catalytic pKa range ranked #1 (ρ = 0.48). GBNeck2-CpHMD (PMC6516748, 11 proteins): RMSE = 0.90 but underestimates buried desolvation (HEWL Glu35: 4.6 vs 6.1). Explicit PME-CpHMD (PMC10130738, 67 res): Glu RMSE = 0.69, overall 0.76; GROMACS CpHMD 0.49–0.80.
+	Good directional monitor, fragile static gate; replace GBNeck2 with explicit PME-CpHMD. Static PROPKA3 swings 4.56 units across AF3 seeds (DN-LIN-98A); implicit GBNeck2 risks false reassurance on over-buried de novo glutamates.
+	3D-RISM Nwat_4A_nz ≤ 0.65
+	In-sample AUROC 0.838; Nested LOCO BACC 83.8%; 8-clust CI [0.718, 1.000]
+	Srisantitham/Tezcan (JACS 2025, PMC12065602, dnIPB, 2/3 initial intramolecular hits): hydrophobic lid and core solvent shielding are primary determinants of autocatalytic IPB formation.
+	Validated cross-scaffold flood guard — MUST wire fail-closed (A3.2) over 3 seeds. Missed DN-LIN-106B's dynamic water channel (0.383 → 0/2 TI flood), so flag > 0.35 and confirm in MD.
+	Patched vacuum AIMNet2 (v3.0 soft diagnostic)
+	[UNBENCHMARKED] post-patch (6/6 pos, 0 neg); pre-patch n = 18 AUROC 0.691 (p = 0.17)
+	Isayev Lab Guide (2026) & AIMNet2(Score) (ChemRxiv 15006459, July 2026): standard AIMNet2 is vacuum-only (ε = 1) and pose-sensitive (AIMNet2-rxn requires MM/continuum embedding).
+	Keep demoted to soft diagnostic. Vacuum ε = 1 distorts proton-transfer energetics without protein dielectric screening and falsely vetoed MD-passing NAT-SPLIT-94A (d_ek = 2.615 Å).
+	Covalent TI-MD (waters_4A_nz ≤ 0.20/0.15, d_glu_leave ≤ 3.25/3.70 Å, hb ≥ 0.50)
+	In-sample AUROC 0.867 / 0.856; Nested LOCO BACC 86.7% / 79.8% (strongest cross-scaffold gate)
+	Hagan (Angew. Chem. 2010, PMC3315829): CnaB2 attack TS1 = 64 kJ/mol, rate-limiting neutral-TI H2O loss TS2 = 102 kJ/mol (24.4 kcal/mol). Hu (JACS 2011, PMC3081525): Lys–Asn requires inverse (Lys0, GluH) state. Lauko (Science 2025, PMC12288761): multi-state preorganization lifted covalent probe labeling 3% (~125) → 17% (~192) → 84% (111/132).
+	Strongest physical gate, but omits NAC and neutral-TI H2O elimination. Apply 0.04 nm HO fix in C1 now and add pre-reactive NAC + neutral-TI MD.
+	5 ns Apo MD (310 K ≤ 3.0 Å, 350 K ≤ 3.5 Å)
+	N = 23 insol AUROC 0.21–0.33 (0/3 spec); caught 3/3 natural blowouts
+	Setsu & Tsuboyama (bioRxiv 763507): prospective ESMC-MonoYield ranking lifted > 10 mg/L monomeric E. coli yield from 20.0% (2/10) to 54.5% (6/11) among ipTM > 0.8 BindCraft binders.
+	Barrierless unfolding guard only. Fix 0-byte DCD (A4.1) and fi ≥ 100 truncation (A3.1), run 50 ns no-HMR on finalists, and pair with ESMC-MonoYield.
+	DH150mM ≤ 600 Å², PPC ≤ 250 Å², ToxSynFilter (K+E < 30%, Arg ≥ 2%), CamSol_min7, ThermoMPNN-D
+	DH150mM 0/15 ext. spec; CamSol_min7 AUROC 0.889; ThermoMPNN-D n = 9, p = 0.056
+	ToxSynFilter (bioRxiv 771467, 6,759 binders): 30% bacterial toxicity (AP = 0.55, > 75% precision; AUROC not printed). Bozkurt (bioRxiv 718094, 11,984 CD20 + 603 EGFR): K+E < 30%, 0-Cys cuts expression attrition 43.2% → 24.9%; low amyloid propensity strongest transferable signal (r = 0.218 / 0.281). PMC11168226: CDR_APBS_pos beats static TAP PPC (82.8% clearance accuracy). Dieckhaus (Protein Sci. 2025, PMC11370451): ThermoMPNN-D PTMUL-D SCC = 0.59 (dossier cites 0.779 AUROC from UniStab Chem. Sci. 2026).
+	Score DH/PPC on apo1x (A3.5), add ESMC-MonoYield + amyloid/SAP. holo-state scoring hid DN-HP-106A's 623.5 Å² DH_neg fail and DN-HP-106B's 520.1 Å² PPC fail.

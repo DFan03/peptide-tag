@@ -1,0 +1,47 @@
+INDEPENDENT BIOPHYSICAL REVIEW BRIEF — APO CLEFT CLOSURE, AUTONOMOUS CORE & FORWARD FLUX SAMPLING (FFS) FOR DE NOVO COVALENT HAIRPIN-TAG CATCHERS
+
+IMPORTANT OUTPUT FORMAT INSTRUCTION:
+Reply in a token-efficient, information-dense, strictly plain-text format. Be concise, zero fluff, zero markdown formatting, zero markdown tables, zero bullet decorations or headers with hashes/asterisks, while preserving 100% quantitative technical accuracy and sharp biophysical reasoning.
+
+BACKGROUND & DESIGN GOAL:
+We are designing a patent-free, compact (~100-106 aa) spontaneous covalent peptide-tag + Catcher protein pair (isopeptide bond via Lys-Asp/Asn + catalytic Glu, inspired functionally by SpyTag/SpyCatcher and DogTag/DogCatcher, targeting k_2 >= 2e3 M^-1 s^-1 at physiological pH 7.0-7.4 and low uM-nM concentrations, monomeric soluble expression, usable at N-terminus, C-terminus, and internal protein loops).
+
+MEASURED ATOMIC TOPOLOGY (Kabsch-Sander backbone H-bonds, E < -0.5 kcal/mol):
+Natural controls:
+1. SpyCatcher001-dN1dC2 (83 aa) + 12-aa linear SpyTag: open beta-sheet edge groove; Tag forms 6-7 antiparallel HBs to one Catcher edge strand (C_b1) plus 2 terminal anchor HBs to a loop. Full-length SpyCatcher003 (116 aa) adds a flexible N-terminal autoinhibitory beta-strand (V4-S9) that forms 7 HBs to C_b1 in AF3 apo1x (67.5 heavy-atom clashes <2.5 A against rigid holo Tag), yet experimentally still reacts at k_2 = 5.5e5 M^-1 s^-1.
+2. DogCatcher (104-107 aa, all-beta Ig-like) + 23-aa beta-hairpin DogTag (T_b1 4-9 -- T_b2 12-17, 7 internal HBs): ONE-SIDED exterior edge augmentation. Exact sheet order: C_b5 -- C_b1 -- [T_b2 -- T_b1]. Only T_b2 H-bonds to Catcher C_b1 (5 HBs, plus 2 loop HBs at B18/B20); T_b1 sits on the solvent-facing exterior with ZERO Catcher strand on its far side.
+
+De novo 16-aa beta-hairpin Catchers (all 3 are TWO-SIDED internal hairpin insertions sandwiched between two Catcher beta-strands):
+1. Design Family A (106 aa, 4-helix + 4-strand alpha/beta fold: a1-a2-b1-b2-a3-b3-b4-a4; catalytic K95 on a4, Y66 oxyanion hole on a3, E87 on b4; 20 ns holo explicit-water catalysis MD shows core RMSD 0.99 A, d(NZ-CG)=3.64 A, P_NAC=0.76). Exact holo beta-sheet connectivity: C_b1(41-46) --[8 HB]-- C_b2(51-57) --[7 HB]-- [Tag_S1(2-7) --[7 HB]-- Tag_S2(10-15)] --[6 HB]-- C_b4(82-87) --[4 HB]-- C_b3(77-79). Note: outer C_b3(77-79) has only 3 heavy-atom contacts (<4.5 A) to a3. Three top sequence variants: A1 (best 5-host/solubility), A2 (V86T/A91E), A3 (V86E/A91Q).
+2. Design Family B (102 aa, 3-helix + 5-strand fold: b1-a1-b2-b3-a2-b4-b5-a3). Exact holo beta-sheet connectivity: C_b2(38-40) --[4 HB]-- C_b3(43-46) --[5 HB]-- [Tag_S1(2-7) --[7 HB]-- Tag_S2(10-15)] --[5 HB]-- C_b5(78-81), sitting over an orthogonal rigid core sheet C_b1(3-8)--C_b4(68-73) + a1/a2/a3. Wall anchors: C_b3 makes 49 atom contacts to a1 and 61 to C_b2; C_b5 makes 24 contacts to a3.
+3. Design Family C (102 aa, 7-strand alpha/beta fold). Exact holo connectivity: C_b1(3-7) --[6 HB]-- [Tag_S1 -- Tag_S2] --[6 HB]-- C_b7(95-101) --[5 HB]-- C_b2(43-47).
+
+MEASURED APO-STATE BEHAVIOR (Multi-seed AF3 N=15, Chai-1 N=5, and 50 ns 310 K + 20 ns 350 K explicit-water ff19SB+OPC MD):
+Wall-to-wall distance d_wall = centroid CA distance between the two flanking Catcher beta-strands.
+1. Design Family A (holo d_wall = 13.63 A, min_CA = 13.4 A):
+   - A1: AF3 apo1x (N=15) is bimodal: 9/15 (60%) models zip shut (C_b3 melts, C_b4 moves ~8 A to form 4-5 direct antiparallel HBs onto C_b2: A54-A85, A56-A83, A58-A81; d_wall down to 5.36-7.83 A, min_CA 4.1-4.7 A); 6/15 models stay open (up to 16.69 A, 0 HBs). Chai-1 apo1x (N=5): 5/5 (100%) zip shut (d_wall = 5.41 +/- 0.17 A, 5.0 cross-HBs, Kabsch-Sander energies up to -4.0 kcal/mol, 119.6 rigid-Tag heavy-atom clashes <2.5 A [76 bb]).
+   - A2 (V86T/A91E): 15/15 (100%) AF3 (d_wall = 6.09 +/- 1.67 A, 4.8 HBs) AND 5/5 (100%) Chai-1 (5.25 A, 5.0 HBs) zip shut.
+   - A3 (V86E/A91Q): 12/15 (80%) AF3 zipped (3.1 HBs), but 0/5 Chai-1 zipped (15.22 +/- 3.21 A, 0.0 cross-HBs).
+   - Apo MD for A1-A3 is queued but not yet finished.
+2. Design Family B (holo d_wall = 14.22-14.28 A):
+   - Variant B-opt: 0/15 AF3 zipped (d_wall = 17.13 +/- 0.58 A, 0.0 cross-HBs, cleft CA RMSD 2.04 A, only 1.9 rigid-Tag clashes <2.5 A) AND 0/5 Chai-1 zipped (16.10 +/- 0.67 A, 0.0 cross-HBs).
+   - Finished 50 ns 310 K + 20 ns 350 K apo MD on parent B-pretriad (started open at 16.63 A): stays 100% open at 310 K (d_wall = 15.62 +/- 1.50 A, 0.000 cross-HBs, p_open = 1.000, cleft RMSD 1.49 A, 5.3 rigid-Tag bb clashes) AND 350 K (15.25 +/- 1.25 A, 0.000 cross-HBs, p_open = 1.000).
+   - Finished 50 ns 310 K + 20 ns 350 K apo MD on older variant B-s02 (started open at 16.85 A): narrows partially to 12.58 +/- 1.49 A at 310 K (p_open = 0.58, 0.000 cross-HBs) and 11.12 +/- 2.23 A at 350 K (p_open = 0.30, max 1 transient HB, 0% zipped >=2 HBs).
+3. Design Family C (holo d_wall = 14.64 A):
+   - Finished 50 ns 310 K + 20 ns 350 K apo MD (started from AF3 apo1x zipped at 6.03 A): stays 100% irreversibly locked shut at 310 K (6.02 +/- 0.14 A, 7.26 cross-HBs, p_open = 0.000, 32 bb clashes) AND 350 K (6.00 +/- 0.20 A, 6.64 cross-HBs, p_open = 0.000).
+4. Controls in 50 ns 310 K / 20 ns 350 K apo MD:
+   - DogCatcher: d_wall = 15.74 +/- 0.84 A (holo 15.98 A), 0.000 cross-HBs, p_open = 0.985 (310 K) / 0.938 (350 K), 5.1 bb clashes.
+   - SpyCatcher001-dN1dC2: d_wall = 20.35 +/- 0.80 A (holo 18.97 A), 0.000 cross-HBs, p_open = 1.000 (310 K & 350 K), 5.2 bb clashes.
+
+AUTONOMOUS HYDROPHOBIC CORE IN APO STATE (Shrake-Rupley SASA, Tien MaxASA):
+- Family A (A1): 20 buried nonpolar residues (V/I/L/M/F/Y/W/A with rASA_apo < 0.10; 25 at <0.15), of which 17 are 100% non-cleft, packed strictly inside the 4-helix backing bundle (a1, a2, a4, a3). Empty cleft apolar SASA (stripped holo) = 868 A^2 (Tag buries 514 A^2); total apo apolar fraction = 42.2%.
+- Family B (B-opt): 21 buried nonpolar residues (rASA_apo < 0.10; 17 non-cleft) packed between a1/a2/a3 and central sheet C_b1-C_b4. Stripped cleft apolar SASA = 944 A^2 (Tag buries 385 A^2); total apolar fraction = 48.2%.
+- Controls: Spy003 has 16 buried nonpolar (6 non-cleft; stripped cleft apolar SASA = 1120 A^2; 44.3% total apolar); Dog has 15 buried nonpolar (10 non-cleft; stripped cleft apolar SASA = 1231 A^2; 45.7% total apolar).
+
+AVAILABLE COMPUTE BENCHMARK:
+Two RTX 4090 GPUs running OpenMM ff19SB + OPC (4 fs HMR). Measured throughput: ~0.95 us/day/GPU for apo Catcher (~20k-26k atoms); ~0.30 us/day/GPU estimated for a ~75k-atom bimolecular box (90 A cube with unbound Tag >=25 A away).
+
+THREE FOCUSED BIOPHYSICAL QUESTIONS:
+1. Kinetic realism of two-sided internal beta-hairpin insertion (Family A vs Family B): Given that Family A has a strong autonomous 4-helix core (17 non-cleft core residues) yet its weakly anchored outer hairpin C_b3-C_b4 zips onto C_b2 with 4-5 antiparallel HBs in 60-100% of AF3/Chai-1 apo models, how severe is the kinetic risk of slow association (conformational selection vs toehold-mediated strand displacement, contrasted with SpyCatcher003's N-terminal autoinhibitory strand which still reacts at 5.5e5 M^-1 s^-1, and with natural pilus donor-strand exchange)? What specific structural or sequence features in Family A (vs Family B, which stays 100% open) govern whether deltaG_open is a harmless ~1-3 kcal/mol breathing barrier versus a fatal >6-10 kcal/mol kinetic trap?
+2. Rational anti-zip design vs fold choice: On Family A, can rational mutagenesis of C_b3-C_b4 (e.g., electrostatic repulsion like V86E which popped Chai-1 open in A3, Pro/bulky beta-breakers on the non-Tag face of C_b4, or re-anchoring C_b3-C_b4 to a3/a4) reliably destabilize C_b2-C_b4 self-zipping without destroying holo binding or catalytic E87/K95 geometry? Or is a mechanically wedged open cradle like Family B (or a Dog-like one-sided exterior beta-edge cradle) fundamentally safer for achieving rapid nM-uM k_on?
+3. Forward Flux Sampling (FFS) vs PMF / Weighted Ensemble strategy on 2x RTX 4090s: Is full all-atom bimolecular FFS (unbound Tag + closed apo -> bound holo, ~15-50 us = 50-160 GPU-days/design) scientifically justified or vulnerable to orthogonal-coordinate path-pruning artifacts (Tag hairpin pre-folding + 3D orientation + cleft opening)? Critically compare it against a staged protocol: (i) bidirectional 50-100 ns unbiased apo MD (open->closed and closed->open), (ii) 2D umbrella sampling / well-tempered metadynamics PMF of unimolecular apo cleft opening W(d_wall, n_HB_cross) (~0.5-1 us = 1 day/design, calibrated against Family C closed trap and Spy003/Dog), and (iii) targeted unimolecular apo Closed->Open FFS or 2D WESTPA weighted ensemble (~2-4 us = 2-4 GPU-days) only if deltaG_open > 3 kcal/mol. What exact collective variables, controls, and quantitative go/no-go thresholds for deltaG_open and deltaG_barrier would you enforce?

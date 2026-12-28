@@ -1,0 +1,127 @@
+INDEPENDENT BIOPHYSICAL REVIEW: APO CLEFT CLOSURE, AUTONOMOUS CORE, AND FFS STRATEGY
+Date: 2026-12-14
+
+EXECUTIVE VERDICT
+1. Family A apo zipping is a high-severity kinetic and thermodynamic risk, fundamentally worse than SpyCatcher003 autoinhibition and closer to unassisted pilus donor-strand exchange without a toehold. An autonomous 4-helix core guarantees monomeric folding and solubility, not an open binding cleft.
+2. Mechanically wedged open folds (Family B) or de novo alpha/beta one-sided exterior beta-edge cradles (Dog-like edge kinetics without Ig-fold overlap) are structurally far safer for rapid nM-uM k_2 >= 2e3 M^-1 s^-1 and internal-loop Tag insertion than fighting a floating-wall zipping equilibrium via point mutants on Family A.
+3. Full bimolecular explicit-water FFS at dt = 2.0 fs is intractable (~50 to 400 GPU-days per variant on 2x RTX 4090s) and statistically biased by four coupled orthogonal slow modes. Use the proposed staged protocol, upgrading Stage (ii) to corridor 2D Replica-Exchange Umbrella Sampling (REUS) at 4 fs HMR (thermodynamically exact for PMFs) and reserving Stage (iii) 2D WESTPA weighted ensemble (with haMSM) or Path-CV unimolecular FFS at dt = 2.0 fs strictly for borderline leads. Persistent multi-process GPU workers beat a high-core-count CPU server by 20x-40x even on 10-50 ps segments.
+
+QUESTION 1: KINETIC REALISM OF TWO-SIDED INTERNAL HAIRPIN INSERTION (FAMILY A VS FAMILY B)
+
+1.1 Thermodynamic and Kinetic Coupling to Target k_2 >= 2e3 M^-1 s^-1
+For C_closed <-> C_open (DeltaG_open = G_open - G_closed, p_open = 1 / [1 + exp(DeltaG_open / RT)], RT = 0.616 kcal/mol at 310 K) followed by binding and catalysis (C_open + T <-> C_open:T -> C-T):
+(a) Unavoidable thermodynamic penalty: Regardless of whether capture uses conformational selection or induced fit, the effective dissociation constant weakens as K_d_eff = K_d_open x [1 + exp(DeltaG_open / RT)]. In the common pre-equilibrium catalysis regime (k_iso < k_off), k_2 = k_iso / K_d_eff drops exponentially with DeltaG_open.
+(b) Conformational-selection rate penalty: In fast exchange (k_close >> k_on_open x [T]), k_on_CS = p_open x k_on_open. For a 16-aa peptide that must adopt a beta-hairpin and thread a narrow two-sided slot with strict H-bond register, realistic diffusion-to-docking k_on_open is ~1e4 to 5e5 M^-1 s^-1 (typically ~1e5 M^-1 s^-1, lower still when embedded in a bulky host internal loop). To keep k_2 >= 2e3 M^-1 s^-1, p_open cannot fall much below 0.01-0.02, capping tolerable DeltaG_open at <= 2.5-3.0 kcal/mol.
+(c) Quantitative regimes at 310 K (10-fold population shift = 1.42 kcal/mol; strand-peeling prefactor k_0 ~ 1e7-1e8 s^-1):
+  DeltaG_open = 1.5 kcal/mol -> p_open = 0.08 (12x penalty; harmless if k_on_open >= 1e5 M^-1 s^-1).
+  DeltaG_open = 3.0 kcal/mol -> p_open = 0.0076 (130x penalty; borderline, survives only with very fast k_on_open and tight K_d_open).
+  DeltaG_open = 6.0 kcal/mol -> p_open = 5.9e-5 (1.7e4x penalty; fatal at nM-uM).
+  DeltaG_open = 8.0 kcal/mol -> p_open = 2.3e-6 (4.4e5x penalty; completely dead).
+  Opening barrier DeltaG_ddagger_open: 6 kcal/mol -> k_open ~ 1e3-1e4 s^-1 (fast); 10 kcal/mol -> k_open ~ 1-10 s^-1 (slow-exchange saturation risk at low uM); 14 kcal/mol -> k_open ~ 1e-3 to 1e-2 s^-1 (assay-timescale kinetic trap).
+
+1.2 Why Family A Zipping Is Far More Dangerous Than SpyCatcher003 and Resembles Uncatalyzed Pilus DSE
+(a) Contrast with SpyCatcher003 (k_2 = 5.5e5 M^-1 s^-1 despite AF3 N-term V4-S9 beta-strand):
+  1. V4-S9 is a single, short, singly tethered N-terminal tail on an exterior open sheet edge (C_b1). AF3 systematically over-orders flexible terminal tails by neglecting chain entropy; in solution V4-S9 is marginally stable (DeltaG_open ~ 0-2 kcal/mol) with rapid breathing.
+  2. Linear SpyTag invades via an open exterior toehold (peripheral loop anchor HBs + electrostatic steering) and displaces V4-S9 sequentially 1-for-1 (isoenergetic zip-in/zip-out without opening a wide lateral gap).
+(b) Contrast with natural pilus donor-strand exchange (DSE, e.g., FimC-FimG / PapD-PapE):
+  Even when an incoming linear strand has a huge thermodynamic driving force (-10 to -15 kcal/mol) AND an evolved exposed hydrophobic P5 toehold pocket to nucleate 1-for-1 strand displacement, uncatalyzed DSE still suffers an activation barrier of ~13-16 kcal/mol and slow k_2 ~ 10^1 to 10^3 M^-1 s^-1.
+(c) Why Family A is structurally worse than Spy003 and lacks a DSE toehold:
+  1. Saturated internal seam: When C_b4(82-87) slides ~8 A onto C_b2(51-57) forming 4-5 antiparallel HBs (A54-A85, A56-A83, A58-A81, energies to -4.0 kcal/mol), both cleft beta-edges neutralize each other inside a continuous sheet (C_b1--C_b2--C_b4). Unlike V4-S9, C_b4 is an internal strand tethered at both ends (to a3-b3 and to catalytic helix a4 carrying K95, while C_b4 itself carries catalytic E87).
+  2. Double-strand wedge insertion cannot zip 1-for-1: The 16-aa Tag is a two-strand hairpin (~9-10 A wide, requiring d_wall = 13.6 A) that must split a closed seam (d_wall = 5.4 A) laterally by ~8.2 A before both Tag_S1 and Tag_S2 can seat.
+  3. Internal-loop steric occlusion: When the Tag hairpin sits in an internal loop of a folded host protein, bulky host domains attached to both adjacent Tag termini further block any side-on toehold invasion of a closed cleft.
+  4. Crucial nuance in Family A data: The sensitivity of Chai-1/AF3 to a single mutation at position 86 (A2 V86T: 100% zipped; A1 V86: 60% AF3 / 100% Chai-1; A3 V86E: 80% AF3 / 0% Chai-1) strongly suggests A1/A3 may sit closer to a 1-5 kcal/mol tipping point rather than Family C's irreversible >10 kcal/mol lock (7.3 HBs stable at 350 K). Because AF3/Chai-1 model ratios are not Boltzmann populations (missing explicit water desolvation and backbone entropy), direct MD/PMF is required before finalizing Family A's fate.
+
+1.3 Structural and Sequence Determinants Separating Breathing (1-3 kcal/mol) from Kinetic Traps (>6-10 kcal/mol)
+1. Mechanical coupling of cleft walls to the autonomous core: Family A's 17 non-cleft core residues sit behind the cleft in the 4-helix bundle, while outer C_b3(77-79) has only 3 heavy-atom contacts (<4.5 A) to a3. Thus C_b3-C_b4 acts as an unanchored flap that collapses 8 A without straining the core. By contrast, Family B anchors C_b3 with 49 contacts to a1 plus 61 to C_b2, and C_b5 with 24 contacts to a3 over an orthogonal rigid sheet (C_b1--C_b4); closing requires tearing walls off a dense hydrophobic buttress, keeping p_open = 1.000 even at 350 K.
+2. Cleft-floor hydrophobic burial upon closure (DeltaSASA_apolar_close): Family A exposes 868 A^2 of apolar cleft SASA (Tag buries 514 A^2). Every 100 A^2 of cleft floor buried by C_b4 collapse adds ~1.5-2.5 kcal/mol hydrophobic driving force; burying 300-450 A^2 alongside 4-5 strong HBs (minus only weak C_b3 melting) readily pushes DeltaG_open past 5-9 kcal/mol.
+3. Cross-seam register complementarity vs steric/electrostatic frustration: Small/hydrophobic sidechains at opposing antiparallel pairs (54-85, 56-83, 58-81 on Face 1; 53-86, 55-84, 57-82 on Face 2) create a dry steric zipper, whereas buried unpaired charges or bulky clashes at 5.4 A destabilize closure.
+4. Loop tether slack: Excess length in the a3-b3 and b4-a4 linkers lets C_b4 translate 8 A without unwinding a3 or perturbing catalytic K95 on a4.
+
+QUESTION 2: RATIONAL ANTI-ZIP DESIGN ON FAMILY A VS FOLD CHOICE
+
+2.1 Critical Assessment of Anti-Zip Strategies on Family A
+(a) Proline on C_b4 (HIGH RISK, AVOID): In holo (C_b2--[Tag_S1--Tag_S2]--C_b4--C_b3), Tag_S2 and apo-zipped C_b2 bind the EXACT SAME inward H-bonding edge of C_b4. Putting Pro at an inward-NH position destroys holo Tag_S2 H-bonding and distorts C_b4 backbone geometry around catalytic E87. Putting Pro at an outward-NH position breaks C_b4--C_b3 HBs instead, accelerating C_b3 melting and promoting collapse onto C_b2.
+(b) Electrostatic repulsion on C_b4 (e.g., V86E in A3) and symmetric negative design across C_b2/C_b4 (MODERATE LEVER, WATCH ACTIVE SITE):
+  1. Single-residue charges on C_b4 (like V86E) help primarily via desolvation penalty if position 86 points into the hydrophobic cleft floor upon zipping, OR via repulsion if paired with a like charge on C_b2. However, placing E86 immediately adjacent to catalytic E87 risks shifting E87's pKa and perturbing the local electrostatic field needed for K95 deprotonation / Y66 oxyanion stabilization. Always re-measure catalytic P_NAC and E87 pKa (PROPKA/constant-pH) on A3.
+  2. Best sequence-level negative design: Place a pair of like-charged or bulky residues on opposing C_b2 and C_b4 positions that directly face each other at d_wall = 5.4 A (e.g., on the solvent-exposed face of pairs 54/85 and 56/83, or floor-facing pairs 53/86 and 55/84 if salt-bridged to complementary Tag_S1/Tag_S2 residues in holo). Because C_b2 and C_b4 are separated by 13.6 A in holo (and contact Tag instead of each other), this is geometrically orthogonal to Tag binding.
+  3. Limitations: At 150 mM salt (Debye length ~8 A), a single solvent-exposed like-charge pair provides only ~0.8-1.5 kcal/mol — enough to tip a 1-3 kcal/mol marginal case, NOT enough to overcome a 6-8 kcal/mol hydrophobic+HB zip. Furthermore, a floating strand C_b4 can shift register by +/-2 residues to evade a single-point clash unless 2-3 consecutive pairs are covered.
+(c) Mechanical re-anchoring of C_b3-C_b4 to a3/a4 (HIGHEST-LEVERAGE FIX ON FAMILY A):
+  Increasing C_b3--a3 packing from 3 contacts to >= 25-35 contacts (hydrophobic knob-into-hole packing plus loop shortening/stiffening of a3-b3 and b4-a4) directly replicates Family B's mechanical wedge without altering the inward Tag-binding edge or E87/K95. However, this requires backbone/loop remodeling (fixed-backbone sequence redesign alone rarely creates 25+ new contacts across a gap) followed by full holo catalytic MD verification.
+
+2.2 Fold Choice Verdict: Family B and One-Sided Edge Cradles vs Repaired Family A
+1. Family B (mechanically wedged open two-sided cradle) is fundamentally safer than Family A for fast nM-uM k_on: it enforces p_open = 1.000 topologically rather than fighting an unfavorable sequence tug-of-war. Two mandatory counter-checks on Family B before crowning it: (i) confirm holo catalytic geometry/P_NAC matches Family A's 0.76 (not yet stated for B), and (ii) guard against apo homodimerization/aggregation, because B-opt has a higher total apolar fraction (48.2% vs 42.2%) and a permanently exposed 944 A^2 cleft with two open beta-edges (enforce negative-design edge gatekeepers and run apo 2x homodimer checks). Also note B-s02 partially narrowed to 11.1-12.6 A, confirming that B-pretriad/B-opt's strong wall-to-helix packing must be preserved during optimization.
+2. Dog-like one-sided exterior beta-edge cradle (implemented on a patent-free alpha/beta fold, not Ig-like) has the lowest theoretical kinetic barrier of all topologies: zero cleft-collapse mode, ~3-10x wider solid-angle capture cone than a narrow two-sided slot, and minimal steric penalty when the Tag hairpin sits in an internal host protein loop. Its trade-off is fewer Catcher-Tag backbone HBs (5-7 vs 11-13), demanding stronger pre-organization of the Tag hairpin, strong interfacial hydrophobic/electrostatic anchoring, and high k_iso.
+3. Recommended portfolio allocation: Make Family B the primary two-sided lead (subject to P_NAC and monomeric solubility); measure A1/A3 DeltaG_open first and only invest in Family A re-anchoring/negative design if DeltaG_open <= 4 kcal/mol or if Family B fails catalysis/solubility; keep a de novo alpha/beta one-sided edge design as the next-generation fallback if internal-loop insertion assays show steric k_on loss in two-sided cradles.
+
+QUESTION 3: FFS VS PMF / WEIGHTED ENSEMBLE STRATEGY (DT = 2.0 FS, CPU VS 2X RTX 4090S)
+
+3.1 Critical Evaluation of Full Bimolecular FFS vs Unimolecular Apo Closed->Open FFS
+(a) Full bimolecular FFS (75k atoms, 0.15 us/day/GPU = 0.30 us/day on 2x RTX 4090s at dt = 2.0 fs) is BOTH computationally intractable and statistically unreliable:
+  1. Severe orthogonal slow-mode pruning bias: Bimolecular capture couples four slow coordinates (apo cleft opening, 16-aa Tag hairpin folding/register, 6D orientational search into a narrow slot, and interfacial desolvation/misregistered beta-strand traps). Any 1D FFS progress coordinate will severely prune rare productive branches, yielding 2-6 orders of magnitude rate error.
+  2. Trial length explosion: Once the Tag forms a nonspecific encounter complex on the Catcher surface, returning to basin A (d >= 25 A) or committing to the next docked interface takes 10-500 ns per trial, NOT 10-50 ps. Even at an optimistic 20-30 ns mean trial length across 10-12 interfaces x 300 trials (~3,500 trials = 70-105 us), a single variant requires 230-350 days on 2x RTX 4090s.
+  Verdict: Do NOT run full bimolecular FFS for design screening or ranking.
+(b) Unimolecular apo Closed->Open FFS (20k-26k atoms, 0.48 us/day/GPU = 0.96 us/day on 2x RTX 4090s at dt = 2.0 fs):
+  1. Computationally feasible (~1.2-2.5 us total for 8-10 interfaces x 250-300 trials at ~0.5-1.0 ns mean trial length = 1.3-2.6 days on 2x 4090s), because near-barrier recrossing/return lengths are ~0.2-2 ns rather than hundreds of ns.
+  2. Still strictly unnecessary for most variants! If DeltaG_open <= 1.5 kcal/mol and DeltaG_ddagger_open <= 7 kcal/mol, unbiased MD + PMF already proves fast opening. Conversely, if DeltaG_open > 4.5-5.0 kcal/mol, the variant is ALREADY thermodynamically dead at nM-uM via K_d_eff and p_open, making a precise FFS opening rate pointless. Unimolecular FFS/WE is justified ONLY in the narrow borderline window where thermodynamics is survivable (DeltaG_open <= 3.5-4.0 kcal/mol) yet the barrier is high enough (DeltaG_ddagger_open >= 7.5-8.0 kcal/mol) to risk slow-exchange saturation.
+
+3.2 Parallel Multi-Core CPU Shooting vs Multi-Process GPU Shooting for 10-50 ps Segments at dt = 2.0 fs
+1. Raw compute math for 20k-26k atom OPC PME at dt = 2.0 fs:
+   (a) 1x RTX 4090 at 480 ns/day = 5.56 ps/s -> 10 ps takes 1.8 s; 50 ps takes 9.0 s.
+   (b) 2x RTX 4090s aggregate = 960 ns/day.
+   (c) High-core-count CPU server (64-128 cores, OpenMM CPU platform): optimal scaling is ~4-8 threads/worker at ~2-4 ns/day per 8-core worker (~220-430 s for 10 ps; ~1100-2100 s for 50 ps), giving only ~20-50 ns/day aggregate across the whole server.
+   (d) Raw GPU advantage: 20x to 40x faster than the CPU server.
+2. Overhead trap and exact solution:
+   (a) Naive per-segment GPU process spawning (rebuilding OpenMM Context + CUDA JIT every 10-50 ps) incurs 3-8 s overhead per shot, destroying 60-80% of GPU throughput.
+   (b) Correct architecture: Run 2-3 persistent OpenMM GPU worker processes per RTX 4090 (4-6 total workers across 2 GPUs, using NVIDIA CUDA MPS; each 26k-atom Context takes <300 MB of 24 GB VRAM). Reset state in memory via context.setState() + randomized velocities (<0.5 ms overhead), step in 0.5 ps chunks with in-memory CV evaluation, and write coordinates to disk only upon interface crossing. Packing 2-3 persistent workers per GPU hides Python CV latency and maintains >90% SM utilization.
+   (c) Role of the CPU server: Run asynchronous MBAR/haMSM analysis, trajectory post-processing, and coordinator/queue scheduling; do not run primary explicit-water FFS propagation on CPUs when 2x RTX 4090s are available.
+
+3.3 Critique and Refinement of the Staged Protocol
+The proposed 3-stage protocol is fundamentally sound and vastly superior to bimolecular FFS, with four critical refinements:
+
+Stage (i): Bidirectional 50-100 ns Unbiased Apo MD (310 K, 2-3 replicas each from stripped holo open AND AF3/Chai-1 zipped closed; ~0.3-0.6 us = 0.3-0.6 days on 2x 4090s at dt = 2.0 fs, or half that at 4 fs HMR for rapid screening).
+  (a) Eliminates single-direction hysteresis (critical because Family B was only tested from open and Family C only from closed).
+  (b) Immediate triage:
+    (1) Closed opens spontaneously in <100 ns and open stays open -> PASS directly (skip Stages ii-iii).
+    (2) Both directions interconvert >= 3 times -> direct Boltzmann p_open and rates (skip Stages ii-iii).
+    (3) Open collapses rapidly and closed never opens -> likely high DeltaG_open; proceed to Stage (ii) only if worth quantifying/rescuing.
+    (4) Hysteresis (open stays open AND closed stays closed) -> high barrier (>6 kcal/mol), unknown thermodynamic sign -> MANDATORY Stage (ii).
+
+Stage (ii): Corridor 2D Replica-Exchange Umbrella Sampling (REUS) PMF W(d_wall, n_HB_cross) analyzed with MBAR.
+  (a) Why REUS beats vanilla WT-MetaD here: Beta-sheet zipping/unzipping has sharp cooperative transitions and slow orthogonal C_b3 refolding / cleft-floor dewetting; WT-MetaD risks overfilling into off-pathway helix unfolding and slow reweighting convergence.
+  (b) Key statistical-mechanics speedup: 4 fs HMR is forbidden in FFS (distorts dynamics/kinetics) but is 100% EXACT for equilibrium configurational free energies (partition function Z depends only on potential U(r), independent of atomic masses). Running 40-50 corridor REUS windows along the opening path x 20 ns/window = 0.8-1.0 us takes only ~10-13 hours on 2x RTX 4090s at 4 fs HMR!
+  (c) Mandatory hysteresis & orthogonality controls:
+    1. Seed two independent REUS runs (or split half-windows) from forward (closed->open) and reverse (open->closed) steered trajectories; require |DeltaG_fwd - DeltaG_rev| <= 1.0 kcal/mol.
+    2. Monitor auxiliary orthogonal CVs: n_HB(C_b3, C_b4) (outer-strand refolding in Family A) and N_water_cleft (cleft floor wetting/dewetting). If bimodal hysteresis persists in n_HB(C_b3, C_b4), extend replica exchange or include it as a path-CV component.
+    3. Apply a soft flat-bottom upper-wall restraint on autonomous core CA RMSD (active only above 3.0 A) so umbrella biases cannot unfold the 4-helix backing core.
+
+Stage (iii): Targeted Unimolecular Apo Closed->Open Rate Calculation (ONLY if Stage ii shows +1.5 < DeltaG_open <= +4.0 kcal/mol AND DeltaG_ddagger_open >= 7.5 kcal/mol).
+  (a) Preferred method: 2D WESTPA Weighted Ensemble using Minimal Adaptive Binning (MAB) on (d_wall, n_HB_cross) (plus n_HB_b3b4 in haMSM feature space) with tau = 20-50 ps at dt = 2.0 fs on persistent GPU workers, paired with history-augmented Markov State Model (haMSM) rate estimation (~1-2 days on 2x 4090s).
+  (b) Why 2D WESTPA + haMSM beats vanilla 1D FFS here: (1) immune to 1D branch pruning from C_b3 refolding or register-shifted intermediates; (2) yields BOTH k_open and k_close simultaneously, providing a kinetic-thermodynamic consistency check (-RT ln[k_open/k_close] vs Stage ii DeltaG_open); (3) haMSM converges steady-state rates 5-10x faster than raw WE flux.
+  (c) When to prefer unimolecular Path-CV FFS instead: Only if Stage (ii) reveals a single clean, unbranched 1D saddle along the minimum free-energy path (MFEP) with DeltaG_ddagger_open >= 10 kcal/mol; in that case, define lambda as the Stage (ii) MFEP path-CV s(d_wall, n_HB_cross) (never raw d_wall alone!), place lambda_0 at the 90th percentile of closed-basin fluctuations, and space interfaces so conditional probabilities P(lambda_{i+1}|lambda_i) sit in 0.10-0.30.
+
+3.4 Exact Collective Variables, Calibration Controls, and Quantitative Go/No-Go Thresholds
+
+Collective Variables:
+1. CV1 (d_wall): Centroid CA distance between flanking cleft strands (Family A: C_b2 51-57 vs C_b4 82-87; Family B: C_b3 43-46 vs C_b5 78-81; Spy003: V4-S9 vs C_b1).
+2. CV2 (n_HB_cross): Smooth differentiable coordination number summed over ALL cross-cleft backbone donor-acceptor pairs (all registers, not just native zipped pairs, to capture shifted zips): sum_{i in wall1, j in wall2} [1 - (r_NO / r_0)^6] / [1 - (r_NO / r_0)^12] with r_0 = 3.3 A (or H-O r_0 = 2.5 A with angular weight).
+3. Auxiliary diagnostic CVs: n_HB(C_b3, C_b4) for Family A; cleft water count N_water_cleft (waters within 4.5 A of cleft floor heavy atoms); rigid-Tag backbone clash count (<2.5 A after cleft alignment).
+4. Basin integration (MANDATORY: integrate 2D probabilities over basins, do NOT use single-point saddle/minimum values, which omit open-state conformational entropy):
+   (a) Open binding-competent basin O: d_wall >= (d_wall_holo - 1.5 A) AND n_HB_cross <= 0.5 AND rigid-Tag bb clashes <= 10.
+   (b) Closed basin C: d_wall <= 8.5 A AND n_HB_cross >= 2.0.
+   (c) DeltaG_open = -RT ln [ Integral_O exp(-W/RT) dCV / Integral_{not O} exp(-W/RT) dCV ].
+   (d) DeltaG_ddagger_open = W_saddle(MFEP) - W_min(C) (with committor/reactive-flux correction if WE/FFS is run).
+
+Mandatory Calibration Controls (run through identical Stage ii REUS pipeline):
+1. Negative control (irreversible closed trap): Family C. Expected: DeltaG_open >= +6.0 kcal/mol, DeltaG_ddagger_open >= 12 kcal/mol.
+2. Positive control (functional autoinhibited fast catcher): Full-length SpyCatcher003 (V4-S9 opening off C_b1). Expected: DeltaG_open <= +2.0 to +2.5 kcal/mol and DeltaG_ddagger_open <= 7.0 kcal/mol. This anchors any ff19SB+OPC systematic beta-HB offset against experimental k_2 = 5.5e5 M^-1 s^-1.
+3. Positive controls (constitutively open clefts): Family B-pretriad and DogCatcher. Expected: DeltaG_open <= 0.0 kcal/mol (p_open >= 0.5-0.95).
+
+Quantitative Go/No-Go Thresholds (targeting k_2 >= 2e3 M^-1 s^-1 at pH 7.0-7.4, low uM-nM):
+1. GREEN / GO (advance directly to wet-lab / holo catalysis validation; skip Stage iii):
+   DeltaG_open <= +1.5 kcal/mol (p_open >= 0.08) AND DeltaG_ddagger_open <= 7.0 kcal/mol (k_open >= ~1e2-1e3 s^-1) AND PMF hysteresis <= 1.0 kcal/mol.
+2. YELLOW / CONDITIONAL (run Stage iii 2D WESTPA+haMSM or Path-CV FFS, OR apply targeted anti-zip redesign):
+   +1.5 < DeltaG_open <= +3.0 kcal/mol (0.008 <= p_open < 0.08) AND DeltaG_ddagger_open <= 9.5 kcal/mol.
+   To pass Stage (iii) without redesign, require measured k_open >= 1.0 s^-1 (prevents slow-exchange rate cap at low uM) AND verified holo catalysis (P_NAC >= 0.5) plus tight holo binding.
+3. RED / NO-GO (reject or perform structural re-anchoring; do NOT spend Stage iii FFS/WE compute):
+   DeltaG_open > +3.5 to +4.0 kcal/mol (p_open < 0.0015-0.003; >300x-650x penalty on both k_on_CS and K_d_eff) OR DeltaG_ddagger_open > 11.0 kcal/mol (k_open <= 0.01-0.1 s^-1).
+   If SpyCatcher003 control reads anomalously closed (> +3.0 kcal/mol), halt and diagnose CV/force-field bias before rejecting designs.

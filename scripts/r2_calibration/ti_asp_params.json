@@ -1,0 +1,43 @@
+{
+  "variant": "TI_ASP",
+  "method": "xtb_6.5.1_gfn2_alpb_water + 2frag_antechamber_am1bcc_gaff2",
+  "q_ref_ff14SB_block_sum": -0.01095,
+  "q_bcc_raw_sum": -0.3072,
+  "delta_shift_per_anchor": 0.148125,
+  "q_locked_sum": -0.01095,
+  "q_lys_block": 0.597925,
+  "lys_charges": {
+    "CE": 0.260925,
+    "HE2": 0.1047,
+    "HE3": 0.1047,
+    "NZ": -0.774,
+    "HZ2": 0.4508,
+    "HZ3": 0.4508
+  },
+  "asx_charges": {
+    "CB": 0.006725,
+    "HB2": 0.0352,
+    "HB3": 0.0352,
+    "CG": 0.5563,
+    "OD1": -0.8815,
+    "OD2": -0.7488,
+    "HD2": 0.388
+  },
+  "ff14sb_ref_lys": {
+    "CE": 0.32604,
+    "HE2": -0.03358,
+    "HE3": -0.03358,
+    "NZ": -1.03581,
+    "HZ2": 0.38604,
+    "HZ3": 0.38604
+  },
+  "ff14sb_ref_asx": {
+    "CB": -0.0316,
+    "HB2": 0.0488,
+    "HB3": 0.0488,
+    "CG": 0.6462,
+    "OD1": -0.5554,
+    "OD2": -0.6376,
+    "HD2": 0.4747
+  }
+}

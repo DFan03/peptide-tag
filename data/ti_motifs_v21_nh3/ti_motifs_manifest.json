@@ -1,0 +1,110 @@
+[
+  {
+    "track": "track1a_beta_ppii",
+    "ts1_fallback": false,
+    "exit_ccd": "NH3",
+    "pdb_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track1a_beta_ppii_ti_sp3.pdb",
+    "cif_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track1a_beta_ppii_ti_sp3.cif",
+    "d_NZ_CG_A": 1.52,
+    "trans_dihedral_deg": 180.0,
+    "catcher_motif_len": 3,
+    "tag_len": 14,
+    "tag_seq": "GSVIVDSGAYTPSG",
+    "covalent_bond": [
+      [
+        "A",
+        1,
+        "NZ"
+      ],
+      [
+        "B",
+        6,
+        "CG"
+      ]
+    ],
+    "d_tag_NC_A": 4.324,
+    "d_tag_CA3_CA12_A": 5.146
+  },
+  {
+    "track": "track1b_beta_hairpin",
+    "ts1_fallback": false,
+    "exit_ccd": "NH3",
+    "pdb_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track1b_beta_hairpin_ti_sp3.pdb",
+    "cif_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track1b_beta_hairpin_ti_sp3.cif",
+    "d_NZ_CG_A": 1.52,
+    "trans_dihedral_deg": 180.0,
+    "catcher_motif_len": 3,
+    "tag_len": 14,
+    "tag_seq": "GSVIVDSGAYTVSG",
+    "covalent_bond": [
+      [
+        "A",
+        1,
+        "NZ"
+      ],
+      [
+        "B",
+        6,
+        "CG"
+      ]
+    ],
+    "d_tag_NC_A": 6.305,
+    "d_tag_CA3_CA12_A": 4.802
+  },
+  {
+    "track": "track2_radial_ncap",
+    "ts1_fallback": false,
+    "exit_ccd": "NH3",
+    "pdb_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track2_radial_ncap_ti_sp3.pdb",
+    "cif_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track2_radial_ncap_ti_sp3.cif",
+    "d_NZ_CG_A": 1.52,
+    "trans_dihedral_deg": 180.0,
+    "catcher_motif_len": 9,
+    "tag_len": 14,
+    "tag_seq": "GSVIKTSGDYTPSG",
+    "covalent_bond": [
+      [
+        "B",
+        5,
+        "NZ"
+      ],
+      [
+        "A",
+        1,
+        "CG"
+      ]
+    ],
+    "h_dot_n_away": 1.0,
+    "d_glu_ncap_min_A": 5.412,
+    "d_asn1N_asnCG_A": 3.95,
+    "d_v26f_clamp_lys_A": 4.163,
+    "d_n1N_od1_A": 2.9,
+    "d_tag_NC_A": 4.5,
+    "d_tag_CA3_CA12_A": 4.986
+  },
+  {
+    "track": "track3_open_saddle",
+    "ts1_fallback": false,
+    "exit_ccd": "NH3",
+    "pdb_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track3_open_saddle_ti_sp3.pdb",
+    "cif_path": "<HOME>/protein-design/peptide_tag/data/ti_motifs_v21_nh3/track3_open_saddle_ti_sp3.cif",
+    "d_NZ_CG_A": 1.52,
+    "trans_dihedral_deg": 180.0,
+    "catcher_motif_len": 3,
+    "tag_len": 12,
+    "tag_seq": "GSIVTDSGYTSG",
+    "covalent_bond": [
+      [
+        "A",
+        1,
+        "NZ"
+      ],
+      [
+        "B",
+        6,
+        "CG"
+      ]
+    ],
+    "d_tag_NC_A": 39.575
+  }
+]

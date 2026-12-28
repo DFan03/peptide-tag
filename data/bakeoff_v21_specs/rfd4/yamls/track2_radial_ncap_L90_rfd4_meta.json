@@ -1,0 +1,24 @@
+{
+  "track": "track2_radial_ncap",
+  "target_len": 90,
+  "tag_len": 14,
+  "fixed_catcher_res": [
+    17,
+    18,
+    36,
+    53,
+    74
+  ],
+  "triad_res": [
+    17,
+    36
+  ],
+  "expected_motif_aa": {
+    "17": "N",
+    "18": "V",
+    "36": "E",
+    "53": "S",
+    "74": "F"
+  },
+  "self_lock_ban_aa": "K"
+}

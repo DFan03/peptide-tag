@@ -1,0 +1,53 @@
+ROUND 9B -> WAVE-4B v4.2 7-POINT CHANGE-LOG & REBUTTAL
+DATE: 2026-12-13
+AUTHOR: sci-r9c-wave4b (gemini-4-neon-high)
+SPEC FILE: docs/spec_wave4b_3way_pretriad_v42_2026-12-13.md
+SCOPE: Resolution of all 7 blocking patches from docs/audit_round9b_wave4b_carbon_2026-12-13.txt plus direct work check of Wave-4 v4.1 Stage 2.
+
+PATCH 1 (Step-0 Crystal Type I'/II' Beta-Hairpins + Strict Hygiene + 0-Lys Fix): RESOLVED.
+- Extracted and verified exact crystal [N,CA,C,O] backbones from work:<DATA_ROOT>/peptide_tag/reference/structures/2B3P.pdb:
+  (a) 2B3P:A:16-31 (L=16, canonical 2:2 Type I', d_NC=3.84 A, 8 cross-strand HBs, phi8=+50.4/psi8=+36.8, phi9=+91.9/psi9=-8.4; +Face A = {2,4,6,11,13,15}).
+  (b) 2B3P:A:109-124 (L=16, canonical 2:2 Type II', d_NC=4.27 A, 8 cross-strand HBs, phi8=+75.9/psi8=-131.8, phi9=-94.9/psi9=+4.1; +Face A = {2,4,6,11,13,15}).
+  Note: Direct dihedral audit of 2B3P:A:151-164 revealed a 4-residue alpha_R-alpha_R-alpha_L turn with a pos-4 beta-bulge breaking alternating face parity; it is therefore rejected in favor of the two clean 2:2 hairpins 2B3P:16-31 and 2B3P:109-124.
+- Caught and fixed non-catalytic Lys bug in Round 9B's example sequence RVTYEVTQGTYKVQVE (K12 -> R12 => RVTYEVTQGTYRVQVE) enforcing strictly 0 Lys in pre-triad Tags so no non-catalytic amine competes during Stage-2 isopeptide crosslinking.
+- Locked 3 programmatically verified 16-aa candidates (plus 1 optional):
+  H1_Ip_QG  = RVTYEVTQGTYRVQVE (2B3P:16-31, Q-G, q=0,  GRAVY=-0.706, w5=+0.580, max_ref_id=18.8%)
+  H2_Ip_EG  = RITYRVTEGTYEVQVQ (2B3P:16-31, E-G, q=0,  GRAVY=-0.688, w5=+0.440, max_ref_id=12.5%)
+  H3_IIp_GT = RVTYEVTGTTYRIQVQ (2B3P:109-124, G-T, q=+1, GRAVY=-0.512, w5=+0.580, max_ref_id=18.8%)
+  All 3 pass check_tag_hygiene(..., "track1b") == True, 0 K/C/W/P, <=2 Y/F, 0 contiguous [VILFYM]{2,}, 0 NG/DG/GK/DS/DN/DP/RR/R..R/N-[^P]-[STC], hard-ban 1UBQ/CLN025/TrpZip/WT-GB1/WT-2B3P, and <25% seqID to all reference hairpins.
+
+PATCH 2 (Step-0 Outward +Face-A Orientation & 3-Mode AF3 Self-Consistency Gate): RESOLVED.
+- Fixed _graft_uhairpin_on_sfgfp azimuthal sweep (az0 in 0..345 step 15 deg) to require hits_14A(cent + 5*v_FaceA) == 0 AND dmin_sfGFP(cent + 8*v_FaceA) >= dmin_sfGFP(cent - 8*v_FaceA) + 1.5 A, plus preflight >=7 intra-tag HBs, >=12/16 DSSP E, d_NC<=5.0 A, 0 clashes <2.4 A.
+- Locked mandatory 3-mode AF3 pre-design gate before ANY binder generation:
+  (a) sfGFP-LoopA Chimeric-MSA (matched 2-aa GS/SG stems): CA-RMSD<=1.5 A, d_NC<=5.5 A, >=5 HBs, >=75% DSSP E, Tag CA pLDDT>=75.0, sfGFP core RMSD<=1.0 A.
+  (b) Free-Tag AF3_1seq 1x: med CA-RMSD<=1.8 A (best<=1.5 A), d_NC<=6.0 A, >=4 HBs, 0 helix, CA pLDDT>=62.0.
+  (c) Free-Tag AF3_1seq 2x homodimer: max_ipSAE<0.20 and max_ipTM<0.30.
+  Top passing template H_win is locked across all 3 tracks for an apples-to-apples bake-off.
+
+PATCH 3 (Track A - Fixed RFD4-PPI Official Recipe & Frozen-Pocket Seq 2): RESOLVED.
+- Fixed C_CATH to 3-level "3.30.x" / "3.40.x" (or omitted for unconditional; NEVER "3.30"/"3.40"), recycle_strategy=medium/front_loaded, prevalidate_inputs=true, compile_lengths=null.
+- Locked bilateral sparse 6-atom +Face-A sidechain-tip C_HOT across BOTH strands (S1: 178[CE1,OH], 180[CG1]; S2: 185[CE1,OH], 187[CG1]; 0 CA, 0 -Face B), C_CRDGRP=0 on A/*/*/[N,CA,C,O], C_SEQ=true on A/*/*/*.
+- Enforced Wave-2B core QC (bad_cn==0, ge14>=35, Rg 11.0-13.5 A, sfgfp_bsa==0, d_min_gfp>=5.0 A, bilateral S1+S2 contacts >=3 each) + symTM<0.45 incl 1UBQ.
+- Allocated 5 unique AF3 slots: top 3 untouched 0-Cys raw RFD4 co-designed seqs (pI 3.6-6.5) + top 2 surface-only SolubleMPNN (temp=0.10, omit_AA="CW", 0.0 D/E bias) with ALL core (rASA_apo<0.20) AND Tag-pocket (d_heavy<=5.0 A; redesign strictly rASA_apo>=0.25 & d_heavy_Tag>5.5 A) frozen.
+
+PATCH 4 (Track B - BoltzGen v0.3.2 Pure Binder & All-Track 1UBQ FTO Restoration): RESOLVED.
+- Deleted `if "1ubq" in rp.stem.lower(): continue` across ALL 3 tracks (plus added a mandatory dry-test feeding 1UBQ.pdb itself and asserting max_sym_tm>=0.98 & fto_pass==False).
+- Enforced L=94..104, symTM<0.45 against all blacklist_pdbs INCLUDING 1UBQ.pdb, <25% global & 30-aa window seqID to 1UBQ, <30% seqID to blacklisted Catchers.
+- Locked exact BoltzGen v0.3.2 CLI: `--protocol protein-anything --num_designs 16 --budget 8 --inverse_fold_avoid C --additional_filters filter_cysteine=true --devices 1 --cache <DATA_ROOT>/pd/weights/boltzgen` with YAML `binding: 178,180,185,187` and `not_binding: 1..172,193..258`, pre-checked via `boltzgen check`.
+
+PATCH 5 (Track C - Fixed ColabDesign Tag-Sliced tag_i_ptm=1.0 & Stage-4 Semigreedy): RESOLVED.
+- Kept built-in unsliced `weights["i_ptm"] = 0.0` (blocking 238-aa sfGFP barrel attraction) and added verified Tag-sliced `tag_i_ptm = 1.0 - confidence.predicted_tm_score(..., residue_weights=tag_binder_mask, asym_id=inputs["asym_id"], use_jnp=True)` (`weight=1.0`; verified from colabdesign/af/model.py:240 & confidence.py:113-170 that loss is minimized, so `1.0 - score` maximizes Tag<->Catcher ipTM with 0 weight on the 238 sfGFP barrel residues).
+- Relaxed binder-sliced `_get_helix_loss` from -0.30 to -0.12; raised `plddt=0.5`, `i_pae=1.0` (Tag-sliced); ramped `host_rep` gradually `0.05 -> 0.35`; locked official `65/45/10` + Stage-4 `design_pssm_semigreedy(hard_iters=32, rm_aa="C")` with no rigid Kabsch seed pre-docking across 6 hoisted trajs (3x L=96, 3x L=102).
+
+PATCH 6 (Symmetric 5+5+5=15 Deduplicated Bake-Off, Matched 2-aa GS/SG loop_gfp & Unseen loop_halo): RESOLVED.
+- Equalized to 5 + 5 + 5 = 15 unique hash-deduplicated designs (0 s01==s02 duplicates).
+- Matched `loop_gfp` stems to exact 2-aa `GS/SG` (eliminating Wave-4's 5-aa GGGGS mismatch).
+- Locked pre-triad pass gate: `holo max_ipSAE>=0.55 & med>=0.45 (CA-RMSD<=2.0 A, d_NC<=6.5 A)`, `apo1x med_pTM>=0.75 & med_pLDDT>=80 (apo-holo RMSD<=2.0 A)`, `loop_gfp max_ipSAE_tag>=0.50 & med>=0.40 & nontag<0.15 & bsa_nt<=250 A^2`, plus immediate winner verification on `apo2x max_ipSAE<0.25` AND unseen `HaloTag7SS` (`loop_halo max_ipSAE_tag>=0.45 & nontag<0.15`).
+
+PATCH 7 (Sequential work:0 Compute Layout — Zero cloud Contention): RESOLVED.
+- Because cloud:0 and cloud:1 are both busy running MD (73-76% util), defaulted the entire ~1.7 GPU-hr (~100-110 min) benchmark cleanly and sequentially onto work:0 (A100 80GB): Step-0 AF3 (~6m) -> Track A RFD4 (~25-30m) -> Track B BoltzGen (~20-25m) -> Track C ColabDesign (~30-35m) -> Step-1 AF3 (~15-18m), with zero cloud interference (parallel cloud Track C noted strictly as an optional speedup only if cloud MD finishes early).
+
+WAVE-4 v4.1 STAGE-2 SUMMARY (Direct work Check):
+- All 24 Stage-2 control fold jobs completed (`wave4_v41_stage2.log`); PID 1940023 is finalizing TSV aggregation (`summary_wave4_stage2_af3.tsv` not yet flushed).
+- Direct `af3_stage2/preds/*_summary_confidences.json` scan confirms `rfd4_T3_L94_cath__bb08_t1__s01` is the lone Tag-binding hit (`loop_halo ipTM=0.800, max_ipSAE_tag=0.4006, med=0.3784, nontag=0.0148` vs `bare_host_halo=0.240`, `loop_gfp ipTM=0.610, ipSAE_tag=0.1167`), yet still fails `tag_scrambled (0.470)`, `apo2x (0.300)`, and `apo1x`.
+- All 7 other unique Stage-2 survivors failed both `loop_gfp` (`0.160-0.340`) and `loop_halo` (`0.120-0.430`), with `bb04`/`bb10` binding scrambled Tag stronger (`0.590`/`0.510`) and `bb02`/`bb05` failing `apo2x` (`0.570`/`0.670`).

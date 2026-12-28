@@ -1,0 +1,4 @@
+control_id	paper	reason	expected_label
+pending_sdip01_03	Milles & Baker bioRxiv 2026 (10.64898/2026.08.13.744004)	SI Table S1 not attached in bioRxiv main 22-p PDF / PMC13640782 XML; Zenodo deposit pending final publication	Monodisperse RT-stall heterodimers (reacts 60C 1h, ~0% 1h RT)
+pending_sdip_agg	Milles & Baker bioRxiv 2026 (10.64898/2026.08.13.744004)	SI Table S1 failing Phe/Trp-rim DIPcatchers (76% SEC aggregation/oligomerization) not yet released	Catcher SEC aggregation / oligomerization fail
+pending_dnipb3_and_rescue	Srisantitham & Tezcan JACS 2025 (10.1021/jacs.5c03319, PMC12065602)	dnIPB-3 (118 aa, AF2 pLDDT>93 random coil) and dnIPB-3_-8aa rescue (110 aa, 100% IPB) reside in ACS/PMC SI PDF gated by Cloudflare/403	dnIPB-3 unfolded coil vs dnIPB-3_-8aa folded 100% IPB

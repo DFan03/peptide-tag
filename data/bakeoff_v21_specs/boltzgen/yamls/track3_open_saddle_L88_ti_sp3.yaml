@@ -1,0 +1,66 @@
+entities:
+- file:
+    path: <HOME>/protein-design/peptide_tag/data/ti_motifs_v21/track3_open_saddle_ti_sp3.cif
+    msa: empty
+    include: all
+    structure_groups:
+    - group:
+        id: A
+        visibility: 1
+    - group:
+        id: B
+        visibility: 1
+    - group:
+        id: W
+        visibility: 1
+    - group:
+        id: X
+        visibility: 1
+    - group:
+        id: Y
+        visibility: 1
+    not_design:
+    - chain:
+        id: A
+    - chain:
+        id: B
+    - chain:
+        id: W
+    - chain:
+        id: X
+    - chain:
+        id: Y
+    binding_types:
+    - chain:
+        id: B
+        binding: all
+    design_insertions:
+    - insertion:
+        id: A
+        res_index: 1
+        num_residues: 20..20
+    - insertion:
+        id: A
+        res_index: 2
+        num_residues: 22..22
+    - insertion:
+        id: A
+        res_index: 3
+        num_residues: 21..21
+    - insertion:
+        id: A
+        res_index: 4
+        num_residues: 22..22
+constraints:
+- total_len:
+    min: 103
+    max: 103
+- bond:
+    atom1:
+    - A
+    - 21
+    - NZ
+    atom2:
+    - B
+    - 6
+    - CG

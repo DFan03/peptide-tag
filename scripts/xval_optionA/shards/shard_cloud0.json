@@ -1,0 +1,334 @@
+{
+  "shard": "shard_cloud0",
+  "n_tasks": 41,
+  "tasks": [
+    {
+      "control_id": "ctl_spy003",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy001_e77d",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy001_e77d",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy001_e77d",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy003_e77q",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "late_tier1"
+    },
+    {
+      "control_id": "ctl_spy003_e77q",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "late_tier1"
+    },
+    {
+      "control_id": "ctl_spy003_e77q",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "late_tier1"
+    },
+    {
+      "control_id": "ctl_r2",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_r2",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_r2",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_r2",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_snoop",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_snoop",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_snoop",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_snoop",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_3kptN",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_3kptN",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_3kptN",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_3kptN",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_lemon",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_spy001_e77d",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail_tier1"
+    },
+    {
+      "control_id": "ctl_spy001_e77d",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail_tier1"
+    },
+    {
+      "control_id": "ctl_spy001_e77d",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail_tier1"
+    },
+    {
+      "control_id": "ctl_spy001_f75v_f92a_i3y",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail_tier1"
+    },
+    {
+      "control_id": "ctl_spy001_f75v_f92a_i3y",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail_tier1"
+    }
+  ]
+}

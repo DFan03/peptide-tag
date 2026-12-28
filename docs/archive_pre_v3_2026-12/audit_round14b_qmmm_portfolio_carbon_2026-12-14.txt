@@ -1,0 +1,77 @@
+ROUND 14B FRESH-MEMORY ADVERSARIAL AUDIT (auditor-r14b-qmmm, gemini-4-carbon-high)
+DATE: 2026-12-14T00:36Z
+TARGET: docs/analysis_wave5c_and_qmmm_plan_2026-12-14.md vs raw TSV/JSON/PDB/scripts on <WORKSTATION>, work, and cloud
+
+1. VERBATIM METRIC RECONCILIATION (100% SCIENTIFIC CONCLUSIONS CONFIRMED)
+- w5b_bb08_s1_mc_4h (20.0 ns, 400 frames): core_rmsd=0.990 A (8-20ns: 1.016 A), d_NZ_CG=3.639 A (8-20ns: 3.686 A), BD=71.16 deg (8-20ns: 74.13 deg), P_NAC=0.760 (>10ns: 0.770; 8-20ns: 0.759), p_dual_reach=0.200 (8-20ns: 0.2822 over 241 frames >=8000 ps, 0.2833 over 240 frames >8000 ps), p_shuttle=0.1275 (8-20ns: 0.1909/0.1917), waters_4A_nz=0.028 (8-20ns: 0.041), hb_OD1(8-20ns)=0.506(Y66 prot)+0.394(triad)/0.000(water). Early live w5b_bb08_s1_ti_4h_rep1 frames (0.80-1.25 ns on cloud:0) already show 8/10 p_dual_reach=1.000, waters_4A_nz=0.000, rmsd=0.83-1.01 A, omega=-33 to -38 deg.
+- Demotion of bb08_s2 CONFIRMED: w5b_bb08_s2_mc_4h drifted to d_NZ_CG=5.0231 A, P_NAC=0.005 (0.000 in 8-20ns and >10ns), p_dual=0.000; w5b_bb08_s2_ti_4h_rep1 has E70 locked to K95 (p_glu_near_lys=0.980 full / 0.996 in 8-20ns, p_glu_near_leave=0.0025, p_dual=0.0025, n_toggle=0, waters_4A_nz=0.471, hb_OD1_water=0.711 full / 0.863 in 8-20ns). Exclude from priority QM/MM and cancel apo MD.
+- Per-sample 1HZH IgG1 audit CONFIRMED: arm1_benchmark_af3.py L225-265 took cross-sample min(igg_d_fcrn_A) and max(igg_partner_glycan_clashes) across 5 unconstrained monomeric-Fc samples (common_wave5c.py L331-370 omitted Chain K). On 1HZH.pdb, H:S428.CA sits 3.965 A from Chain K heavy atoms (2.915 A all-heavy; d(H:S428.CA, K:S428.CA)=29.892 A across homodimer). Coherent per-sample joint pass confirms 8/12 pass CH3_S428, 5/12 pass HC_C, and 3 bb08_s1 designs pass BOTH sites + sfGFP-172/22:
+  * w5c_arm2B_s1_res1_T86_E91_T2: CH3 s0=0.7769 (ipTM=0.93, nt=0.0000, ntBSA=47.9 A2 [note Table 1.2 printed s1's 153 A2; s0 is even cleaner at 47.9 A2], cl=0, dCDR=42.36, dFcRn=12.74, pgCl=0); HC_C s4=0.6510 (ipTM=0.90, nt=0.0000, ntBSA=91.2, cl=0, dCDR=90.86, dFcRn=15.57, pgCl=0).
+  * w5c_arm2B_s1_mpnn3_E86_Q91_T2: CH3 s0=0.7845 (ipTM=0.93, nt=0.0103, ntBSA=69.7, cl=0, dCDR=36.67, dFcRn=10.79, pgCl=0); HC_C s1=0.6214 (ipTM=0.89, nt=0.0000, ntBSA=311.7, cl=0, dCDR=87.17, dFcRn=11.43, pgCl=0).
+  * tA2_v43_L106_340x__bb08_s1_T_std_2: CH3 s0=0.7633 (ipTM=0.92, nt=0.0000, ntBSA=53.0, cl=0, dCDR=43.41, dFcRn=11.92, pgCl=0); HC_C s4=0.6161 (ipTM=0.89, nt=0.0000, ntBSA=122.7, cl=0, dCDR=90.28, dFcRn=14.95, pgCl=0).
+- Orthogonal Chai-1 audit CONFIRMED: tB_B2_s3_T_inv_2_v04 has apo1_med_pTM=0.8420, holo=0.6668/0.7738, min_d_KA=3.909 A, med_BD=49.86 deg, holo_vs_af3_CA_RMSD=0.916 A, apo2x=0.0000/0.1677 (sole high-confidence catalytic dual-oracle hit; bb08_s2_T_std_2 had holo ipSAE=0.0349). mpnn3 (apo1=0.8526, apo2x=0.0000/0.1735) and res1 (apo1=0.8466, apo2x=0.0000/0.2470) confirm zero Chai-1 dimerization.
+
+2. BLOCKING BUGS & SURGICAL CODER OVERRIDES BEFORE LAUNCHING P1-A, P1-B, P2 & CLOUD:0 PRUNING
+
+BCO-14B-1 [BLOCKING CRASH + CHARGE BUG IN scripts/r2_calibration/run_xtb_ti_scan_r2.py — PATCH LOCAL & WORK BEFORE P1-A/P1-B]:
+Real-artifact dry-carve on t5_r8_A0A016QLI0_478_ti_rep1_final.pdb CRASHED HARD with:
+  KeyError: "Atom H2 missing in Amber template PRO (('A', '1', 'PRO'))"
+Two root causes verified in run_xtb_ti_scan_r2.py:
+  (a) OpenMM 8.6.1 PDBFile.writeFile names N-terminal -NH3+ protons (H, H2, H3) (NO H1!) and N-terminal Proline NPRO protons (H2, H3) (NO H1, NO H; both t5_r8 Chain A PVAQG... and Chain B PELLK... start with NPRO!). L186 checks `if "H1" in atom_names and "H2" in atom_names`, which is FALSE on ALL OpenMM N-termini — crashing immediately on NPRO (A:1, B:1) and silently assigning internal neutral residue templates + 2*q(H) = +0.5438 e (instead of +1.0000 e) on every non-Proline N-terminus! Also ff19sb_opc_charges.json N<RES> templates use keys (H1, H2, H3), not H.
+      FIX L186-190:
+        is_nterm = ("H2" in atom_names) and (("H1" in atom_names) or ("H3" in atom_names) or ("H" in atom_names))
+        if is_nterm:
+            if ("N" + base) in prot_db: return "N" + base
+            fb_n = {"ASH": "NASP", "GLH": "NGLU", "LYN": "NLYS"}.get(base)
+            if fb_n and fb_n in prot_db: return fb_n
+        if "OXT" in atom_names:
+            if ("C" + base) in prot_db: return "C" + base
+            fb_c = {"ASH": "CASP", "GLH": "CGLU", "LYN": "CLYS"}.get(base)
+            if fb_c and fb_c in prot_db: return fb_c
+      FIX L538-542:
+        if a["name"] in q_tmpl: full_charges[a["idx"]] = float(q_tmpl[a["name"]])
+        elif a["name"] == "H" and "H1" in q_tmpl: full_charges[a["idx"]] = float(q_tmpl["H1"])
+        elif a["name"] == "H1" and amber_rn == "NPRO" and "H2" in q_tmpl: full_charges[a["idx"]] = float(q_tmpl["H2"])
+        elif a["name"] in ("H1", "H2", "H3") and "H" in q_tmpl: full_charges[a["idx"]] = float(q_tmpl["H"])
+  (b) Catalytic ASP (t5_r8 A:29 ASH) hardcoded to GLH/GLU in build_mm_pcem_environment L466: _build_triad_neutral_or_3h (L227) and carve_first_shell_cluster (L803) support ASP/ASH (CG, OD1, OD2), but L466 hardcodes `glu_loc: "GLH" if ... else "GLU"`, assigning GLH backbone charges (-0.0220 e) instead of ASH (+0.0061 e; -0.0281 e error at A:ASP29.CA M1->M2 boundary).
+      FIX L463-467:
+        glu_is_asp = any(a["resname"].upper() in ("ASP", "ASH") for a in full_atoms if (a["chain"], a["resseq"]) == glu_loc)
+        triad_locs = {
+            lys_loc: "LYN",
+            asx_loc: "ASN" if norm_var == "TI_ASN_5H" else "ASH",
+            glu_loc: ("ASH" if glu_is_asp else "GLH") if norm_var in ("TI_ASP_4H", "TI_ASN_5H") else ("ASP" if glu_is_asp else "GLU"),
+        }
+      (Verified in-memory on work across spy003_s1, 4mli_s1, dog_s1, t5_r8_final [109 atoms, Q=0, even_e=True], and bb08_s1_t0 [122 atoms, Q=0, even_e=True]: 0 errors, exact M1->M2 conservation.)
+
+BCO-14B-2 [EXACT VERIFIED CLI ARGS, ENVS & PBC-CENTERED SNAPSHOT EXTRACTION FOR P1-A & P1-B ON WORK]:
+- Envs: `<DATA_ROOT>/miniforge3/envs/mtgase_prep/bin/python` for run_xtb_ti_scan_r2.py (always pass `--batch-pdbs <all 6 snap*.pdb>` for union charged-residue consistency!); `<DATA_ROOT>/miniforge3/envs/qm_dft/bin/python` for run_gpu4pyscf_sp_r2.py (verified wiring_ok=true, pyscf_dispersion_installed=true).
+- P1-A 18-snap v2.1 controls (`<DATA_ROOT>/peptide_tag/r2_ti_snapshots/`):
+  * Spy003 (`ti_spy003_4h_rep1/*snap{1..6}*.pdb`): `--variant TI_ASP_4H --lys A:34 --asx B:10 --glu A:80`
+  * 4MLI (`ti_4mli_4h_rep1/*snap{1..6}*.pdb`): `--variant TI_ASP_4H --lys C:31 --asx D:117 --glu C:77`
+  * Dog (`ti_dog_5h_rep1/*snap{1..6}*.pdb`): `--variant TI_ASN_5H --lys A:742 --asx B:854 --glu A:803` (NOTE: PDB residue is A:803, NOT prose Glu830! Dog >=5/6 valid + 20-32 kcal/mol barrier MUST pass before unlocking t5_r8 5H).
+- P1-B snapshot extractor & exact triads (`_solvated.pdb` and `.dcd` have identical natoms including OPC M virtual sites):
+  * MANDATORY PBC CENTERING: Because run_xtb_ti_scan_r2.py uses non-periodic Euclidean distances, when writing 6 evenly spaced `p_dual_reach==1 & waters_4A_nz==0 & chiral_match` frames from `.dcd` + `_solvated.pdb`, shift active-site `Lys:NZ` to `(L/2, L/2, L/2)` and minimum-image wrap whole chains and whole `HOH` (`O+H1+H2+M` together) into `[0, L)`, asserting `min_dist(NZ, box_edge) >= 25.0 A` (`>14.0 A` MM shell).
+  * t5_r8_A0A016QLI0_478 (cloud ti_rep1 has 36/241 and ti_rep2 has 61/241 dual_reach==1 frames in 8-20ns): `--variant TI_ASN_5H --lys B:5 --asx A:88 --glu A:29`
+  * w5b_bb08_s1_ti_4h_rep1 (MC_4H_std, cloud:0 finishing ~01:33Z, 8-20ns window): `--variant TI_ASP_4H --lys A:95 --asx B:13 --glu A:87`
+  * w5_s1_std1_ti_4h_rep1 (0-6ns pre-flip diagnostic basin, cloud:1): `--variant TI_ASP_4H --lys A:78 --asx B:13 --glu A:6`
+  * w5b_bb04_v04_ti_4h_rep1 (MC_4H_inv, seed-101_sample-1 verified d_KA=3.634, d_GK=3.566, d_GA=2.756 A; 8-20ns window): `--variant TI_ASP_4H --lys B:4 --asx A:20 --glu A:9` (MC_4H_inv Tag-Lys B:4 + Catcher-Asp A:20 + Catcher-Glu A:9 works seamlessly in run_xtb_ti_scan_r2.py).
+
+BCO-14B-3 [P2 DIMERIC 1HZH Fc (H+K) INPUT & SCORER GUARD]:
+- In crystal 1HZH.pdb, Chain H is 217 aa (`WT_1HZH_FC_217`, A244..K478 `...SLSLSPGK`) while Chain K is 214 aa (A244..S475, missing disordered C-term `PGK`). Use full `217-aa WT_1HZH_FC_217` for BOTH Fc chains so Chain B reuses the existing cached `WT_1HZH_FC_217` MSA (0s jackhmmer): `Chain A` = tagged `WT_1HZH_FC_217` (`CH3_S428`: prefix 170 + `GGGGS` + Tag + `GGGGS` + suffix, `linker_pad=(5,5)`; `HC_C_10aa`: `WT_1HZH_FC_217` + `GGGGSGGGGS` + Tag, `tag_off=227`, `linker_pad=(10,0)`), `Chain B` = untagged `WT_1HZH_FC_217` (chimeric/cached MSA), `Chain C` = Catcher (`single_seq`).
+- Scorer guard: `compute_flank_aligned_host_metrics_v5c` currently checks direct `<2.2 A` clashes ONLY against `Chain A`. For 3-chain Dimeric-Fc jobs, Coder MUST: (1) assert `Chain A + Chain B` Fc dimer C-alpha RMSD vs `1HZH H+K` `<= 2.5 A`, (2) count direct `<2.2 A` heavy clashes of `Chain C` against BOTH `Chain A` (non-tag/linker) AND `Chain B`, and (3) project `Chain C` via `(A+B -> 1HZH H+K)` Kabsch alignment to check `0` clashes (`<2.2 A`) with `1HZH` N297 glycans (`Chains A & B`) and `dCDR >= 10.0 A`, `dFcRn >= 10.0 A` (against both H and K FcRn masks). Also patch `arm1_benchmark_af3.py` `_host_stats` to evaluate coherent per-sample joint pass.
+
+BCO-14B-4 [P2 SINGLE-CYS AF3 VERIFICATION — EXACT 1-BASED INDICES & v04 E53C+E56C CORRECTION]:
+- All 6 leads verified 0 native Cys in Catcher & Tag, with exact 1-based WT residues:
+  * bb08_s1_T_std_2, mpnn3_E86_Q91_T2, res1_T86_E91_T2, res3_E86_Q91_T2 (106 aa): `A:37 = D` (`D37C`, GOLD_RK, `EFPD[37]KVK`/`LVK`).
+  * tB_B2_s3_T_inv_2_v04 (102 aa): CORRECTION — `results/wave5b_v51/trackB/trackB_exit_cys.tsv` ranks `A:53 = E` (`E53C`, GOLD_RK, S_cys=6.3228, `12/12` open azimuths) as `#1` (`cys_top1_res`) and `A:56 = E` (`E56C`, GOLD_RK) as `#2` (`VVVDEE[53]QLE[56]KLK`). Test BOTH `E53C` and `E56C`!
+  * t5_r8_A0A016QLI0_478 (106 aa): `A:50 = S` (`S50C`, charge-neutral preferred GOLD_RK, `GGQS[50]GAQ`) and `A:60 = E` (`E60C`, GOLD_RK, `WTLE[60]ALA`).
+- Run 1-seed AF3 across `holo + apo1x + apo2x` (assert WT-vs-Cys Catcher CA RMSD <= 0.50 A, delta_ipSAE >= -0.03, delta_d(Lys-Asx) <= 0.30 A, and Cys `apo2x` ipSAE < 0.30).
+
+BCO-14B-5 [CLOUD:0 ZERO-RISK SENTINEL QUEUE PRUNING — DO NOT EDIT RUNNING BASH FILE OR KILL PID 2352948]:
+- On `cloud:0`, PID `2352948` (`bash <DATA_ROOT>/peptide_tag/r2_md/run_gpu0_wave5b_cat_md.sh`) is waiting on live child PID `2385908` (`w5b_bb08_s1_ti_4h`). NEVER overwrite `run_gpu0_wave5b_cat_md.sh` in-place (corrupts bash read byte-offset!) and NEVER kill `2352948`. Also `step3b` (`w5b_bb04_v04_ti_4h`) in that script uses risky `--eq-dt-fs 1.0 --dt-fs 1.5 || exit 1` (which NaN'd bb04 `w5_s1_std1_ti_4h` on `cloud:1`).
+- Atomic zero-risk procedure:
+  1. Immediately `touch` in `cloud:<DATA_ROOT>/peptide_tag/r2_md/wave5b_cat_md/`: `.done_step3b_w5b_bb04_v04_ti_4h`, `.done_step4a_w5b_bb04_v03_mc_4h`, `.done_step4b_w5b_bb04_v03_ti_4h`, `.done_step5a_w5b_bb08_s2_apo_310K`, `.done_step5b_w5b_bb08_s2_apo_350K`, `.done_step6a_w5b_bb08_s1_apo_310K`, `.done_step6b_w5b_bb08_s1_apo_350K`. PID `2352948` will finish `w5b_bb08_s1_ti_4h_rep1` + `w5b_bb04_v04_mc_4h` (`4.0 fs`) untouched and exit 0 cleanly.
+  2. Add `w5c_{mpnn3,res1,res3}_{mc_4h,ti_4h,apo}` (`lys=("A","95"), asx=("B","13"), glu=("A","87"), glu_var="GLH"`, staging rank-1 catalytic `holo` `seed-101_sample-4` and rank-1 `apo1x` CIFs) to `SYSTEM_CATALOG` in `run_cloud_md_r2.py` (safe for live Python PIDs).
+  3. Launch a separate script `run_gpu0_wave5c_superstars_md.sh` gated by `while kill -0 2352948 2>/dev/null; do sleep 15; done` running (ALL `TI_ASP_4H` with `--eq-dt-fs 0.5 --dt-fs 1.0`!): `w5b_bb04_v04_ti_4h_rep1`, then `mpnn3`, `res1`, `res3` `MC_4H (20 ns) + TI_ASP_4H (20 ns)` FIRST (unblocking QM/MM ASAP), followed by `apo 310K (50 ns) + 350K (20 ns)` for `mpnn3`, `res1`, `res3`, and `w5b_bb08_s1_apo`.
+
+FINAL VERDICT: REVISE (100% SCIENTIFIC & PORTFOLIO PLAN APPROVED; APPLY SURGICAL CODER OVERRIDES BCO-14B-1..5 BEFORE LAUNCH)

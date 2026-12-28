@@ -1,0 +1,2806 @@
+=== PAGE 1 ===
+                                                                                                             TEPZZ 5¥4484B_T
+                  (19)
+
+
+
+                                                                                                      (11)      EP 2 534 484 B1
+                  (12)                              EUROPEAN PATENT SPECIFICATION
+
+                  (45) Date of publication and mention                             (51) Int Cl.:
+                       of the grant of the patent:                                      G01N 33/531 (2006.01)     C07K 14/315 (2006.01)
+                       19.11.2014 Bulletin 2014/47                                      C12N 15/00 (2006.01)
+
+                  (21) Application number: 11706621.7                              (86) International application number:
+                                                                                        PCT/GB2011/000188
+                  (22) Date of filing: 11.02.2011
+                                                                                   (87) International publication number:
+                                                                                        WO 2011/098772 (18.08.2011 Gazette 2011/33)
+
+
+                  (54) PEPTIDE TAG SYSTEMS THAT SPONTANEOUSLY FORM AN IRREVERSIBLE LINK TO PROTEIN
+                         PARTNERS VIA ISOPEPTIDE BONDS
+                         PEPTIDMARKIERUNGSSYSTEME MIT SPONTANER BILDUNG EINER IRREVERSIBLEN
+                         VERBINDUNG ZU PROTEINPARTNERN ÜBER ISOPEPTIDBINDUNGEN
+                         SYSTÈMES DE MARQUAGE PEPTIDIQUE QUI FORMENT SPONTANÉMENT UNE LIAISON
+                         IRRÉVERSIBLE AVEC DES PARTENAIRES PROTÉIQUES PAR L’INTERMÉDIAIRE DE LIAISONS
+                         ISOPEPTIDIQUES
+
+
+                  (84) Designated Contracting States:                                   • TOMINAGA J ET AL: "Design of a specific peptide
+                       AL AT BE BG CH CY CZ DE DK EE ES FI FR GB                          tag that affords covalent and site-specific enzyme
+                       GR HR HU IE IS IT LI LT LU LV MC MK MT NL NO                       immobilization catalyzed by microbial
+                       PL PT RO RS SE SI SK SM TR                                         transglutaminase", BIOMACROMOLECULES
+                                                                                          JULY/AUGUST 2005 AMERICAN CHEMICAL
+                  (30) Priority: 11.02.2010 GB 201002362                                  SOCIETY US, vol. 6, no. 4, July 2005 (2005-07),
+                                                                                          pages 2299-2304, XP002631438, DOI: DOI:
+                  (43) Date of publication of application:                                10.1021/BM050193O
+                       19.12.2012 Bulletin 2012/51                                      • DONG RUI-PING ET AL: "Characterization of T
+                                                                                          cell epitopes restricted by HLA-DP9 in
+                  (73) Proprietor: Isis Innovation Limited                                streptococcal M12 protein", JOURNAL OF
+                       Summertown, Oxford OX2 7SQ (GB)                                    IMMUNOLOGY, vol. 154, no. 9, 1995, pages
+                                                                                          4536-4545, XP002631439, ISSN: 0022-1767
+                  (72) Inventor: HOWARTH, Mark                                          • HU X ET AL: "Autocatalytic intramolecular
+                       Oxford OX1 3QU (GB)                                                isopeptide bond formation in Gram-positive
+                                                                                          bacterial pili: A QM/MM simulation", JOURNAL
+                  (74) Representative: Albutt, Jodie                                      OF THE AMERICAN CHEMICAL SOCIETY
+                       Dehns                                                              20110126 AMERICAN CHEMICAL SOCIETY USA,
+                       St Bride’s House                                                   vol. 133, no. 3, 26 January 2011 (2011-01-26),
+                       10 Salisbury Square                                                pages 478-485, XP002631440, DOI: DOI:
+                       London                                                             10.1021/JA107513T
+                       EC4Y 8JD (GB)                                                    • ZAKERI BIJAN ET AL: "Spontaneous
+                                                                                          Intermolecular Amide Bond Formation between
+                  (56) References cited:                                                  Side Chains for Irreversible Peptide Targeting",
+                       WO-A2-2006/042027         WO-A2-2009/027768                        JOURNAL OF THE AMERICAN CHEMICAL
+                       US-A- 5 773 577                                                    SOCIETY, vol. 132, no. 13, April 2010 (2010-04),
+                                                                                          pages 4526-4527, XP002631441, ISSN: 0002-7863
+EP 2 534 484 B1
+
+
+
+
+                  Note: Within nine months of the publication of the mention of the grant of the European patent in the European Patent
+                  Bulletin, any person may give notice to the European Patent Office of opposition to that patent, in accordance with the
+                  Implementing Regulations. Notice of opposition shall not be deemed to have been filed until the opposition fee has been
+                  paid. (Art. 99(1) European Patent Convention).
+
+                                                                 Printed by Jouve, 75001 PARIS (FR)                         (Cont. next page)
+
+=== PAGE 2 ===
+                                        EP 2 534 484 B1
+
+
+• H. J. Kang ET AL: "Intramolecular Isopeptide
+  Bonds Give Thermodynamic and Proteolytic
+  Stability to the Major Pilin Protein of
+  Streptococcus pyogenes", Journal of Biological
+  Chemistry, vol. 284, no. 31, 31 July 2009
+  (2009-07-31), pages 20729-20737, XP055082991,
+  ISSN: 0021-9258, DOI: 10.1074/jbc.M109.014514
+
+
+
+
+                                                   2
+
+=== PAGE 3 ===
+                                                           EP 2 534 484 B1
+
+     Description
+
+     [0001] The use of peptides and peptide-like molecules as tags for attaching to proteins and other entities is an important
+     tool in molecular biology. Such peptide tags can allow the detection, purification and analysis of a particular protein or
+5    entity or can be used for the specific targeting of the tagged protein or entity. Thus, peptide tags, which may be attached
+     to a protein of interest using recombinant DNA methods (e.g. by operably linking the nucleotide sequence encoding the
+     peptide tag with the gene encoding the protein of interest and expressing the protein product), usually have the ability
+     to bind to a binding partner. This binding may allow the detection of the protein of interest if the binding partner is
+     detectable, e.g. is an antibody or is conjugated to a detectable entity, or can allow purification of the protein of interest
+10   if the binding partner is, for example, immobilised to a solid support. Thus, the use of peptide tags which are capable of
+     associating with a binding partner can provide a means for manipulating or analysing a target protein or entity; this
+     analysis can be used to determine the size, abundance, location in the cell or organism, and the interactions of the
+     tagged protein.
+     [0002] There are a number of different peptide tag systems which are known in the art and which are available
+15   commercially, for example, c-myc, FLAG, HA, His6, T7-Tag, Strep-Tag, Avi-Tag to name a few. As indicated above,
+     such peptide tag systems are widely used for detecting, characterising and purifying proteins, where the use of a peptide
+     tag may for example abrogate the need to develop an antibody to the protein of interest, which is a time-consuming and
+     expensive process that is not always successful. The small size of the peptide tag (usually 5-15 amino acids in length)
+     generally has no effect on the biological function of the protein of interest to which it is attached. However, one major
+20   problem with the use of peptide tags of the art is the instability of their interactions with their binding partners, with affinity
+     often micromolar and rarely better than nanomolar, relating to the limited accessible surface area and the intrinsic
+     flexibility of the peptides. The peptide flexibility places a large entropic cost on forming a well defined binding interaction.
+     There is therefore a lack of peptide tag/binding partner systems in the art which provide high affinity or irreversible binding
+     and which would be useful to improve the sensitivity of protein detection, the efficiency and yield of protein purification
+25   and to provide a rigid link to hold together proteins which are subject to high forces.
+     [0003] The present invention addresses the need for peptide tag/binding partner pairs with stable or irreversible in-
+     teractions by adapting a feature of amino acid chemistry, namely the spontaneous formation of isopeptide bonds (which
+     may for example occur between a lysine and an asparagine residue in an appropriate environment).
+     [0004] Isopeptide bonds are amide bonds formed between carboxyl/carboxamide and amino groups, where at least
+30   one of the carboxyl or amino groups is outside of the protein main-chain (the backbone of the protein). Such bonds are
+     chemically irreversible under biological conditions and they are resistant to most proteases. Bond formation can be
+     enzyme catalysed, for example by transglutaminase enzymes, where the resulting bonds function to stabilise extracellular
+     matrix structures or to strengthen blood clots, or isopeptide bonds may form spontaneously as has been identified in
+     HK97 bacteriophage capsid formation and Gram-positive bacterial pili. Spontaneous isopeptide bond formation has
+35   been proposed to occur after protein folding, through nucleophilic attack of the ε-amino group from a lysine on the Cγ
+     group of an asparagine, promoted by a nearby glutamate.
+     [0005] Intramolecular isopeptide bonds have been described to stabilise the major pilin, Spy0128 of Streptococcus
+     pyogenes (Hux et al, Journal of the American Chemical Society, 2011, 26;133 (3), H.J. Kang et al, The Journal of
+     Biological Chemistry, 2009, 284 (31)). Cell surface proteins from the streptococcal cell wall are immunogenic Dong Rui-
+40   Ping et al, Journal of Immunology, 1995, 154 (9) and have been used to create immunogenic compositions for immu-
+     nisation WO 2009/027768 A2 and WO 2006/042027 A2.
+     [0006] Peptide tags which contain residues allowing isopeptide bond formation for use in immobilisation or polymers
+     allowing isopeptide bond formation for crosslinking have been described (Tominaga et al. Biomacromolecules 2005, 6
+     (4) 2299-2304; and US 5,773,577 A respectively). However, in both these cases, isopeptide bond formation is enzymat-
+45   ically catalysed. The use of spontaneously-forming isopeptide bonds in a peptide tag/binding partner pair has not pre-
+     viously been proposed.
+     [0007] The present invention thus uses proteins which are capable of spontaneous isopeptide bond formation, to
+     develop peptide tag/ binding partner pairs which covalently bind to each other and which hence provide irreversible
+     interactions. In this respect, proteins which are capable of spontaneous isopeptide bond formation may be expressed
+50   as separate fragments, to give a peptide tag and a binding partner for the peptide tag, where the two fragments are
+     capable of covalently reconstituting by isopeptide bond formation. This covalent reaction through an isopeptide bond
+     makes the peptide-protein interaction stable under conditions where non-covalent interactions would rapidly dissociate-
+     over long times (e.g. weeks), at high temperature (to at least 95 °C), at high force, or with harsh chemical treatment (e.g.
+     pH 2-11, organic solvent, detergents or denaturants). As discussed in detail below, the peptide tag may comprise one
+55   or more residues involved in the isopeptide bond in the original protein and the binding partner may comprise the other
+     residue(s) involved in the isopeptide bond in the original protein. In this way, it is possible to use a peptide tag developed
+     from a protein capable of isopeptide bond formation to label a protein of interest and to detect or purify the protein of
+     interest by the binding of the peptide tag to a binding partner developed from the isopeptide protein.
+
+
+
+
+                                                                     3
+
+=== PAGE 4 ===
+                                                        EP 2 534 484 B1
+
+     [0008] Thus, proteins capable of isopeptide bonding have been used to develop peptide tag/binding partner pairs
+     since splitting of the protein may form a tag and a binding partner which can reconstitute through covalent bonding and
+     thus can provide a peptide tag/binding partner pair with irreversible interactions. Hence, the coding sequence for the
+     protein may be cleaved to form fragments which encode the peptide tag and binding partner pair. Thus as discussed in
+5    detail below, the peptide tag and/or binding partner may be designed using the initial protein sequence but may be
+     produced using other methods such as recombinant expression. Further, other peptide tags which bind to the binding
+     partner as designed using the isopeptide protein may be identified by screening a peptide library. Similarly a library of
+     binding partners may be screened for optimal properties of isopeptide bond formation with the peptide tag. Such a use
+     of spontaneous isopeptide bonding for the development of peptide tag and binding partner pairs has not previously been
+10   suggested in the art. The present invention relates generally to the use of a protein capable of spontaneously forming
+     an isopeptide bond for the development/production of a peptide tag and binding partner pair wherein the peptide tag
+     and binding partner are capable of spontaneously binding to each other by forming an isopeptide bond.
+     [0009] Therefore, as discussed briefly above, it is possible to produce or develop a peptide tag and binding partner
+     pair which are able to reconstitute and covalently bind to each other from a protein which is able to spontaneously form
+15   an isopeptide bond (alternatively referred to herein as "an isopeptide protein").
+     [0010] Accordingly, in a first aspect the present invention provides a method of producing a peptide tag and binding
+     partner pair which are capable of binding to each other by spontaneously forming an isopeptide bond comprising the
+     steps of:
+
+20       a) selecting a protein capable of spontaneously forming an isopeptide bond
+         b) identifying the position of an isopeptide bond in said protein
+         c) designing a binding partner from said protein, wherein said binding partner comprises one reactive residue involved
+         in the isopeptide bond
+         d) either designing a peptide tag from said protein or screening a peptide library using the binding partner of part c)
+25       to identify a peptide tag, wherein said peptide tag comprises the other reactive residue involved in the isopeptide
+         bond and wherein either the peptide tag or the binding partner comprises a glutamic acid or aspartic acid residue
+         and neither the peptide tag nor the binding partner comprise both reactive residues involved in the isopeptide bond and
+         e) producing the peptide tag and binding partner pair.
+
+30   [0011] Thus, the peptide tag and binding partner pair may comprise fragments of an isopeptide protein or sequences
+     which are homologous to such fragments e.g. which have at least 50, 60, 70 , 80 or 90% identity thereto, which are able
+     to covalently bind to one another e.g. by forming an isopeptide bond. Alternatively, a binding partner may be developed
+     from an isopeptide protein and a corresponding peptide tag which covalently binds thereto may be identified by screening
+     a peptide library as discussed in greater detail below. The peptide tag and binding partner fragments preferably each
+35   comprise an amino acid residue from the isopeptide protein which was involved in the spontaneously formed isopeptide
+     bond (referred to herein as a "reactive" residue). Thus, neither the peptide tag nor the binding partner comprise both
+     reactive residues involved in the isopeptide bond. Each isopeptide bond generally forms between 2 reactive residues
+     and thus, preferably a peptide tag and binding partner pair which covalently bind to each other, each comprises one of
+     the reactive residues involved in the isopeptide bond. In this way, the peptide tag and binding partner fragments can
+40   bind together by spontaneously forming an isopeptide bond between the reactive residue present in the peptide tag and
+     the reactive residue present in the binding partner. The amino acids usually involved in forming a spontaneous isopeptide
+     bond are lysine and asparagine/aspartate and thus, preferably, the peptide tag will comprise one of these residues and
+     the binding partner will comprise the other residue. Thus, if the peptide tag comprises the reactive lysine residue which
+     is involved in the isopeptide bond in the isopeptide protein, then the binding partner may comprise the reactive asparagine
+45   or aspartate residue. Alternatively viewed, if the peptide tag comprises the reactive asparagine or aspartate residue
+     which is involved in the isopeptide bond in the isopeptide protein, then the binding partner may comprise the reactive
+     lysine residue. As discussed above, preferably neither the peptide tag nor the binding partner will comprise both the
+     lysine and asparagine/aspartate reactive residues.
+     [0012] The term "isopeptide bond" as used herein, refers to an amide bond between a carboxyl group and an amino
+50   group at least one of which is not derived from a protein main chain or alternatively viewed is not part of the protein
+     backbone. An isopeptide bond may form within a single protein or may occur between two peptides or a peptide and a
+     protein. Thus, an isopeptide may form intramolecularly within a single protein or intermolecularly i.e. between two pep-
+     tide/protein molecules. Typically, an isopeptide bond may occur between a lysine residue and an asparagine, aspartic
+     acid, glutamine, or glutamic acid residue or the terminal carboxyl group of the protein or peptide chain or may occur
+55   between the alpha-amino terminus of the protein or peptide chain and an asparagine, aspartic acid, glutamine or glutamic
+     acid. Each residue of the pair involved in the isopeptide bond is referred to herein as a reactive residue. Thus, an
+     isopeptide bond may form between a lysine residue and an asparagine residue or between a lysine residue and an
+     aspartic acid residue. Particularly, isopeptide bonds can occur between the side chain amine of lysine and carboxamide
+
+
+
+
+                                                                 4
+
+=== PAGE 5 ===
+                                                         EP 2 534 484 B1
+
+     group of asparagine.
+     [0013] Distances between residues involved in an isopeptide bond are measured from particular C atoms within the
+     residue. Thus, when lysine is involved in the isopeptide bond, the distance is measured from the C-epsilon atom of the
+     lysine; when the aspartic acid is involved in the isopeptide bond, the distance is measured from the C-gamma atom of
+5    the aspartic acid; when asparagine is involved in the isopeptide bond, the distance is measured from the C-gamma atom
+     of the asparagine and when glutamic acid is involved in the isopeptide bond, the distance is measured from the C-delta
+     atom of glutamic acid. These atoms (from which distances are calculated) of the reactive residues involved in the
+     isopeptide bond are referred to herein as "relevant atoms".
+     [0014] Typically, in order for an isopeptide bond to form, the reactive residues e.g. the reactive lysine and asparagine
+10   residues (and particularly the relevant atoms thereof; for lysine the C-epsilon atom and for asparagine the C-gamma
+     atom) should be positioned in close proximity to one another in space e.g. in the folded isopeptide protein. Thus,
+     particularly, the reactive residues e.g. the lysine and asparagine (and particularly the relevant atoms thereof) are within
+     4 Angstrom of each other in the folded protein and may be within 3.8, 3.6, 3.4, 3.2, 3.0, 2.8, 2.6, 2.4, 2.2, 2.0, 1.8 or 1.6
+     Angstrom of each other. Particularly, the reactive residues (and more particularly their relevant atoms) may be within
+15   1.81, 2.63 or 2.60 Angstrom of each other.
+     [0015] The term "spontaneous" as used herein refers to a bond e.g. an isopeptide or covalent bond which can form
+     in a protein or between peptides or proteins (e.g. between 2 peptides or a peptide and a protein) without any other agent
+     (e.g. an enzyme catalyst) being present and/or without chemical modification of the protein or peptide e.g. without native
+     chemical ligation or chemical coupling using 1-ethyl-3-(3-dimethylaminopropyl) carbodiimide (EDC). Thus, native chem-
+20   ical ligation to modify a peptide or protein to have a C-terminal thioester is not carried out.
+     [0016] Thus, a spontaneous isopeptide bond can form when a protein is isolated on its own or a covalent or isopeptide
+     bond can form between two peptides or a peptide and a protein when in isolation or without chemical modification. A
+     spontaneous isopeptide or covalent bond may therefore form of its own accord in the absence of enzymes or other
+     exogenous substances or without chemical modification. Particularly however, a spontaneous isopeptide or covalent
+25   bond may require the presence of a glutamic acid or an aspartic acid residue in the protein or in one of the peptides/proteins
+     involved in the bond to allow formation of the bond in a proximity induced manner.
+     [0017] A spontaneous isopeptide or covalent bond may form almost immediately after the production of a protein or
+     after contact between a peptide tag and binding partner e.g. within 1, 2, 3, 4, 5, 10, 15, 20, 25 or 30 minutes, or within
+     1, 2, 4, 8, 12, 16, 20 or 24 hours. The bond may form in phosphate-buffered saline (PBS) at pH 7.0 and at 25°C.
+30   [0018] Thus, "a protein capable of spontaneously forming an isopeptide bond" (also referred to herein as "an isopeptide
+     protein"), is one which may form an isopeptide bond as defined above, in the absence of enzymes or other substances
+     and/or without chemical modification, within its protein chain i.e. intramolecularly. The two reactive residues for forming
+     the isopeptide bond are therefore comprised within a single protein chain. Thus, proteins which only form isopeptide
+     bonds intermolecularly i.e. with other peptide or protein chains or units are not considered to be isopeptide proteins as
+35   used in the present invention. Particularly, the HK97 capsid subunits which have intermolecular isopeptide bonds are
+     excluded. Generally isopeptide proteins may comprise a glutamic acid or aspartic acid residue in close proximity to the
+     two other reactive amino acid residues e.g. to lysine and asparagine, which are involved in the formation of the isopeptide
+     bond. Particularly, the C-delta atom of the glutamic acid or the C-gamma atom of the aspartic acid residue may be within
+     5.5 Angstrom from a reactive asparagine residue e.g. from the C-gamma atom of a reactive asparagine residue (or
+40   aspartic acid, glutamic acid, glutamine or terminal carboxyl), involved in the isopeptide bond, in the folded protein
+     structure. For example, the glutamic acid (e.g. the C-delta atom thereof) may be within 5.4, 5.2, 5.0, 4.8, 4.6, 4.4, 4.2,
+     4.0, 3.8, 3.6, 3.4, 3.2 or 3.0 Angstrom from the reactive asparagine residue e.g. the C-gamma atom thereof (or aspartic
+     acid C-gamma, glutamic acid C-delta, glutamine C-delta or terminal carboxyl carbon) in the isopeptide bond. Particularly,
+     the glutamic acid residue e.g. the C-delta atom thereof may be 4.99, 3.84 or 3.73 Angstrom from the asparagine residue
+45   e.g. the C-gamma atom thereof.
+     [0019] Further, the glutamic acid residue e.g. the C-delta atom thereof may be within 6.5 Angstrom of a reactive lysine
+     residue e.g. the C-epsilon atom thereof, involved in the isopeptide bond, for example within 6.3, 6.1, 5.9, 5.7, 5.5., 5.3,
+     5.1, 4.9, 4.7, 4.5, 4.3 or 4.1 Angstrom. Particularly, the glutamic acid residue e.g. the C-delta atom thereof may be 6.07,
+     4.80 or 4.42 Angstrom from a reactive lysine e.g. the C-epsilon atom thereof.
+50   [0020] The glutamic acid residue (or aspartic acid residue) may help induce the formation of the isopeptide bond as
+     discussed previously.
+     [0021] Proteins capable of spontaneously forming an isopeptide bond may be capable of forming at least one such
+     bond and may comprise more than one isopeptide bond, for example 2, 3, 4, 5, 6, 7, 8, 9, 10 or more. If more than one
+     spontaneously formed isopeptide bond is present within a protein, then it may be possible to develop several different
+55   peptide tag and binding partner pairs from such a protein, as discussed in detail further below. However, it is preferred
+     in the present invention to develop a peptide tag and binding partner pair from an isopeptide protein which comprises
+     a single or only two isopeptide bond.
+     [0022] Examples of known proteins capable of spontaneously forming one or more isopeptide bonds include Spy0128
+
+
+
+
+                                                                   5
+
+=== PAGE 6 ===
+                                                        EP 2 534 484 B1
+
+     (Kang et al, Science, 2007, 318(5856), 1625-8), Spy0125 (Pointon et al, J. Biol. Chem., 2010, 285(44), 33858-66) and
+     FbaB (Oke et al, J. Struct Funct Genomics, 2010, 11(2), 167-80) from Streptococcus pyogenes, Cna of Staphylococcus
+     aureus (Kang et al, Science, 2007, 318 (5856), 1625-8), the ACE19 protein of Enterococcus faecalis (Kang et al, Science,
+     2007, 318(5856), 1625-8), the BcpA pilin from Bacillus cereus (Budzik et al, PNAS USA, 2007, 106(47), 19992-7), the
+5    minor pilin GBS52 from Streptococcus agalactiae (Kang et al, Science, 2007, 318(5856), 1625-8), SpaA from Coryne-
+     bacterium diphtheriae (Kang et al, PNAS USA, 2009, 106(40), 16967-71), SpaP from Streptococcus mutans (Nylander
+     et al, Acta Crystallogr Sect F Struct Biol Cryst Commum., 2011, 67(Pt1), 23-6), RrgA (Izore et al, Structure, 2010, 18(1),
+     106-15), RrgB (EI Mortaji et al, J. Biol. Chem., 2010, 285(16), 12405-15) and RrgC (EI Mortaji et al, J. Biol. Chem., 2010,
+     285(16), 12405-15) from Streptococcus pneumoniae, SspB from Streptococcus gordonii (Forsgren et al, J Mol Biol,
+10   2010, 397(3), 740-51). As discussed above, any of these proteins may hence be used in the present invention to develop
+     a peptide tag/binding partner pair.
+     [0023] Thus, once an isopeptide protein has been identified by bioinformatic sequence analysis or mass spectrometry
+     or structure determination by X-ray crystallography or NMR, and the positions of any isopeptide bonds therein determined,
+     a peptide tag and binding partner of the present invention can be designed, so that each of the peptide tag and binding
+15   partner comprise a reactive residue from one of the isopeptide bonds which occurs in the isopeptide protein. Particularly,
+     the reactive residue positioned nearest to a terminus of the isopeptide protein may preferably be comprised in the peptide
+     tag. As discussed below, other modifications may be desired to improve the peptide tag or binding partner.
+     [0024] The major pilin protein Spy0128 has an amino acid sequence as set out in SEQ ID NO. 1 and is encoded by
+     a nucleotide sequence as set out in SEQ ID NO. 2 (see Figure 9), where two isopeptide bonds are formed in the protein.
+20   One isopeptide bond is formed between lysine at position 179 in SEQ ID NO. 1 and asparagine at position 303 in SEQ
+     ID NO. 1 (the reactive residues). The glutamic acid residue which induces the spontaneous isopeptide bond is found at
+     position 258 in SEQ ID NO. 1. Thus, a peptide tag developed from this isopeptide bond in this protein will preferably
+     comprise the reactive asparagine of position 303 and the binding partner may comprise a fragment comprising the
+     reactive lysine at position 179.
+25   [0025] Another isopeptide bond in the major pilin protein Spy0128 occurs between the lysine residue at position 36
+     of SEQ ID NO. 1 and the asparagine residue at position 168 of SEQ ID NO. 1. The glutamic acid residue which induces
+     isopeptide formation is found at position 117 in SEQ ID NO. 1. A peptide tag developed from this isopeptide bond may
+     preferably comprise the reactive lysine residue at position 36 and the binding partner may comprise a fragment of the
+     protein comprising the reactive asparagine at position 168.
+30   [0026] ACE19, a domain of an adhesin protein from E. faecalis, as discussed above, also spontaneously forms an
+     isopeptide bond. This domain is substantially smaller than the major pilin protein and its single isopeptide bond occurs
+     at an edge β-strand. ACE19 has an amino acid sequence as set forth in SEQ ID NO. 3 and is encoded by a nucleotide
+     sequence as set forth in SEQ ID NO. 4 (See Figure 9).
+     [0027] The isopeptide bond occurs between a lysine residue at position 181 of SEQ ID NO. 3 and an asparagine
+35   residue at position 294 of SEQ ID NO. 3. The bond is induced by an aspartic acid residue at position 213 in SEQ ID NO.
+     3. Thus, in this case, a peptide tag developed may preferably comprise the reactive asparagine residue at position 294
+     and the binding partner may comprise a fragment of the protein comprising the reactive lysine residue at position 181.
+     [0028] The collagen binding domain from S. aureus which has an amino acid sequence set out in SEQ ID NO. 5,
+     comprises one spontaneously formed isopeptide bond. The isopeptide bond occurs between lysine at position 149 of
+40   SEQ ID NO. 5 and asparagine at position 266 of SEQ ID NO. 5. The aspartic acid residue which induces the isopeptide
+     bond is at position 182 of SEQ ID NO. 5. Again, the peptide tag developed from this protein may comprise a fragment
+     of the protein comprising the asparagine at residue 266 and the binding partner may comprise a fragment of the protein
+     comprising the lysine at position 149.
+     [0029] FbaB from Streptococcus pyogenes comprises a domain, CnaB2, which has an amino acid sequence set out
+45   in SEQ ID NO. 6, is encoded by the nucleotide sequence set out in SEQ ID NO.7 and which comprises one spontaneously
+     formed isopeptide bond. The isopeptide bond in the CnaB2 domain forms between a lysine at position 15 of SEQ ID
+     NO. 6 (position 470 in FbaB sequence) and an aspartic acid residue at position 101 of SEQ ID NO. 6 (position 556 in
+     FbaB sequence) (NMR spectroscopic and theoretical analysis of a spontaneously formed Lys-Asp isopeptide bond;
+     Hagan RM, Björnsson R, McMahon SA, Schomburg B, Braithwaite V, Bühl M, Naismith JH, Schwarz-Linek U.Angew
+50   Chem Int Ed Engl. 2010 Nov 2;49(45):8421-5.)
+     [0030] Hence, a peptide tag produced or developed from the protein may comprise a fragment of the protein of SEQ
+     ID NO. 6 (or a sequence with at least 70, 80, 90 or 95% identity thereto) comprising the aspartic acid residue at position
+     101 and the binding partner produced from the protein may comprise a fragment of the protein of SEQ ID NO. 6 (or a
+     sequence with at leeast 70, 80, 90 or 95% identity thereto) comprising the lysine residue at position 15. As discussed
+55   previously, particularly the peptide tag and binding partner may not both comprise the lysine at position 15 and the
+     aspartic acid at position 101. Hence, if the peptide tag comprises the aspartic acid residue at position 101, it will not
+     comprise the lysine at position 15 and if the binding partner comprises the lysine at position 15, it will not comprise the
+     aspartic acid at position 101.
+
+
+
+
+                                                                 6
+
+=== PAGE 7 ===
+                                                        EP 2 534 484 B1
+
+     [0031] Therefore a peptide tag selected from CnaB2 may comprise a fragment of the amino acid sequence set out in
+     SEQ ID NO. 6 including the reactive aspartic acid residue at position 101 and a binding partner may comprise a fragment
+     of the amino acid sequence set out in SEQ ID NO. 6 including the reactive lysine residue at position 15.
+     [0032] Further, isopeptide bonds are known to spontaneously form between the subunits in the bacteriophage HK97
+5    capsid. The bacteriophage HK97 capsid contains 420 subunits, where the final capsid maturation step creates 420
+     isopeptide bonds between proteins. In this example, each subunit is joined to its neighbour by the ligation of the side
+     chain lysine at position 169 to asparagine at position 356. However, as discussed previously, since this is an example
+     of intermolecular isopeptide bonding, the HK97 capsid subunits are not isopeptide proteins which can be used in the
+     present invention. Thus, HK97 capsid subunits are excluded from being used to develop a peptide tag and binding
+10   partner pair as discussed herein.
+     [0033] Thus, any of these known proteins which are capable of spontaneously forming one or more isopeptide bonds
+     intramolecularly may be used in the present invention to develop a peptide tag and binding partner pair which are able
+     to spontaneously covalently bind via an isopeptide bond. Any of the isopeptide bonds in an isopeptide protein may be
+     selected for the development of a peptide tag/binding partner pair. Preferably, the peptide tag and binding partner pair
+15   are chosen by carrying out the following method steps. Firstly, the residues in the isopeptide protein domain (a domain
+     is an independently folding structural unit) which react to form an isopeptide bond may be selected (as discussed above,
+     for Spy0128 N-terminal domain this is Lys 36 and Asn 168 and for Spy0128 C-terminal domain this is Lys 179 and Asn
+     303). The initial peptide selected from the isopeptide protein will comprise of one of the reactive residues for isopeptide
+     formation along with a variable number of residues (typically at least 4) derived from the protein domain to the N-terminal
+20   or C-terminal side of this reactive residue, terminating on the N or C-terminal side before the next beta-sheet. Different
+     length peptides may be expressed and their reaction rate with the binding partner may be tested by SDS-PAGE to define
+     the optimal length of peptide. Further, the initial binding partner may consist of the protein domain lacking the reactive
+     residue possessed by its peptide tag partner and furthermore lacking a variable number of residues derived from the
+     beta-strand on which the peptide partner lies and from the loops surrounding the beta-strand on which the peptide tag
+25   partner lies. Different truncations of the binding partner may be expressed and their reaction rate with the peptide tested
+     by SDS-PAGE, to define the optimal length of binding partner. The initial peptide tag and initial binding partner may then
+     be subsequently modified by rational mutation (guided by the structure of the intact protein domain) or by library-based
+     selection to enhance solubility, minimise non-specific reaction and increase reaction rate.
+     [0034] Further, homologues or mutants of the proteins which are capable of spontaneously forming one or more
+30   isopeptide bonds and which retain the ability to spontaneously form at least one isopeptide bond may be used in the
+     invention. Thus, one or more of the residues of the proteins described above may be mutated e.g. substituted, deleted
+     or inserted as compared to the wildtype (e.g. naturally occurring, known or published) sequence of the isopeptide protein.
+     For example, 2, 3, 4, 5, 6, 7, 8, 9, 10 or more residues may be mutated compared to the wildtype (e.g. known or published)
+     sequence of a protein capable of spontaneously forming an isopeptide bond. Such homologous or mutated proteins will
+35   be capable of producing a peptide tag and binding partner pair which are able to covalently bind according to the use
+     of the present invention, as long as they can spontaneously form at least one isopeptide bond.
+     [0035] Preferably, a mutation made in close proximity to the reaction site (e.g. within 5, 10 or amino acids of the
+     reaction site) in the isopeptide proteins discussed above may be a conservative amino acid substitution. Mutations made
+     on the surface of protein partner may be quite different, e.g. to inactivate a binding surface to collagen previously
+40   possessed by the protein. Thus, although the substituted amino acid may be any one of the well known 20 conventional
+     amino acids (Ala (A), Cys (C), Asp (D), Glu (E), Phe (F), Gly (G), His (H), Ile (I), Lys (K), Leu (L), Met (M), Asn (N), Pro
+     (P), Gln (Q), Arg (R), Ser (S), Thr (T), Val (V), Trp (W) and Tyr (Y)), it is preferred that an amino acid substitution be
+     made where an amino acid is replaced by another which preserves the physiochemical character of the polypeptide,
+     particularly for a substitution which occurs in close proximity to the reaction site i.e. to either reactive residue (e.g. D
+45   may be replaced by E or vice versa, N by Q, or L; I by V or vice versa). Thus, generally the substituting amino acid has
+     similar properties e.g. hydrophobicity, hydrophilicity, electronegativity, bulky side chains etc to the amino acid being
+     replaced. Isomers of the native L-amino acid e.g. D-amino acids or amino acids not naturally present in the genetic code
+     (including beta amino acids) may be incorporated. Alternatively, peptidomimetics may be incorporated into the sequence.
+     [0036] Additionally, it is preferred that the residues involved in the formation of one of the isopeptide bonds in the
+50   protein remain unchanged from those found in the wildtype protein sequence and/or be only substituted with other
+     residues which are known to form isopeptide bonds. For example, if a mutation is made to a reactive asparagine,
+     preferably this will consist of an amino acid substitution to aspartic acid or glutamine. Further, it is preferred that the
+     glutamic acid residue which induces the formation of one isopeptide bond remain unmutated from the wildtype protein
+     sequence or only be substituted with aspartic acid. Particularly, it is preferred that no mutation is made to a reactive
+55   lysine residue.
+     [0037] The formation of only one of the isopeptide bonds in an isopeptide protein is required to be preserved for that
+     isopeptide protein to be used in the present invention. Thus, if an isopeptide protein comprises two isopeptide bonds
+     for example, it is possible that mutations may be made which affect the ability of the protein to form one of the bonds,
+
+
+
+
+                                                                  7
+
+=== PAGE 8 ===
+                                                        EP 2 534 484 B1
+
+     as long as the other bond is able to form.
+     [0038] A homologous protein which can be used in the present invention for the development or production of a peptide
+     tag/binding partner pair may be at least 70% identical to the wildtype protein sequences set out above e.g. to the sequence
+     of SEQ ID NO. 1, 3, 5 or 6 and more particularly may be at least 75, 80, 85, 90, 95, 96, 97, 98 or 99% identical to the
+5    protein sequences set out above e.g. SEQ ID NO.1, 3, 5 or 6. Furthermore, as discussed previously, such protein
+     homologues must be capable of spontaneously forming one or more isopeptide bonds.
+     [0039] Amino acid sequence identity (or similarity) may be determined using the BESTFIT program of the Genetics
+     Computer Group (GCG) Version 10 Software package from the University of Wisconsin. The program uses the local
+     homology algorithm of Smith and Waterman with the default values: Gap creation penalty = 8, Gap extension penalty
+10   = 2, Average match = 2.912, Average mismatch = 2.003. The PILEUP and BLAST algorithms can be used to calculate
+     homology or line up sequences. Software for performing BLAST analyses is publicly available through the National
+     Center for Biotechnology Information (http://www.ncbi.nlm.nih.gov/). Particularly, in the present invention, identity is
+     compared over the whole amino acid sequence.
+     [0040] Mutagenesis may be carried out using any of the well known methods of the art, e.g. site directed mutagenesis
+15   of the encoding nucleic acid sequence.
+     [0041] Other proteins which are capable of spontaneously forming one or more isopeptide bonds for use in the present
+     invention may be identified by comparing their structures with those of proteins which are known to spontaneously form
+     one or more isopeptide bonds. Particularly, other proteins which may spontaneously form an isopeptide bond may be
+     identified by comparing their crystal structures with those from known isopeptide proteins e.g. the major pilin protein
+20   Spy0128 and in particular comparing the Lys-Asn-Glu/Asp residues often involved in the formation of an isopeptide
+     protein. Additionally, other isopeptide proteins may be identified by screening for structural homologues of known iso-
+     peptide proteins using the Protein Data Bank and the SPASM server (http://eds.bmc.uu.se/eds/spana.php?spasm) may
+     be used to target the 3D structural template of Lys-Asn-Glu/Asp of the isopeptide bond.
+     [0042] Alternatively, proteins which form isopeptide bonds may be designed de novo for use in the present invention.
+25   As discussed above, such proteins should possess the two required reactive amino acid residues for the spontaneous
+     formation of the isopeptide bonds, together with a glutamic acid or aspartic acid residue which would preferably be within
+     6.5 Angstrom to either or preferably both of the residues involved in the isopeptide bond e.g. within 6.0, 5.5, 5.0, 4.5,
+     4.0, 3.5 or 3.0 Angstrom. These distances particularly refer to the distances between the relevant atoms within each
+     residue i.e. the atoms involved in forming the isopeptide bond. Particularly, the two residues (and more particularly, their
+30   relevant atoms) involved in the bond should be within 4 Angstrom from each other in space, preferably 3.8, 3.6, 3.4, 3.2,
+     3.0, 2.8, 2.6, 2.4, 2.2, 2.0, 1.8 or 1.6 Angstrom.
+     [0043] The pKa of residues should also be considered when designing an isopeptide protein de novo. Particularly, it
+     is preferred that the reactive lysine residue be deprotonated before reaction, which at neutral pH may require the lysine
+     to be buried in the hydrophobic core.
+35   [0044] Rosetta can be used to design isopeptide proteins de novo and this software can be found at http://depts.wash-
+     ington.edu/ventures/UW Technology/Express Licenses/rosetta.php. (See also Macromolecular modeling with rosetta,
+     Das.R, Baker.D, Annu Rev Biochem, 2008, 77, 363-82). Additionally, the RASMOT-3D PRO server can be used to
+     search the protein database for appropriate orientation of residues at http://biodev.extra.cea.fr/rasmot3d/.
+     [0045] Thus, as discussed above, once an isopeptide protein has been identified, produced, or de novo designed
+40   which is capable of spontaneously forming an isopeptide bond, this may be used in the present invention to develop/pro-
+     duce a peptide tag and binding partner pair which will reconstitute by covalently bonding to each other.
+     [0046] The term "peptide tag" as used herein generally refers to a small peptide fragment which may or may not be
+     designed or derived directly from the isopeptide protein. Thus, although the peptide tag can be based upon a sequence
+     of a fragment of an isopeptide protein, it is possible that the sequence of the peptide tag may vary from the sequence
+45   of the isopeptide protein or a fragment thereof which is used to design the binding partner. Particularly, the binding
+     partner derived from an isopeptide protein may be used to screen a peptide library to identify a peptide tag which binds
+     thereto with greater efficiency than a peptide tag based entirely on the sequence of a fragment of the isopeptide protein.
+     Thus the peptide tag may or may not be homologous to a fragment of the isopeptide protein.
+     [0047] In this respect, a peptide tag may be between 5-50 amino acids in length e.g. from 10, 20, 30, 40 to 50 amino
+50   acids in length and may bind covalently via an isopeptide bond to a binding partner as defined below which is derived
+     from an isopeptide protein. Thus, the peptide tag may comprise one reactive residue involved in an isopeptide bond in
+     the isopeptide protein used to design the binding partner (and the binding partner may comprise the other reactive
+     residue involved in that bond). Hence, the peptide tag preferably may be 5-50 amino acids in length, binds covalently
+     via an isopeptide bond to a binding partner as defined below (which is derived from an isopeptide protein and which
+55   comprises one reactive residue from an isopeptide bond of the isopeptide protein) and comprises the other reactive
+     residue from the isopeptide bond in the isopeptide protein used to design the binding partner. If the peptide tag is fused
+     to another polypeptide or protein, then the length of the fusion protein (i.e. the peptide tag and protein) may be greater
+     than 50 amino acids in length. However, the peptide tag portion of the fusion will typically be 5-50 amino acids, as
+
+
+
+
+                                                                  8
+
+=== PAGE 9 ===
+                                                         EP 2 534 484 B1
+
+     discussed above.
+     [0048] A peptide tag therefore does not consist of the entire protein sequence of an isopeptide protein and is shorter
+     in length. Thus, a peptide tag may comprise less than 5, 10, 20, 30, 40 or 50% of the number of amino acid residues
+     present in the isopeptide protein and may comprise mutations or alterations as compared to the isopeptide protein’s
+5    corresponding sequence.
+     [0049] If a peptide tag is directly designed using an isopeptide protein then, the peptide tag may (i) comprise or consist
+     of a fragment of an isopeptide protein wherein the fragment is at least 5 amino acids in length or a sequence with at
+     least 50% identity to the fragment e.g. with at least 55, 60, 65, 70, 75, 80, 85, 90, 95, 96, 97, 98 or 99% identity, and (ii)
+     is less than 50 amino acids in length.
+10   [0050] The peptide tag may comprise or consist of a fragment of the isopeptide protein which is at least 5 amino acids
+     in length e.g. at least 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 or 19 amino acids in length.
+     [0051] As discussed above, the peptide tag may consist of less than 50 amino acid residues, for example less than
+     50, 40, 30, 20 or 10 amino acid residues. Particularly, the peptide tag may consist of 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+     14, 15, 16, 17, 18 or 19 amino acid residues. The small size of the peptide tag may allow its use in labelling proteins of
+15   interest and/or may prevent the peptide tag from interfering with the function or activity of the protein of interest. Thus,
+     proteins of interest which are labelled with small peptide tags may have the same structure, folding and function as
+     proteins of interest which are unlabelled. As discussed above, the fusions between the peptide tag and another protein
+     or polypeptide may be greater in length than 50 amino acids but the peptide tag portion is as defined previously.
+     [0052] As previously discussed, the peptide tag should be able to covalently bind to a binding partner developed from
+20   the isopeptide protein via an isopeptide bond spontaneously. In this respect, the peptide tag preferably comprises one
+     of the reactive amino acid residues involved in the formation of an isopeptide bond in the isopeptide protein. Hence,
+     preferably the peptide tag does not comprise the other reactive residue involved in the formation of the isopeptide bond.
+     The peptide tag comprises only one reactive residue from the isopeptide bond and does not comprise both reactive
+     residues involved. Further, if the peptide tag comprises a fragment of the isopeptide protein which is modified or mutated,
+25   it is preferred that the reactive residue in that fragment remains unchanged. Thus, a peptide tag may (i) comprise or
+     consist of a fragment of an isopeptide protein wherein the fragment is at least 5 amino acids in length or a sequence
+     with at least 50% identity to the fragment e.g. with at least 55, 60, 65, 70, 75, 80, 85, 90, 95, 96, 97, 98 or 99% identity,
+     (ii) is less than 50 amino acids in length and (iii) comprises one reactive residue involved in the isopeptide bond in the
+     isopeptide protein.
+30   [0053] The term "binding partner" as used herein, refers generally to a protein or peptide which is derived or designed
+     from the isopeptide protein and which may covalently bind to a peptide tag which as discussed above is a small peptide
+     fragment usually designed or derived from the same isopeptide protein. Thus, the binding partner may not be size limited
+     and may comprise or consist of any amount of the isopeptide protein but typically does not comprise the reactive residue
+     involved in the isopeptide bond which is found in the peptide tag. Therefore, the binding partner typically comprises a
+35   fragment of the isopeptide protein and does not comprise the whole isopeptide protein (at least the reactive residue
+     found in the corresponding peptide tag should be excluded). Generally, the binding partner is larger than its corresponding
+     peptide tag and comprises or consists of a larger fragment or portion of the isopeptide protein compared to the peptide
+     tag. The binding partner may comprise a fragment of the isopeptide protein which overlaps with a fragment designed to
+     constitute a peptide tag or may comprise a discrete and separate fragment of the isopeptide protein compared to that
+40   of the peptide tag. Thus, the sequence of the binding partner may overlap with that of the designed peptide tag or the
+     peptide tag and binding partner may comprise or consist of two discrete fragments of the isopeptide protein (or as
+     discussed above, the peptide tag may not be based on the sequence of the isopeptide protein).
+     [0054] Particularly, the binding partner refers to a peptide/protein which comprises or consists of a fragment of an
+     isopeptide protein which is at least 20 amino acids in length, or a sequence which is at least 70% identical thereto, for
+45   example 75, 80, 85, 90, 95, 96, 97, 98 or 99% identical. Preferably, the fragment may be at least 50, 60, 70, 80, 90, 100,
+     125, 150, 175, 200, 225, 250, 275, 300, 325 or 350 amino acids in length. As discussed above, the binding partner is
+     not size limited (although preferably excludes any peptide tag sequence which is derived from the same isopeptide
+     protein or excludes the reactive residue which is included in the peptide tag), but should covalently bind to a peptide tag
+     developed from the isopeptide protein. In this respect, the binding partner preferably comprises one of the reactive
+50   residues involved in the formation of an isopeptide bond in the isopeptide protein.
+     [0055] Thus, "a peptide tag and binding partner pair" as discussed herein refers to a binding partner (a peptide/protein)
+     developed using an isopeptide bond in an isopeptide protein and a peptide tag which binds thereto via an isopeptide
+     bond. As discussed above, the sequence of the peptide tag may vary from the isopeptide protein sequence (or a fragment
+     thereof) which is used to design the binding partner. A peptide tag and binding partner pair will covalently bind to one
+55   another via an isopeptide bond and thus preferably the peptide tag comprises one of the reactive residues involved in
+     one isopeptide bond in the isopeptide protein used to design the binding partner and the binding partner comprises the
+     other reactive residue involved in that isopeptide bond in the isopeptide protein.
+     [0056] At least the binding partner may therefore be designed and/or produced based on the sequence of an isopeptide
+
+
+
+
+                                                                   9
+
+=== PAGE 10 ===
+                                                         EP 2 534 484 B1
+
+     protein. The peptide tag may also be designed using the same isopeptide protein sequence and isopeptide bond as the
+     binding partner or may be obtained for example by screening a peptide library using the binding partner. It may also be
+     possible to select an alternative binding partner by screening protein libraries. For example, phage display libraries of
+     short peptides or proteins may be screened to determine whether any covalent interactions occur between any of the
+5    peptide tags or the binding partners of the invention and to select for peptide tags or binding partners where reaction is
+     faster in a particular condition (e.g. acidic conditions or at 4°C or in the presence of denaturant). Phage display libraries
+     are commonly used to select for non-covalent binding partners, with moderate to high affinity interactions remaining
+     bound with washes at neutral pH and sometimes high salt or detergent, but typically breaking upon incubation with
+     glycine-HCl pH 2.2 (e.g. An improved selection procedure for the screening of phage display peptide libraries, J Immunol
+10   Methods, 2001, 247(1-2), 191-203). To favour selection of covalent interactions over-non-covalent interactions, high
+     affinity non-covalent interactions to the phage can be broken under harsher conditions, including temperature greater
+     than 37°C, buffer containing more than 1 M guanidinium hydrochloride and washes prolonged for hours to days -
+     conditions under which phage remain infectious (Jung et al, J. Mol. Biol., 1999, 294(1), 163-80). Peptide tags or binding
+     partners isolated by phage display may be recombinantly expressed in E. coli, purified and tested e.g. by mass spec-
+15   trometry to confirm their ability to form a covalent bond upon reaction with the cognate peptide tag or binding partner.
+     [0057] Hence, by examining the positioning of the (reactive) residues involved in the formation of the isopeptide bond
+     in the isopeptide protein, it is possible to design a peptide tag and binding partner pair which will covalently bind to each
+     other (e.g. spontaneously via an isopeptide bond). As discussed previously, the peptide tag comprises one of the reactive
+     residues involved in the isopeptide bond in the isopeptide protein and the binding partner comprises the other reactive
+20   residue involved in the isopeptide bond in the isopeptide protein. Thus, the peptide tag and binding partner pair from
+     the isopeptide protein are designed using this main criterion. Further, as previously discussed, a glutamic acid or aspartic
+     acid residue which may be required to direct the formation of an isopeptide bond may be present in either the peptide
+     tag or binding partner.
+     [0058] Thus, as indicated previously, in order to produce a peptide tag and binding partner pair, residues in the
+25   isopeptide protein domain which react to form an isopeptide bond may be identified. The initial peptide selected from
+     the isopeptide protein will comprise of one of the reactive residues for isopeptide formation along with a variable number
+     of residues (typically at least 4) derived from the protein domain to the N-terminal or C-terminal side of this reactive
+     residue, terminating on the N or C-terminal side before the next beta-sheet. Different length peptides may be expressed
+     and their reaction rate with the binding partner may be tested by SDS-PAGE to define the optimal length of peptide.
+30   Further, the initial binding partner may consist of the protein domain lacking the reactive residue possessed by its peptide
+     tag partner and furthermore lacking a variable number of residues derived from the beta-strand on which the peptide
+     partner lies and from the loops surrounding the beta-strand on which the peptide tag partner lies. Different truncations
+     of the binding partner may be expressed and their reaction rate with the peptide tested by SDS-PAGE, to define the
+     optimal length of binding partner. The initial peptide tag and initial binding partner may then be subsequently modified
+35   by rational mutation (guided by the structure of the intact protein domain) or by library-based selection to enhance
+     solubility, minimise non-specific reaction and increase reaction rate.
+     [0059] Further, when designing a peptide tag and binding partner from an isopeptide protein, it is preferable that the
+     reactive residues be exposed in the peptide tag and/or binding partner for interaction with each other. However, particularly
+     for the binding partner, the reactive residue may be only occasionally exposed, for example since the protein may close
+40   up to compensate for the loss of the peptide tag portion from the protein (e.g. which may constitute a β-stand). For the
+     corresponding peptide tag, the reactive residue generally however is exposed.
+     [0060] When designing a peptide tag and binding partner from an isopeptide protein comprising more than one iso-
+     peptide bond, it is preferable that the isopeptide bond involving a residue nearest to the N or C terminal ends of the
+     isopeptide protein is firstly considered. In this respect, the terminal part of the sequence may be easily used to design
+45   or produce the relatively short peptide tag (comprising one of the reactive residues involved in the isopeptide bond) as
+     discussed above, and the remainder of the isopeptide protein (or a portion or a fragment thereof which may or may not
+     overlap with the peptide tag sequence) can be used to form the binding partner for the peptide tag.
+     [0061] The peptide tag and binding partner pair of the present invention may therefore be designed as defined in the
+     claims from an isopeptide protein and as discussed in detail further below may then be produced. Production may use
+50   chemical synthesis methods well known in the art or can involve the use of recombinant DNA technology, e.g. where
+     the peptide tag is co-expressed from the same vector as a protein of interest.
+     [0062] Further, the peptide tag and binding partner of the invention may be produced directly from the encoding
+     sequence of an isopeptide protein by cleaving the coding sequence of the protein at the required site to form the two
+     fragments.
+55   [0063] Thus, the term "development" as used herein refers to the design and production of a peptide tag and binding
+     partner pair. As discussed in detail above, at least the binding partner is designed using an isopeptide protein i.e. based
+     on the sequence of such a protein and the position of an isopeptide bond therein. The peptide tag may also be designed
+     based on the same isopeptide protein sequence or may be identified by screening a peptide library with the binding
+
+
+
+
+                                                                  10
+
+=== PAGE 11 ===
+                                                         EP 2 534 484 B1
+
+     partner. Once the binding partner has been designed using the isopeptide protein and the peptide tag which binds thereto
+     has been designed or identified, they may be produced. As indicated above, production of the peptide tag and binding
+     partner may be by various methods known in the art, but particularly, the production of these entities need not involve
+     the isopeptide protein which was used for their design. Thus, the production is an independent step which may or may
+5    not involve the isopeptide protein. "Development" hence refers to the design of the binding partner using the isopeptide
+     protein, the design or identification of the peptide tag (e.g. by using the same isopeptide protein and isopeptide bond as
+     for the binding partner or by screening a peptide library using the binding partner) and to the subsequent production of
+     the peptide tag and binding partner using any known method. The term "production" which refers to the final result i.e.
+     the production of the peptide tag and binding partner may also be used interchangeably with the term "development".
+10   [0064] Hence, the present invention provides a method of developing or producing a peptide tag and binding partner
+     pair which are capable of spontaneously binding to each other by forming an isopeptide bond comprising the steps of
+     (a) selecting an isopeptide protein, (b) identifying the position of an isopeptide bond in said protein, (c) designing a
+     binding partner from said protein wherein said binding partner comprises one reactive residue involved in the isopeptide
+     bond, (d) either designing a peptide tag from said protein or screening a peptide library using the binding partner to
+15   identify a peptide tag wherein said peptide tag comprises the other reactive residue involved in the isopeptide bond and
+     (e) producing the peptide tag and binding partner pair. As discussed previously, preferably the binding partner will not
+     comprise the other reactive residue involved in the isopeptide bond i.e. the binding partner only comprises one reactive
+     residue.
+     [0065] If both the peptide tag and binding partner in the above method are designed using the isopeptide protein
+20   sequence, then the method may also comprise an additional step wherein a peptide library is screened using the binding
+     partner to identify a further peptide tag e.g. a peptide tag with improved properties. Screening may be with chemically
+     synthesised peptide libraries or with genetically Screening may be with chemically synthesised peptide libraries or with
+     genetically expressed peptide libraries, such as from bacterial display, phage display, ribosome display, mRNA display,
+     yeast display or comparable genetic screening methods. The screening of a phage library is discussed previously.
+25   [0066] The peptide tag and/or binding partner may be fused to other proteins or polypeptides, at the N- or C-terminus
+     of such proteins or polypeptides or in an internal loop. Particularly, a spacer may flank the peptide tag or binding partner
+     e.g. a glycine/serine rich spacer, in order to enhance accessibility for reaction. The spacer may include a site for specific
+     proteolysis (e.g. by Factor X, thrombin, enterokinase or tobacco etch virus Nla protease), allowing specific release from
+     solid phase capture.
+30   [0067] Further, the peptide tag and binding partner may be separately fused to proteins in the same living cell or in
+     different cells of the same living organism in order to artificially bring proteins or cells together. In another embodiment,
+     the peptide tag and binding partner may be placed at different ends of the same protein (i.e. not adjacent to one another),
+     so that reaction to form an isopeptide bond could lead to either protein multimerisation or circularisation of the protein.
+     [0068] The isopeptide bond is preferably a chemical bond or a covalent bond which forms between the peptide tag
+35   and binding partner described herein which is stable after heating at 95°C for 7 minutes in a solution containing at least
+     1% sodium dodecyl sulfate (SDS). Such a bond is generally considered to be irreversible. The covalent bonding of the
+     peptide tag and binding partner may occur under any conditions e.g. from -20°C to 100°C and from pH 2-10, but
+     particularly may occur at a temperature range from 4-37°C and at a pH range from 5-8.
+     [0069] Thus, an isopeptide protein can be used to develop or produce a peptide tag and binding partner pair. In this
+40   respect, the invention also encompasses a peptide tag and binding partner pair wherein
+
+         a) said peptide tag (i) is from 5 to 50 amino acids in length and (ii) comprises one reactive residue involved in an
+         isopeptide bond in an isopeptide protein;
+         b) said binding partner (i) comprises a fragment of said isopeptide protein which is at least 20 amino acids in length
+45       or a sequence which has at least 70% identity thereto and (ii) comprises the other reactive residue involved in the
+         isopeptide bond in said isopeptide protein and
+         c) said peptide tag and binding partner are capable of binding to each other via an isopeptide bond. The binding
+         partner does not include or comprise the full length isopeptide protein and only comprises one of the reactive residues
+         involved in the isopeptide bond of interest. Therefore the binding partner does not comprise the reactive residue
+50       present in the peptide tag.
+
+     [0070] In a preferred embodiment, the isopeptide protein which is the major pilin protein Spy0128 from Streptococcus
+     pyogenes is used in the invention to develop/produce a peptide tag and binding partner pair which are capable of
+     covalently binding to each other. As discussed previously, this protein comprises two isopeptide bonds which may each
+55   be used to design/produce a peptide tag and binding partner according to the present invention. One of the isopeptide
+     bonds occurs in the final β strand of the C-terminal domain and the other isopeptide bond occurs in the first β strand of
+     the N-terminal domain of the protein.
+     [0071] Hence, the invention provides a peptide tag and binding partner pair as described above wherein said peptide
+
+
+
+
+                                                                  11
+
+=== PAGE 12 ===
+                                                        EP 2 534 484 B1
+
+     tag and/or binding partner pair are obtainable from the major pilin protein of Streptococcus pyogenes.
+     [0072] In this respect, a C-terminal fragment of major pilin protein Spy0128, which comprises one of the reactive
+     residues involved in the isopeptide bond in the final β strand of the C-terminal domain, may constitute a peptide tag and
+     the remaining, truncated or overlapping fragment of the major pilin protein may form a binding partner for the C-terminal
+5    peptide tag. In a preferred embodiment, the major pilin protein Spy0128 may be used to design a C-terminal fragment
+     peptide tag as discussed above which comprises the asparagine residue involved in the isopeptide bond in the final β
+     strand of the C-terminal domain. Further, the binding partner may comprise the lysine residue involved in the isopeptide
+     bond in the final β strand of the C-terminal domain in the isopeptide protein.
+     [0073] Particularly, the invention provides a peptide tag comprising residues 302-308 of the sequence set out in SEQ
+10   ID NO. 1 or a sequence with at least 70% identity thereto wherein said peptide tag is less than 50 amino acids in length.
+     More particularly, the peptide tag designed from the major pilin protein Spy0128 may comprise residues 301-308,
+     300-308, 299-308, 298-308, 297-308, 296-308, 295-308, 294-308, 293-308, 292-308, 291-308 or 290-308 of SEQ ID
+     NO. 1 or a sequence with at least 70% identity thereto. Preferably the peptide tag comprises the reactive asparagine of
+     position 303 i.e. this residue is preferably unchanged. Further, the peptide tag may be a fragment of SEQ ID NO. 1 as
+15   defined in the claims. In a preferred embodiment, the invention provides a peptide tag which comprises residues 293-308
+     of the sequence set forth in SEQ ID NO. 1 or which comprises a sequence with at least 70% identity thereto. The peptide
+     tags are length restricted and comprise less than 50 amino acid residues. Thus the peptide tags do not comprise the
+     sequence of SEQ ID NO. 1 but only specific fragments thereof, or sequences with at least 70% identity e.g. 75, 80, 85,
+     90 or 95% identity to such specific fragments.
+20   [0074] Preferably, the corresponding binding partner, for the above described peptide tag, comprises or consists of
+     residues 31-291 of the sequence set out in SEQ ID NO. 1, or a sequence with at least 70% identity thereto e.g. with 75,
+     80, 85, 90, 95, 96, 97, 98 or 99% identity, excluding the sequence set out in SEQ ID NO. 1. Thus, this binding partner
+     comprises the reactive lysine residue involved in the isopeptide bond in the final β strand of the C-terminal domain in
+     the isopeptide protein. Hence, preferably the reactive lysine residue from position 179 of SEQ ID NO. 1 should be present
+25   in the binding partner and should not be mutated. Particularly, the binding partner comprises residues 31-292, 31-293,
+     31-294, 31-295, 31-296, 31-297, 31-298, 31-299, 31-300, 31-301 or 31-302 of the sequence set forth in SEQ ID NO. 1
+     or a sequence with at least 70% identity thereto, excluding the sequence of SEQ ID NO. 1. Preferably, the binding partner
+     is a fragment of SEQ ID NO. 1.
+     [0075] Thus particularly, any one of the above binding partners may covalently bind to a peptide tag obtainable from
+30   the major pilin protein Spy0128 which comprises residues 302-308 of the sequence set out in SEQ ID NO. 1 or a
+     sequence with at least 70% identity thereto. Hence, the reactive asparagine in the peptide tag will be able to form an
+     isopeptide bond with the reactive lysine residue comprised in the binding partner and the resultant bonding will be
+     irreversible.
+     [0076] Thus, the invention further provides a peptide tag and binding partner pair wherein said peptide tag comprises
+35   residues 302-308 of the sequence set out in SEQ ID NO. 1 or a sequence with at least 70% identity thereto and is less
+     than 50 amino acids in length and said binding partner comprises residues 31-291 of the sequence set out in SEQ ID
+     NO. 1 or a sequence with at least 70% identity thereto wherein said peptide tag and said binding partner are capable
+     of covalently binding to each other via an isopeptide bond. Preferably as stated above the peptide tag comprises the
+     reactive asparagine of position 303 and the binding partner comprises the reactive lysine of position 179.
+40   [0077] Additionally, a peptide tag may be designed from the major pilin protein Spy0128 using the alternative isopeptide
+     bond in the N-terminus. Therefore, a peptide tag may be designed or is obtainable from an N-terminal fragment of the
+     isopeptide protein and the remaining, truncated or overlapping protein fragment may constitute the binding partner. The
+     reactive lysine involved in the isopeptide bond at the N-terminus is found at position 36 of SEQ ID NO. 1 and the reactive
+     asparagine involved in the isopeptide bond is found at position 168 of SEQ ID NO.1. (The glutamic acid which induces
+45   isopeptide bond formation is present at residue position 117 of SEQ ID NO. 1). Thus, in a preferred embodiment the
+     peptide tag may comprise the reactive lysine residue in this instance and the binding partner may comprise the reactive
+     asparagine.
+     [0078] Particularly, the disclosure provides a peptide tag which comprises residues 31-40 of the sequence set out in
+     SEQ ID NO. 1 or a sequence with at least 70% identity thereto and is less than 50 amino acids in length. Particularly,
+50   the peptide tag may be a fragment of SEQ ID NO. 1 which comprises residues 31-40 of the sequence set out in SEQ
+     ID NO. 1.
+     [0079] The corresponding binding partner for the above described peptide tag comprises residues 37-304 of the
+     sequence set out in SEQ ID NO. 1 or has a sequence with at least 70% identity thereto, excluding the sequence of SEQ
+     ID NO. 1. Preferably, the reactive residues in the peptide tag and binding partner are not mutated.
+55   [0080] The peptide tags and binding partners of the invention do not include sequences of SEQ ID NO. 1.
+     [0081] In a further preferred embodiment of the disclosure, the isopeptide protein of ACE19 from E. faecalis (SEQ ID
+     NO. 3) is used in the invention to develop a peptide tag and binding partner pair which are capable of covalently binding
+     to each other.
+
+
+
+
+                                                                12
+
+=== PAGE 13 ===
+                                                        EP 2 534 484 B1
+
+     [0082] In this respect, the disclosure provides a peptide tag and binding partner pair as described above wherein said
+     peptide tag and binding partner are obtainable from ACE19 of E. faecalis.
+     [0083] Thus, particularly, the disclosure provides a peptide tag which comprises residues 179-184 e.g. 173-185 of the
+     sequence set out in SEQ ID NO. 3 or has a sequence with at least 70% identity thereto and is less than 50 amino acids
+5    in length. Particularly, the peptide tag may be a fragment of SEQ ID NO. 3.
+     [0084] The corresponding binding partner for the above peptide tag, which is also provided by the present disclosure
+     comprises residues 191-317 e.g. 186-318 of SEQ ID NO. 3 or a sequence having at least 70% identity thereto, excluding
+     SEQ ID NO. 3.
+     [0085] Neither the peptide tag nor the binding partner consist or comprise SEQ ID NO. 3.
+10   [0086] Further, a peptide tag and binding partner pair are encompassed wherein said peptide tag comprises residues
+     179-184 e.g. 173-185 of the sequence set out in SEQ ID NO. 3 or has a sequence with at least 70% identity thereto and
+     is less than 50 amino acids in length and said binding partner comprises residues 191-317 e.g. 186-318 of SEQ ID NO.
+     3 or a sequence having at least 70% identity thereto wherein said peptide tag and binding partner are capable of covalently
+     binding to each other via an isopeptide bond. Preferably the reactive residues in the peptide tag and binding partner are
+15   not mutated.
+     [0087] In another preferred embodiment of the invention, the CnaB2 domain of the isopeptide protein of FbaB from
+     Streptococcus pyogenes (SEQ ID NO. 6) is used in the invention to develop a peptide tag and binding partner pair which
+     are capable of covalently binding to each other. Neither the peptide tag nor the binding partner comprise SEQ ID NO.
+     6. Thus, preferably, the peptide tag and binding partner are fragments of SEQ ID NO. 6, or comprise a fragment of SEQ
+20   ID NO. 6 or a sequence with at least 70, 80, 90 or 95% identity thereto. Preferably, the peptide tag comprises the reactive
+     aspartic acid residue of position 101 of SEQ ID NO. 6 and the binding partner comprises the reactive lysine of position
+     15 of SEQ ID NO. 6.
+     [0088] As discussed above however, all of the binding partners described herein may be used to screen a peptide
+     library to identify a further peptide tag(s) which covalently binds thereto. Thus, the binding partners described herein
+25   may be used with other peptide tags which are 5-50 amino acids in length and comprise the other reactive residue
+     present in the isopeptide bond from which the binding partner is developed (the binding partner comprises one reactive
+     residue from the isopeptide bond in the isopeptide protein and the peptide tag comprises the other reactive residue).
+     [0089] Mutations or alterations may be made to any of the peptide tags and/or binding partners of the present invention
+     which are obtainable from an isopeptide protein e.g. which are fragments of an isopeptide protein, as long as the resulting
+30   peptide tags and their respective binding partners are capable of covalently bonding. Thus, as discussed above, one or
+     more residues in the peptide tag or binding partner may be substituted or deleted and/or one or more residues may be
+     inserted compared to the sequences of the peptide tags and/or binding partners obtained/designed from an isopeptide
+     protein. Mutations which may be made are discussed above in terms of the isopeptide protein, and these comments
+     apply here also.
+35   [0090] Thus, as described above, the peptide tags and/or binding partners of the invention include fragments of an
+     isopeptide protein sequence or sequences which are at least 70% identical thereto in as far as they fall within the scope
+     of the claims. Thus, such sequences with at least 70% identity may comprise one or more mutations or alterations
+     compared to the peptide tag and binding partners which are fragments or are obtainable from the isopeptide proteins.
+     [0091] It may be desirable particularly to introduce mutations or alterations which may improve the properties of either
+40   or both of the peptide tag and/or binding partner. Thus, for example, it may be possible to improve the solubility of the
+     peptides by making a mutation. For the peptide tag designed from the C-terminal domain of the final β sheet of major
+     pilin protein Spy0128, it may be possible for example to improve the solubility by substituting residue 307 (phenylalanine
+     in SEQ ID NO. 1) with a less hydrophobic amino acid such as alanine. Thus, the peptide tags and binding partners
+     discussed above may be mutated and such mutants are encompassed by the present invention in as far as they fall
+45   within the scope of the claims.
+     [0092] Preferably, as discussed above, the disclosure provides a peptide tag comprising residues 302-308 of SEQ ID
+     NO. 1 or comprising residues 31-40 of SEQ ID NO. 1 or a peptide tag which has at least 70% identity thereto wherein
+     the peptide tag is less than 50 amino acids in length. Alternatively viewed, such peptide tags may comprise one amino
+     acid substitution in the amino acid sequence corresponding to amino acids residues 302-308 or 31-40 of SEQ ID NO.
+50   1. However, as discussed previously, such peptide tags must retain their ability to covalently bond to their corresponding
+     binding partners.
+     [0093] Mutations or alterations may also be made to the binding partners compared to the sequence of the isopeptide
+     protein used to design or produce the binding partners (and peptide tags). Thus, as discussed above, a binding partner
+     comprising residues 31-291 or comprising residues 37-304 of SEQ ID NO. 1 or a binding partner which has at least 70%
+55   identity thereto, excluding SEQ ID NO. 1 is encompassed by the present invention. Particularly, the binding partner may
+     be a fragment of SEQ ID NO. 1 as defined in the claims .
+     [0094] It may also be possible to use a binding partner of the invention to screen for improved peptide tags. Thus, as
+     discussed above, it is possible that the peptide tag sequence which is a fragment of the isopeptide protein is not optimal
+
+
+
+
+                                                                 13
+
+=== PAGE 14 ===
+                                                         EP 2 534 484 B1
+
+     and that mutated or altered peptide tags may be developed which would for example bind to the binding partner more
+     rapidly. In order to identify such improved peptide tags, it may be possible to screen peptide libraries using a binding
+     partner of the invention. For example, phage display libraries of short peptides may be screened to determine whether
+     any covalent interactions occur between any of the peptides and the binding partners of the invention. As discussed
+5    previously, covalent interactions may be selected by applying harsh conditions such as temperatures greater than 37°C,
+     buffer containing more than 1M guanidinium hydrochloride and prolonged washes e.g. for hours to days. Any peptides
+     which covalently bind to the binding partner of the invention may be investigated by recombinant expression to determine
+     the speed and stability of the bond formation. Thus, the disclosure provides a use of a binding partner of the invention
+     for identifying a peptide which will covalently bind thereto. Additionally, it is possible to identify a binding partner for a
+10   peptide tag by screening a protein library. The peptide tag of the invention can be used to identify a binding partner
+     which will covalently bind thereto.
+     [0095] The peptide tags and/or binding partners of the invention may be fused or conjugated to other molecules or to
+     other entities e.g. to a nucleic acid molecule, protein, peptide, small-molecule organic compound, metal-ligand complex,
+     polysaccharide, nanoparticle, nanotube, polymer or any combination of these. As discussed previously, such fusions
+15   may be any length, although the peptide tag portion of the fusion may not be greater than 50 amino acids. In particular,
+     the peptide tag and/or binding partner may be conjugated to a compound which has a therapeutic or prophylactic effect
+     e.g. an antibiotic, antiviral, vaccine, antitumour agent e.g. a radioactive compound or isotope, cytokines, toxins, oligo-
+     nucleotides and nucleic acids encoding genes or nucleic acid vaccines. The peptide tag and/or binding partner may
+     further be conjugated to a label, for example a radiolabel, a fluorescent label, luminescent label, a chromophore label
+20   as well as to substances and enzymes which generate a detectable substrate e.g. horse radish peroxidase, luciferase
+     or alkaline phosphatase. This detection may be applied in numerous assays where antibodies are conventionally used,
+     including Western blotting/immunoblotting, histochemistry, enzyme-linked immunosorbent assay (ELISA), or flow cy-
+     tometry (FACS) formats. Labels for magnetic resonance imaging, positron emission tomography probes and boron 10
+     for neutron capture therapy may also be conjugated to the peptide tag and/or binding partner of the invention. Particularly,
+25   the peptide tag and/or binding partner may be fused or produced with another peptide, for example His6 tag, and/or
+     may be fused or produced with another protein, for example with the purpose of enhancing recombinant protein expression
+     by fusing to Maltose Binding Protein.
+     [0096] A further aspect of the present invention concerns a nucleic acid molecule which comprises a nucleotide
+     sequence encoding a peptide tag or encoding a binding partner of the invention. The nucleic acid molecule may further
+30   comprise a nucleotide sequence or gene encoding a protein of interest, wherein the gene encoding the protein of interest
+     and the peptide tag or binding partner may be co-transcribed and expressed and may hence be operably linked.
+     [0097] Additionally, a vector comprising a nucleic acid molecule of the invention is also provided. Typically, the nucleic
+     acid molecule may be operably linked to a control sequence present in the vector e.g. a promoter which is capable of
+     providing for the expression of the coding sequence in a host cell. Thus, in addition to the nucleic acid sequence of the
+35   invention, the vectors may comprise other elements such as a promoter, enhancer, transcription initiation site, termination
+     site, translation initiation site etc. Further, the vector may comprise one or more selectable marker genes such as a gene
+     providing ampicillin resistance or kanamycin resistance. The vector may additionally comprise a signal sequence, allowing
+     export of an expressed product outside of the host cell or to a particular cellular compartment or organelle.
+     [0098] The vector is generally selected depending on the intended expression system and may be a transposon,
+40   artificial chromosome, plasmid, virus or phage vector. The vector may be typically introduced into host cells using
+     conventional techniques such as calcium phosphate precipitation, liposomal transfection agents, DEAE-dextran trans-
+     fection, viral transduction, microinjection or electroporation.
+     [0099] A further aspect of the present invention concerns a cell which is transformed or transfected with a vector or
+     nucleic acid molecule of the invention. Thus, the cell may carry at least one copy of a nucleic acid sequence of the
+45   invention and the cell may be a prokaryotic cell such as E. coli or a eukaryotic cell such as a yeast. Further, non-human
+     transgenic organisms are encompassed which are transformed or transfected with a vector or nucleic acid sequence of
+     the invention. Such vectors or nucleic acids may be stably inserted to allow the production of progeny comprising the
+     transgene. Thus, the non-human transgenic organism of the disclosure comprises at least one copy of the nucleic acid
+     sequence of the invention e.g. within its genome. Examples of non-human transgenic organisms include archaea,
+50   bacteria, fungi, plants, mice, rats, rabbits, sheep, cows etc. and also transgenic viruses used for research or therapeutic
+     purposes.
+     [0100] In another aspect of the disclosure, a process for the production of the peptide tag or binding partner of the
+     invention is provided which comprises the following steps:
+
+55       a) transforming or transfecting a suitable host cell with a vector which comprises a nucleotide sequence encoding
+         the peptide tag or binding partner of the invention,
+         b) culturing the host cell under conditions which allow expression of the peptide tag or binding partner, and
+         c) isolating the peptide tag or binding partner.
+
+
+
+
+                                                                  14
+
+=== PAGE 15 ===
+                                                          EP 2 534 484 B1
+
+     [0101] The process may further include steps of selecting the peptide tag and binding partner from an isopeptide
+     protein as discussed above.
+     [0102] As discussed above, the peptide tag or binding partner may be produced attached or linked to another entity
+     e.g. to another peptide or protein, and the recombinant process described above would be suitable for producing such
+5    molecules.
+     [0103] Therefore, the peptide tag and binding partner may be produced using recombinant methodology. It will be
+     understood that the production process may comprise additional steps such as a step of producing the vector which
+     comprises a nucleotide sequence encoding the peptide tag or binding partner. Alternatively, the peptide tag or binding
+     partner may be produced by chemical synthesis (e.g. by solid phase synthesis of peptides in which the C-terminal amino
+10   acid of the sequence is attached to an insoluble support followed by sequential addition of the remaining amino acids).
+     [0104] The present invention also provides a kit comprising a peptide tag and a binding partner pair of the invention.
+     The peptide tag and/or binding partner in the kit may be attached or conjugated to another entity as discussed previously.
+     Thus, particularly, the peptide tag may be linked to another peptide or protein and/or the binding partner may be attached
+     to a solid support or vice versa. A solid support includes a solid surface such as a plate (including a protein chip), column,
+15   nanoparticle or microsphere.
+     [0105] Preferably, however, the kit may comprise a vector encoding a peptide tag and/or either a vector encoding a
+     binding partner or a binding partner wherein said peptide tag and binding partner are obtainable from a protein which is
+     capable of spontaneously forming at least one isopeptide bond and wherein said peptide tag and binding partner will
+     covalently bind to each other.
+20   [0106] In this embodiment, the vector encoding a peptide tag may further encode a protein of interest, wherein the
+     peptide tag and protein of interest may be expressed as a single linked protein.
+     [0107] Particularly, the kit of the invention may comprise the peptide tags and binding partners or the vectors encoding
+     the peptide tags and binding partners of the invention or a combination thereof.
+     [0108] Additionally, the kits of the invention which comprise one or more vector constructs may further comprise cells
+25   to allow the expression of the peptide tag and/or binding partner. Alternatively, the kit may comprise transformed or
+     transfected host cells.
+     [0109] The peptide tag and binding partner pairs of the invention or the kit of the invention comprising the peptide tag
+     and binding partner may be used for any purpose for which a label and its binding partner may be used in the art.
+     However, as discussed above, the peptide tag and binding partner designed according to the present invention may be
+30   particularly useful in methods when peptide attachment must be stable over long periods, e.g. in imaging methods, or
+     when proteins are subject to high forces, such as shear in the blood-stream or from the firing of molecular motors.
+     [0110] The binding partner and peptide tag may be used in preparative methods where for example the binding partner
+     may be immobilised to a solid support and used to capture peptide tagged entities e.g. molecules, nanoparticles, cells
+     etc which are passed over the solid support. The peptide tagged entities will be captured by the binding partner and
+35   may then be detected e.g. by application of a labelled antibody, or proteolysis followed by mass spectrometry, or by
+     sequencing of co-purified nucleic acids (DNA or RNA). In this way, it may be possible to purify a peptide tagged entity
+     from a composition/solution comprising other entities by virtue of its binding to the binding partner designed according
+     to the invention.
+     [0111] Thus, the invention provides a method of capturing an entity e.g. a molecule (protein, DNA etc.) labelled with
+40   a peptide tag of the invention comprising the step of passing the peptide tagged entity over an immobilised binding
+     partner of the invention for that peptide tag.
+     [0112] Further, the invention provides a method of purifying an entity labelled with a peptide tag of the invention from
+     a sample comprising the step of passing the peptide tagged entity over an immobilised binding partner of the invention
+     which covalently binds the peptide tag. This may be applied in immunoprecipitation to isolate specific proteins from
+45   complex mixtures, e.g. cell lysates, or in co-immunoprecipitation to isolate the interacting partners of proteins from
+     complex mixtures, including where such partners are DNA (chromatin immunoprecipitation, ChIP) or RNA, where this
+     nucleic acid may be subsequently analysed by hybridisation or sequencing. Alternatively the binding partner may be
+     linked to magnetic beads, allowing magnetic purification of the peptide tag linked to a protein, protein-complex or cell
+     from an impure mixture. The covalent nature of the peptide-binding partner interaction described here should impart
+50   higher resistance to force than a non-covalent peptide-protein interaction and so should survive harsher washing, which
+     should enable higher purity isolation.
+     [0113] Additionally, the peptide tags and binding partners of the invention may be used in diagnostic methods to bind
+     and detect entities. In such diagnostic methods, typically, the presence of an entity in a sample obtained from a patient
+     may indicate the presence or absence of a condition. For example, some disease conditions may result in the expression
+55   of a particular protein which is not usually produced (or is produced in a different amount) in a subject without the condition
+     and this protein can therefore act as a marker for the condition. In order to detect any such markers in a sample obtained
+     from a patient, antibodies labelled with a peptide tag of the invention directed to the marker may be added so that any
+     markers in the sample are peptide tagged with the peptide tag of the invention. Such peptide tagged proteins may then
+
+
+
+
+                                                                   15
+
+=== PAGE 16 ===
+                                                          EP 2 534 484 B1
+
+     be captured by a binding partner of the invention which is able to covalently bind to the peptide tag and thereby achieve
+     detection, where detection may result in the diagnosis of a condition in the patient from whom the sample was obtained.
+     [0114] Thus, peptide tagged entities may be captured as described above to an immobilised binding partner of the
+     invention and may subsequently be detected using a labelled antibody directed to the entity e.g. by virtue of an ELISA
+5    where the detecting antibody may be linked to an enzyme or by immunofluorescence where the antibody may have a
+     fluorescent label, dye or quantum dot. In order to carry out such diagnostic methods, the binding partner of the invention
+     may be immobilised to a plate (e.g. to 12, 24, 48 or 96 well plates).
+     [0115] A particularly preferred use of the peptide tag and binding partner pairs of the present invention is in cell imaging
+     in view of the irreversible binding which occurs. This allows any cells labelled with a peptide tag/binding partner of the
+10   invention to be visualised for long periods of time. In this aspect, antibodies which are labelled with a peptide tag of the
+     invention and which are directed to a cell surface protein of interest are bound to cells. The binding partner of the invention
+     which covalently binds to the peptide tag is then subsequently added and will generally be labelled to allow visualisation
+     of the cells e.g. by immunofluorescence where the binding partner may be labelled fluorescently e.g. with a fluorophore.
+     Alternatively, a peptide tag made recombinantly can be added to the binding partner which is expressed on cells
+15   [0116] Further, the peptide tag and binding partner pairs of the invention may be used in targeting therapeutic agents
+     to tumours. It is possible to label tumour cells using antibodies conjugated to peptide tags of the invention where the
+     antibodies are directed to tumour cell surface antigens. The binding partner of the invention which covalently binds to
+     the peptide tag may be conjugated to a therapeutic agent such as a radioactive isotope and this may then be administered
+     to bind specifically to the peptide tagged tumour cells (rather than to normal cells of the body). The peptide tag and
+20   binding partner pairs of the invention are particularly well suited to this application, in view of their irreversible binding
+     to each other. Thus, the binding partner will stay bound to the peptide tag and will ensure that the therapeutic agent is
+     delivered to the tumour cells and that the therapeutic agent is not released from the tumour as a result of peptide
+     dissociation.
+     [0117] The peptide tag and binding partner pairs of the invention can therefore be used to treat cancer or other disease
+25   which can be treated by the targeted delivery of a therapeutic agent to particular cells. The disclosure thus provides a
+     binding partner of the invention conjugated to a therapeutic agent for use in therapy. More particularly, the disclosure
+     provides a binding partner of the present invention conjugated to a therapeutic agent for treating cancer. As discussed
+     above, the binding partner in these aspects is used to target a therapeutic agent to a cell labelled with a peptide tag of
+     the invention to which the binding partner covalently binds.
+30   [0118] Alternatively viewed, the disclosure provides a method for treating cancer comprising administering a binding
+     partner of the invention conjugated to a therapeutic agent to a subject, wherein said subject has been pre-treated to
+     label cancerous cells with a peptide tag of the invention which is able to covalently bind said binding partner.
+     [0119] The binding partner may also be used in vitro, in order to target an agent to which it is conjugated to cells that
+     have been labelled with a peptide tag of the invention.
+35   [0120] The invention will now be described in more detail in the following nonlimiting Examples with reference to the
+     drawings in which:
+
+         Figure 1 shows spontaneous intermolecular isopeptide bond formation. (A) Isopeptide bond formation between Lys
+         and Asn side chains. (B) Key residues for spontaneous isopeptide bond formation in the C-domain of the major pilin
+40       from Protein Data Bank file 3B2M. (C) Cartoon of isopeptag construction. The major pilin was dissected into a large
+         N-terminal fragment and a small C-terminal fragment. (D) Isopeptag and pilin-C associated covalently. Isopeptag-
+         MBP and pilin-C were mixed, incubated for 24 hours at 25°C at pH 7.0, and analysed by SDS-PAGE with Coomassie
+         staining. Pilin-C K179A is a negative control where the lysine involved in isopeptide bond formation was mutated.
+         Figure 2 shows the characterisation of spontaneous isopeptide bond formation. (A) Isopeptag-MBP and pilin-C
+45       covalent complex with loss of 17 Da indicating isopeptide bond formation. (B) Time course of isopeptag-MBP and
+         pilin-C reaction at 25°C pH 7.0 determined by SDS-PAGE. (C) Temperature dependence of isopeptag-MBP reaction
+         with pilin-C at pH 7.0. (D) Effect of pH on isopeptag-MBP and pilin-C reaction at 25°C (all graphs mean of triplicate
+         +/- 1 s.d.)
+         Figure 3 shows the specificity of isopeptag on mammalian cells. (A) Cartoon of the isopeptag-CFP-TM construct
+50       targeted by exogenous pilin-C. (B) HeLa cells expressing isopeptag-CFP-TM were incubated with pilin-C or pilin-C
+         K179A control then reconstitution was detected with anti-His tag antibody and Alexa Fluor 555-secondary antibody.
+         Figure 4 shows mass spectrometry of spontaneous intermolecular isopeptide bond formation. (a) Pilin-C alone.
+         Expression of pilin-C also yields a small amount of covalent pilin-C dimer, visible here by MS (inset) and also visible
+         by SDS-PAGE after boiling (Figure 1D). Pilin-C contains one isopeptide in the N-domain. Based on its mass, the
+55       Pilin-C dimer contains two isopeptides, one intramolecular and one intermolecular. (B) Pilin-C K179A alone, the
+         negative control for intermolecular isopeptide bond formation. (C) Isopeptag-MBP alone. (D) Pilin-C and isopeptag-
+         MBP were mixed at 100mM for 24 hours at 4°C in PBS. The covalent complex was observed, corresponding to loss
+         of NH3 (17 Da) upon isopeptide bond formation, as well as some residual isopeptag-MBP. (E) A negative control,
+
+
+
+
+                                                                   16
+
+=== PAGE 17 ===
+                                                        EP 2 534 484 B1
+
+         where pilin-C K179A and isopeptag-MBP were mixed as in (D) but no high molecular weight complex was detected.
+         Figure 5 shows an alternative spontaneous intermolecular isopeptide bond-forming peptide. (A) Key residues for
+         spontaneous isopeptide formation in the N-domain of the major pilin protein Spy0128 of S. pyogenes, from Protein
+         Data Bank 3B2M. (B) Isopeptag-N construction. Spy0128 was dissected into a small N-terminal fragment and a
+5        large C-terminal fragment. (C) Isopeptag-N and pilin-N are able to covalently react in vitro. MBP-isopeptag-N and
+         pilin-N were mixed and incubated for 24 hours at 25°C, pH 7.0. Pilin-N E117A is a negative control, where the Glu
+         essential for promoting covalent reaction was mutated. Reaction was analysed by SDS-PAGE and Coomassie
+         staining. *A side product of pilin-N expression from misformation of the intramolecular isopeptide.
+         Figure 6 shows optimisation of split pilin constructs to generate isopeptag and pilin-C. (A) Schematic illustrating the
+10       various isopeptag-MBP and pilin-C constructs tested. The Spy0128 crystal structure (Protein Data Bank 3B2M)
+         stops at residue F307 and has Val at 306 instead of the Asp in S. pyogenes strain M1 GAS (NCBI Entrez Nucleotide
+         Accession No. AE004092). The isopeptag construct had Asp at residue 306 and the surface exposed Phe at position
+         307 was changed to Ala to increase solubility. The numbers depict the change in the number of residues compared
+         to the pilin-C and isopeptag-MBP constructs finally chosen and used in all other figures. Including residues from the
+15       final β-strand in pilin-C was evaluated on the basis that these residues could inhibit the other two neighbouring β
+         strands interacting with each other and so occluding the isopeptag binding site. (B) Reconstitution efficiency of the
+         isopeptag-MBP and pilin-C constructs, after incubation at 25°C for 24 hours in PBS pH 7.4, determined by SDS-
+         PAGE and Coomassie staining. The means of triplicate results are shown +/- 1 s.d.
+         Figure 7 shows that spontaneous isopeptide bond formation occurred in diverse buffers. Isopeptag-MBP and pilin-
+20       C each at 10mM were mixed in the indicated buffer with or without the common biological detergents Triton X-100
+         (Tx100) or Nonidet P-40 (NP40) and incubated for 24 hours at 25°C pH 7.0. Detergent might have been expected
+         to change the rate of reaction, if isopeptide bond formation depended on exposure of a hydrophobic part of pilin-C.
+         PBS is phosphate buffered saline. Reaction was determined by SDS-PAGE with Coomassie staining. The means
+         of triplicate results are shown +/- 1 s.d.
+25       Figure 8 shows the time-course of spontaneous bond formation by SDS-PAGE. Isopeptag-MBP and pilin-C were
+         mixed at 10mM and incubated at 25°C, pH 7.0. The reaction was stopped at varying times and analysed by SDS-
+         PAGE with Coomassie staining. *The side product likely relates to the pilin-C dimer reacting with 1 or 2 isopeptag-
+         MBP.
+         Figure 9 shows the sequences of SEQ ID NOs 1 to 7.
+30
+     Examples
+
+     Materials and Methods
+
+35   [0121] Plasmids. All residues numbers are based on the Spy0128 protein. PCR was performed with KOD Hot Start
+     DNA polymerase (Roche) and cycling conditions as recommended by the manufacturer. The Spy0128 gene was PCR-
+     amplified from Streptococcus pyogenes M1 GAS strain SF370 genomic DNA (ATCC 700294D-5) using the primers 5’
+     - GGGGCATATGGCTACAACAGTTCACGGG - 3’ and 5’-GGGGAAGCTTTTATTCAAAGTCTTTTTTATTTG - 3’, and
+     subsequently cloned in to pET28a (Novagen) using the restriction enzymes NdeI and HindIII. To construct isopeptag-
+40   MBP, isopeptag (Spy0128 residues 293-308) was PCR-amplified from pET28a-Spy0128 using the primers 5’-
+     GGGGCATATGGGAACTGATAAAGATATGACC - 3’ and 5’-ACCACTTTCACCACTACCTTCAAAGTCTTTTTTATTTG
+     - 3’ while the Maltose Binding Protein (MBP) was amplified from pMAL (New England Biolabs) using the primers 5’ -
+     AAGGTAGTGGTGAAAGTGGTAAAATCGAAGAAGGTAAA - 3’ and 5’ - GGGGAAGCTTTTACGAGCTCGAATT-
+     AGTCTG - 3’. The two fragments were joined by overlap extension PCR, and cloned in to pET28a using NdeI and HindIII
+45   sites. This gave a GSGESG linker. The final isopeptag-MBP construct was generated by a further mutation of F307A
+     (based on the complete Spy0128 sequence), to remove an exposed hydrophobic residue, using the QuikChange™
+     (Stratagene) protocol with KOD Hot Start DNA polymerase and the primer 5’-TTTACAAATAAAAAAGACGCTGAAGG-
+     TAGTGGTGAAAG - 3’ and its reverse complement.
+     [0122] To generate isopeptag-MBP-5 (Spy0128 residues 298-308), the sequence was PCR amplified from pET28a-
+50   isopeptag-MBP using primers 5’-GGGCATATGGGAACCATTACTTTTACAAAT - 3’ and 5’-GGGGAAGCTTTTAC-
+     GAGCTCGAATTAGTCTG - 3’ and cloned in to pET28a using NdeI and HindIII sites.
+     [0123] To generate pilin-C (Spy0128 residues 18-299), a stop codon was introduced at residue 300 in the pET28a-
+     Spy0128 using the primer 5’-ACAAGAGACATCTACTGATAAAGATATGACCATTTAGTTTACAAATAAAAAAGA CTTT-
+     GAATAAAAGCTTG - 3’ and its reverse complement.
+55   [0124] To generate pilin-C K179A from pET28a-Spy0128, we used the primer 5’-TCTACTACATTAACGGTGAAG-
+     GCAAAAGTTTCAGGTACCGGTGG - 3’ and its reverse complement, and then a stop codon was introduced at residue
+     300 in pET28a-Spy0128 using the primer 5’-ACAAGAGACATCTACTGATAAAGATATGACCATTTAGTTTA-
+     CAAATAAAAAAGA CTTTGAATAAAAGCTTG - 3’ and its reverse complement.
+
+
+
+
+                                                                17
+
+=== PAGE 18 ===
+                                                       EP 2 534 484 B1
+
+     [0125] To generate pilin-C-7 (Spy0128 residues 18-292), a stop codon was introduced at residue 293 in pET28a-
+     Spy0128 using the primer 5’ - GCAGGTAATTCAACTGAACAAGAGACATCTTAGGATAAAGATATGACCATTACT TT-
+     TACAAAT - 3’ and its reverse complement.
+     [0126] To generate pilin-C-2 (Spy0128 residues 18-297), a stop codon was introduced at residue 298 in pET28a-
+5    Spy0128 using the primer 5’ - ACTGAACAAGAGACATCTACTGATAAAGATATGTAGATTACTTTTACAAATAAAA AA-
+     GACTTTGAAGTG- 3’ and its reverse complement.
+     [0127] To generate pilin-C-1 (Spy0128 residues 18-298), a stop codon was introduced at residue 299 in pET28a-
+     Spy0128 using the primer 5’-GAACAAGAGACATCTACTGATAAAGATATGACCTAGACTTTTACAAATAAAAAA
+     GACTTTGAATAAAAG- 3’ and its reverse complement.
+10   [0128] To generate pilin-C +1 (Spy0128 residues 18-300), a stop codon was introduced at residue 301 in pET28a-
+     SPy0128 using the primer 5’-CAAGAGACATCTACTGATAAAGATATGACCATTACTTAGACAAATAAAAAAGAC TTT-
+     GAATAAAA-3’ and its reverse complement.
+     [0129] To construct MBP-isopeptag-N, isopeptag-N (Spy0128 residues 18-45) was PCR amplified from pET28a-
+     Spy0128 using the primers 5’-CTAATTCGAGCTCGGGTTCGGGTGAAAGTGGTGCTACAACAGTTCACGGG - 3’ and
+15   5’ - GGGGAAGCTTTTATGCATTGCTATTAACTAAATC - 3’, while MBP was amplified from pMAL using primers 5’ -
+     CAAGCATATGAAAATCGAAGAAG - 3’ and 5’ - CGAACCCGAGCTCGAATTAGTCTG - 3’. The two fragments were
+     joined using overlap extension PCR, and cloned in to pET28a at NdeI and HindIII sites. Pilin-N (Spy0128 residues
+     46-308) was generated from pET28a-Spy0128 using the primers 5’ - GGGGCATATGGGATTAATTCCAAATACAGAT
+     - 3’ and 5’-GGGGAAGCTTCTAGTGATGGTGATGGTGATGTCCTGATCCTTCAAAGTCTTTT TTATTTG - 3’, and sub-
+20   sequently cloned in to pET28a using NdeI and HindIII sites. Pilin-N E117A was generated from pET28a-pilin-N using
+     the primer 5’-GTGTTTATTATTACAAAGTAACTGCGGAGAAGATAGATAAAGTTCCTGG- 3’ and its reverse comple-
+     ment.
+     [0130] Isopeptag-CFP-TM was based on pDisplay (Invitrogen). 5’-GAC AGATCTGGCGGCACTGATAAAGATATGAC-
+     CATTACTTTTACAAATAAAAAAGAC                  TTTGAAGGTAGTGGTATGGTGAGCAAGGGCGAG-3’                             and       5’-
+25   ACTCTCGGCATGGACGAGCTATACAAGCGGCCGCGGGGAG-3’ were used for PCR from AP-CFP-TM (Chen et al.,
+     2005). The PCR product was gel purified and inserted in the BgIII and SacII sites of pDisplay. We verified all constructs
+     and mutations by sequencing. The nuclear co-transfection marker pECFP-H2B (human histone H2B for nuclear locali-
+     sation fused to enhanced cyan fluorescent protein) was constructed as described in Platani et al, Nat. Cell Biol., 2002,
+     4, 502-508.
+30
+     Protein expression
+
+     [0131] All proteins were expressed using E. coli BL21 DE3 RIPL cells (Stratagene), grown in LB with 0.8 % glucose
+     and 0.05 mg/mL kanamycin. We diluted overnight cultures 100-fold, grew at 37°C to A600 0.5, and induced with 0.4 mM
+35   IPTG for 4 hr at 30°C. All proteins were purified by nickel affinity chromatography, using standard methods, and dialysed
+     into PBS. Protein concentration was determined from A280, using the extinction coefficient predicted by ExPASy Prot-
+     Param. Typical expression yields per L of culture were 12 mg for pilin-C and 20 mg for isopeptag-MBP.
+
+     SDS-PAGE
+40
+     [0132] SDS-PAGE was performed on 12 % polyacrylamide gels, using an X-cel SureLock (Invitrogen) at 200 V.
+     Samples were heated at 95°C for 7 min in SDS loading buffer on a Bio-Rad C1000 thermal cycler before loading. Gels
+     were stained with Coomassie brilliant blue, destained in 60 % MilliQ water, 30 % methanol and 10 % acetic acid, and
+     band intensities were quantified using a ChemiDoc XRS imager and QuantityOne 4.6 software (Bio-Rad).
+45
+     Reconstitution Reactions
+
+     [0133] Reactions for analysis of speed, temperature dependence and pH dependence of isopeptide bond formation
+     by SDS-PAGE were performed with 10 mM of each protein in 40 mM Na2HPO4 - 20 mM citric acid at the indicated pH.
+50   For analysing isopeptide bond formation in various buffers and detergent, 10mM of pilin-C and 10mM of isopeptag-MBP
+     were mixed in either PBS pH 7.4, 40mM Na2HPO4-20mM citric acid pH 7.4, 50mM Tris (tris(hydroxymethyl)aminometh-
+     ane) pH 7.4, or 50mM HEPES (4-(2-hydroxyethyl)-1-peperazine ethanesulfonate) pH 7.4, and also in the presence and
+     absence of 1% Triton X-100 or 0.5% Nonidet P-40.
+     [0134] pH for all buffers was adjusted with 1 M NaOH or 1 M HCl, except for HEPES which was adjusted with 1 M
+55   KOH (to establish whether Na+ was required for reaction). Reactions were stopped by adding SDS loading buffer and
+     heating at 95°C for 7 min. For 4°C reactions, samples were incubated in the refrigerator, and for 25°C and 37°C samples
+     were incubated on a Bio-Rad C1000 thermal cycler with a heated lid to prevent evaporation. The yield of isopeptide
+     bond formation was calculated from the average of triplicate reaction by determining band intensity. The percent covalent
+
+
+
+
+                                                                18
+
+=== PAGE 19 ===
+                                                          EP 2 534 484 B1
+
+     complex formation between pilin-C and isopeptag-MBP at about 80 kDa was calculated by dividing the density of the
+     band for the covalent complex by the sum of the density of all the bands in the lane, then multiplying by 100.
+
+     Mass spectrometry
+5
+     [0135] Mass spectrometry was performed with a Micromass LCT time-of-flight spectrometer (Micromass UK). 100 mM
+     of each protein was mixed in PBS pH 7.4 and incubated at 4°C for 24 hours. The reactions were then dialysed against
+     MilliQ H2O using 0.025 mM VSWP Millipore membrane filters (VSWP 01300) for 1 hr at 25°C.
+     [0136] The reactions were then further de-salted using Millipore ZipTip pipette tips (ZTC04S096). The m/z spectrum
+10   was converted to a molecular mass profile using Maximum Entropy processing by the software MassLynx V4.00.00.
+     Predicted masses were determined by ExPASy ProtParam.
+
+     Cell culture, labeling and microscopy
+
+15   [0137] HeLa cells were grown in DMEM with 10 % Foetal Calf Serum, 50 U/mL penicillin, and 50 mg/mL streptomycin.
+     Cells were transfected using 0.75 mL Lipofectamine 2000 (Invitrogen) and 0.3 mg of isopeptag-CFP-TM per well of a
+     48-well plate, according to manufacturer’s instructions. 1 day after transfection, cells were incubated with 5 mM of either
+     pilin-C or pilin-C K179A and incubated at 37°C for 4 hr. Cells were then stained at 4°C as follows: wash 3X with PBS +
+     5mM MgCl2 (PBS-Mg), add 100 mL of 11 mg/mL penta-His antibody (Qiagen) in PBS-Mg and 1% BSA and incubate for
+20   10 min, wash 3X with PBS-Mg, add 100 mL of 20 mg/mL Alexa Fluor 555-anti-mouse antibody (Invitrogen) in PBS-Mg
+     and 1% BSA and incubate for 10 min, wash 3X with PBS-Mg, add 100 mL fixing solution (PBS containing 4% formaldehyde,
+     4% sucrose and 5mM MgCl2) for 10 min and then wash 3 times with PBS-Mg. Cells were imaged using a wide-field
+     DeltaVision Core fluorescent microscope (AppliedPrecision) with a 40x oil-immersion lens. ECFP (436DF20 excitation,
+     480DF40 emission, Chroma 86002v1 dichroic) and Alexa Fluor 555 (540D420 excitation, 600DF50 emission, Chroma
+25   84100bs polychroic) images were collected and analysed using softWoRx 3.6.2 software. Typical exposure times were
+     0.1-1.0 s and fluorescence images were background-corrected. Different samples in the same experiment were prepared,
+     imaged and analysed under identical conditions.
+
+     Results
+30
+     Design of the isopeptag and reconstitution in vitro
+
+     [0138] To generate a peptide fragment with significant affinity for its partner protein, while minimising disruption to the
+     parent protein, S. pyogenes major pilin (Spy0128) was split at residue 299 in the final β-strand of the C-terminal domain,
+35   to give the fragment pilin-C (Spy0128 residues 18-299, with an N-terminal His6 tag) and the isopeptag (Spy0128 residues
+     293-308). This placed the reactive asparagine on the isopeptag and the reactive lysine on pilin-C. To enhance recombinant
+     protein expression in E. coli, the isopeptag was genetically fused to the N-terminus of Maltose Binding Protein (MBP).
+     [0139] To test covalent reaction, isopeptag-MBP and pilin-C were mixed and the samples boiled before SDS-PAGE
+     (Fig. 1 D). A new product formed at -80 kDa, consistent with reaction between isopeptag-MBP and pilin-C, with a yield
+40   of 50-60%. Isopeptide bond formation was verified between isopeptag-MBP and pilin-C by mass spectrometry, demon-
+     strating the loss of NH3 upon reaction (Fig. 2A).
+     [0140] As a control, a pilin-C K179A mutant was constructed, removing the reactive lysine. As expected, this mutant
+     was unable to form a covalent complex with isopeptag-MBP by SDS-PAGE (Fig. 1D) and mass spectrometry (Fig. 4).
+     [0141] Spy0128 contains an alternative isopeptide in its N-terminal domain (Fig. 5A). The generality of the strategy
+45   for splitting spontaneous isopeptide bond forming peptides was shown by dissecting Spy0128 at its N-terminal β strand,
+     placing the reactive lysine on the peptide fragment (isopeptag-N) and the reactive asparagine on the protein fragment
+     (pilin-N) (Fig. 5B). Isopeptag-N and pilin-N also covalently reconstituted when mixed (Fig. 5C).
+
+     Characterisation of isopeptag reactivity
+50
+     [0142] To determine the exact features of pilin-C and isopeptag that are important for reaction, pilin-C was truncated
+     earlier or later in the final β strand: this did not substantially change reactivity (Fig. 6). On the other hand, truncating the
+     isopeptag by the 5 residues that comprised the loop preceding the final β strand dramatically reduced reaction (Fig. 6).
+     [0143] The speed of isopeptide bond formation was tested. Reaction was detectable after 10 min, nearly complete at
+55   6 hours, and reached a plateau at 24 hours (Fig. 2B). The range of conditions for isopeptag-MBP and pilin-C covalent
+     reaction was explored. Surprisingly, the yield and speed of reaction was largely temperature-independent from 4-37°C
+     (Fig. 2C). Reaction was also largely independent of pH from 6-8 but was reduced by 15% at pH 5 after 24 hours (Fig.
+     2D). The isopeptag reaction proceeded to a similar extent in all buffers tested, with no requirement for any particular
+
+
+
+
+                                                                   19
+
+=== PAGE 20 ===
+                                                         EP 2 534 484 B1
+
+     monovalent or divalent ions (Fig. 7). Conditions that prevent spontaneous bond formation have not been found.
+     [0144] The rate of intramolecular Lys-Asn bond formation has not been determined because the reaction had gone
+     to completion when the pilin was isolated but it is likely to be substantially faster than the typical 25 min generation time
+     of S. pyogenes; future screening of phage display libraries may be able to identify isopeptag variants that associate
+5    rapidly and approach the intramolecular rate of reaction.
+     [0145] To test the specificity of spontaneous isopeptide bond formation in a complex environment, the isopeptag was
+     targeted to the surface of mammalian cells (Fig. 3A). Isopeptag-CFP-TM was labelled by pilin-C but no binding was
+     detected by the control pilin-C K179A (Fig. 3B), indicating good specificity of isopeptide formation.
+
+10   SEQUENCE LISTING
+
+     [0146]
+
+         <110> Isis Innovation Limited
+15
+         <120> Peptide tag systems that spontaneously form an irreversible link to protein partners via isopeptide bonds
+
+         <130> 14.103886/01
+
+20       <160> 32
+
+         <170> PatentIn version 3.5
+
+         <210> 1
+25       <211> 340
+         <212> PRT
+         <213> Streptococcus pyogenes
+
+         <400> 1
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+                                                                  20
+
+=== PAGE 21 ===
+     EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+           21
+
+=== PAGE 22 ===
+                                    EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+     <210> 2
+     <211> 1023
+     <212> DNA
+     <213> Streptococcus pyogenes
+50
+     <400> 2
+
+
+
+
+55
+
+
+
+
+                                          22
+
+=== PAGE 23 ===
+                                   EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+     <210> 3
+     <211> 674
+     <212> PRT
+40   <213> Enterococcus faecalis
+
+     <400> 3
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+                                         23
+
+=== PAGE 24 ===
+     EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+           24
+
+=== PAGE 25 ===
+     EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+           25
+
+=== PAGE 26 ===
+     EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+           26
+
+=== PAGE 27 ===
+                                   EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+     <210> 4
+25   <211> 2025
+     <212> DNA
+     <213> Enterococcus faecalis
+
+     <400> 4
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+                                         27
+
+=== PAGE 28 ===
+                                   EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+     <210> 5
+     <211> 303
+40   <212> PRT
+     <213> Staphylococcus aureus
+
+     <400> 5
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+                                         28
+
+=== PAGE 29 ===
+               EP 2 534 484 B1
+
+
+
+
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+     <210> 6
+
+
+
+
+                     29
+
+=== PAGE 30 ===
+                                    EP 2 534 484 B1
+
+     <211> 102
+     <212> PRT
+     <213> Streptococcus pyogenes
+
+5    <400> 6
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+     <210> 7
+35   <211> 309
+     <212> DNA
+     <213> Streptococcus pyogenes
+
+     <400> 7
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+     <210> 8
+     <211> 28
+55   <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+
+
+
+
+                                          30
+
+=== PAGE 31 ===
+                                                    EP 2 534 484 B1
+
+     <223> Primer
+
+     <400> 8
+     ggggcatatg gctacaacag ttcacggg 28
+5
+     <210> 9
+     <211> 33
+     <212> DNA
+     <213> Artificial Sequence
+10
+     <220>
+     <223> Primer
+
+     <400> 9
+15   ggggaagctt ttattcaaag tcttttttat ttg 33
+
+     <210> 10
+     <211> 31
+     <212> DNA
+20   <213> Artificial Sequence
+
+     <220>
+     <223> Primer
+
+25   <400> 10
+     ggggcatatg ggaactgata aagatatgac c 31
+
+     <210> 11
+     <211> 38
+30   <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+     <223> Primer
+35
+     <400> 11
+     accactttca ccactacctt caaagtcttt tttatttg 38
+
+     <210> 12
+40   <211> 38
+     <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+45   <223> Primer
+
+     <400> 12
+     aaggtagtgg tgaaagtggt aaaatcgaag aaggtaaa 38
+
+50   <210> 13
+     <211> 31
+     <212> DNA
+     <213> Artificial Sequence
+
+55   <220>
+     <223> Primer
+
+     <400> 13
+
+
+
+
+                                                          31
+
+=== PAGE 32 ===
+                                                  EP 2 534 484 B1
+
+     ggggaagctt ttacgagctc gaattagtct g      31
+
+     <210> 14
+     <211> 38
+5    <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+     <223> Primer
+10
+     <400> 14
+     tttacaaata aaaaagacgc tgaaggtagt ggtgaaag 38
+
+     <210> 15
+15   <211> 30
+     <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+20   <223> Primer
+
+     <400> 15
+     gggcatatgg gaaccattac ttttacaaat 30
+
+25   <210> 16
+     <211> 31
+     <212> DNA
+     <213> Artificial Sequence
+
+30   <220>
+     <223> Primer
+
+     <400> 16
+     ggggaagctt ttacgagctc gaattagtct g 31
+35
+     <210> 17
+     <211> 71
+     <212> DNA
+     <213> Artificial Sequence
+40
+     <220>
+     <223> Primer
+
+     <400> 17
+45
+
+
+
+
+50
+     <210> 18
+     <211> 44
+     <212> DNA
+     <213> Artificial Sequence
+55
+     <220>
+     <223> Primer
+
+
+
+
+                                                        32
+
+=== PAGE 33 ===
+                                                EP 2 534 484 B1
+
+     <400> 18
+     tctactacat taacggtgaa ggcaaaagtt tcaggtaccg gtgg 44
+
+     <210> 19
+5    <211> 71
+     <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+10   <223> Primer
+
+     <400> 19
+
+
+15
+
+
+
+
+     <210> 20
+20   <211> 63
+     <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+25   <223> Primer
+
+     <400> 20
+
+
+30
+
+
+
+
+     <210> 21
+35   <211> 69
+     <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+40   <223> Primer
+
+     <400> 21
+
+
+45
+
+
+
+
+     <210> 22
+50   <211> 69
+     <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+55   <223> Primer
+
+     <400> 22
+
+
+
+
+                                                           33
+
+=== PAGE 34 ===
+                                                EP 2 534 484 B1
+
+
+
+
+5
+     <210> 23
+     <211> 65
+     <212> DNA
+     <213> Artificial Sequence
+10
+     <220>
+     <223> Primer
+
+     <400> 23
+15
+
+
+
+
+20
+     <210> 24
+     <211> 50
+     <212> DNA
+     <213> Artificial Sequence
+25
+     <220>
+     <223> Primer
+
+     <400> 24
+30   ctaattcgag ctcgggttcg ggtgaaagtg gtgctacaac agttcacggg 50
+
+     <210> 25
+     <211> 34
+     <212> DNA
+35   <213> Artificial Sequence
+
+     <220>
+     <223> Primer
+
+40   <400> 25
+     ggggaagctt ttatgcattg ctattaacta aatc 34
+
+     <210> 26
+     <211> 23
+45   <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+     <223> Primer
+50
+     <400> 26
+     caagcatatg aaaatcgaag aag 23
+
+     <210> 27
+55   <211> 24
+     <212> DNA
+     <213> Artificial Sequence
+
+
+
+
+                                                       34
+
+=== PAGE 35 ===
+                                                   EP 2 534 484 B1
+
+     <220>
+     <223> Primer
+
+     <400> 27
+5    cgaacccgag ctcgaattag tctg 24
+
+     <210> 28
+     <211> 31
+     <212> DNA
+10   <213> Artificial Sequence
+
+     <220>
+     <223> Primer
+
+15   <400> 28
+     ggggcatatg ggattaattc caaatacaga t 31
+
+     <210> 29
+     <211> 60
+20   <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+     <223> Primer
+25
+     <400> 29
+     ggggaagctt ctagtgatgg tgatggtgat gtcctgatcc ttcaaagtct tttttatttg 60
+
+     <210> 30
+30   <211> 49
+     <212> DNA
+     <213> Artificial Sequence
+
+     <220>
+35   <223> Primer
+
+     <400> 30
+     gtgtttatta ttacaaagta actgcggaga agatagataa agttcctgg 49
+
+40   <210> 31
+     <211> 90
+     <212> DNA
+     <213> Artificial Sequence
+
+45   <220>
+     <223> Primer
+
+     <400> 31
+
+50
+
+
+
+
+55   <210> 32
+     <211> 40
+     <212> DNA
+     <213> Artificial Sequence
+
+
+
+
+                                                            35
+
+=== PAGE 36 ===
+                                                         EP 2 534 484 B1
+
+          <220>
+          <223> Primer
+
+          <400> 32
+5         actctcggca tggacgagct atacaagcgg ccgcggggag 40
+
+
+     Claims
+
+10   1.   A method of producing a peptide tag and binding partner pair which are capable of binding to each other by spon-
+          taneously forming an isopeptide bond comprising the steps of:
+
+              a) selecting a protein capable of spontaneously forming an isopeptide bond
+              b) identifying the position of an isopeptide bond in said protein
+15            c) designing a binding partner from said protein, wherein said binding partner comprises one reactive residue
+              involved in the isopeptide bond
+              d) either designing a peptide tag from said protein or screening a peptide library using the binding partner of
+              part c) to identify a peptide tag, wherein said peptide tag comprises the other reactive residue involved in the
+              isopeptide bond and wherein either the peptide tag or the binding partner comprises a glutamic acid or aspartic
+20            acid residue and neither the peptide tag nor the binding partner comprise both reactive residues involved in the
+              isopeptide bond and
+              e) producing the peptide tag and binding partner pair.
+
+     2.   A peptide tag and binding partner pair wherein
+25
+              a) said peptide tag is from 5-50 amino acids in length and comprises one reactive residue involved in an
+              isopeptide bond in a protein capable of spontaneously forming an isopeptide bond;
+              b) said binding partner (i) comprises a fragment of said protein wherein said fragment is at least 20 amino acids
+              in length or comprises a sequence which has at least 70% identity to said fragment and (ii) comprises the other
+30            reactive residue involved in the isopeptide bond in said protein and
+              c) said peptide tag and binding partner are capable of binding to each other by spontaneously forming an
+              isopeptide bond and wherein either the peptide tag or the binding partner comprises a glutamic acid or aspartic
+              acid residue and neither the peptide tag nor the binding partner comprise both reactive residues involved in the
+              isopeptide bond.
+35
+     3.   The peptide tag and binding partner pair of claim 2 wherein said protein capable of spontaneously forming an
+          isopeptide bond is major pilin protein Spy0128 from S. pyogenes or CnaB2 domain of FbaB from S.pyogenes or a
+          protein with at least 70% identity thereto which is capable of forming one or more isopeptide bonds.
+
+40   4.   The peptide tag and binding partner pair of claim 2 or 3 wherein said binding partner comprises residues 31-291 of
+          the sequence set out in SEQ ID NO. 1 excluding asparagine residue from position 303 of SEQ ID NO. 1, or comprises
+          a fragment of SEQ ID NO. 6 comprising a lysine of position 15 of SEQ ID NO. 6 or a sequence with at least 70%
+          identity thereto.
+
+45   5.   The peptide tag and binding partner pair of claim 2 or 3 wherein said peptide tag comprises residues 302-308 of
+          the sequence set out in SEQ ID NO. 1, or comprises a fragment of SEQ ID NO. 6 comprising an aspartic acid of
+          position 101 of SEQ ID NO 6 or a sequence with at least 70% identity thereto and is less than 50 amino acids in length.
+
+     6.   A peptide tag which (i) comprises residues 302-308 of the sequence set out in SEQ ID NO. 1 or a sequence with
+50        at least 70% identity thereto which comprises asparagine from residue 303 of SEQ ID NO. 1, wherein said peptide
+          tag is less than 50 amino acids in length and wherein said peptide tag is capable of spontaneously forming an
+          isopeptide bond with a binding partner which comprises residues 31-291 of the sequence set out in SEQ ID NO. 1,
+          or (ii) comprises a fragment of the sequence of SEQ ID NO. 6 including the aspartic acid residue at position 101 or
+          a sequence with at least 70% identity thereto comprising the aspartic acid residue at position 101 of SEQ ID NO.
+55        6, wherein said peptide tag is between 5-50 amino acids in length and is capable of covalently binding with a binding
+          partner comprising a fragment of SEQ ID NO. 6 including lysine residue at position 15 of SEQ ID NO. 6.
+
+     7.   The peptide tag of claim 6 wherein said peptide tag comprises residues 293-308 of SEQ ID NO. 1 or a sequence
+
+
+
+
+                                                                 36
+
+=== PAGE 37 ===
+                                                        EP 2 534 484 B1
+
+          with at least 70% identity thereto which comprises asparagine of residue 303 of SEQ ID NO. 1.
+
+     8.   A binding partner which (i) comprises residues 31-291 of the sequence set out in SEQ ID NO. 1 or a sequence with
+          at least 70% identity thereto which comprises lysine from residue 179 and glutamic acid from residue 258 of SEQ
+5         ID NO. 1 or has an aspartic acid residue at this position, excluding the sequence of SEQ ID NO. 1, wherein said
+          binding partner is capable of spontaneously forming an isopeptide bond with a peptide tag which comprises residues
+          302-308 of the sequence set out in SEQ ID NO. 1 and wherein said binding partner does not comprise asparagine
+          residue from position 303 of SEQ ID NO.1, or (ii) comprises a fragment of the sequence of SEQ ID NO. 6 including
+          lysine at position 15 of SEQ ID NO. 6 or a sequence with at least 70% identity thereto which comprises lysine at
+10        position 15 of SEQ ID NO. 6, wherein said binding partner is at least 20 amino acids in length and is capable of
+          covalently binding with a peptide tag comprising a fragment of SEQ ID NO. 6 including the aspartic acid residue at
+          position 101 which is between 5-50 amino acids in length.
+
+     9.   The binding partner of claim 8 wherein the binding partner is a fragment of SEQ ID NO. 1.
+15
+     10. A peptide tag and binding partner pair of any one of claims 2 to 5, a peptide tag as defined in any one of claims 5,
+         6 or 7 or a binding partner as defined in any one of claims 4, 8 or 9, wherein said peptide tag and/or said binding
+         partner is conjugated to a nucleic acid molecule, protein, peptide, small-molecule organic compound (including
+         fluorophore), metal-ligand complex, polysaccharide, nanoparticle, nanotube, polymer or a combination thereof.
+20
+     11. A nucleic acid molecule encoding a peptide tag and binding partner pair of any one of claims 2 to 5, a peptide tag
+         as defined in any one of claims 5, 6 or 7 or a binding partner of any one of claims 4, 8 or 9.
+
+     12. A vector comprising a nucleic acid molecule of claim 11.
+25
+     13. A kit comprising a vector encoding a peptide tag as defined in any one of claims 2 to 5 and a vector encoding a
+         binding partner as defined in any one of claims 2 to 5.
+
+     14. A cell comprising a nucleic acid molecule of claim 11 or a vector of claim 12.
+30
+     15. Use of a peptide tag and binding partner pair of any one of claims 2 to 5 for the multimerisation or circularisation of
+         a protein wherein said use comprises separately linking the peptide tag and binding partner of a said pair to different
+         ends of a protein of interest to be multimerised or circularised.
+
+35   16. A method of capturing or purifying an entity labelled with a peptide tag as defined in any one of claims 2 to 5 or 6
+         or 7 comprising passing the peptide tagged entity over an immobilised binding partner as defined in any one of
+         claims 2 to 5 or 8 or 9, wherein said peptide tag and binding partner are capable of spontaneously forming an
+         isopeptide bond.
+
+40
+     Patentansprüche
+
+     1.   Verfahren zur Herstellung eines Paares aus einem Peptid-Tag und einem Bindungspartner, welche dazu fähig sind,
+          sich durch spontane Bildung einer Isopeptidbindung aneinander zu binden, umfassend die Schritte:
+45
+              a) Auswählen eines Proteins, das dazu fähig ist, spontan eine Isopeptidbindung zu bilden;
+              b) Identifizieren der Position einer Isopeptidbindung in dem Protein;
+              c) Erzeugen eines Bindungspartners aus dem Protein, wobei der Bindungspartner einen reaktiven Rest umfasst,
+              der an der Isopeptidbindung beteiligt ist;
+50            d) Entweder Erzeugen eines Peptid-Tags aus dem Protein oder Screenen einer Peptid-Bibliothek unter Ver-
+              wendung des Bindungspartners aus Schritt c), um ein Peptid-Tag zu identifizieren, wobei das Peptid-Tag den
+              anderen reaktiven Rest umfasst, der an der Isopeptidbindung beteiligt ist, und wobei entweder das Peptid-Tag
+              oder der Bindungspartner einen Glutaminsäure- oder Asparaginsäurerest umfasst und weder das Peptid-Tag
+              noch der Bindungspartner beide reaktiven Reste, die an der Isopeptidbindung beteiligt sind, umfasst; und
+55            e) Herstellen des Paares aus einem Peptid-Tag und einem Bindungspartner.
+
+     2.   Paar aus einem Peptid-Tag und einem Bindungspartner, wobei
+
+
+
+
+                                                                 37
+
+=== PAGE 38 ===
+                                                        EP 2 534 484 B1
+
+              a) das Peptid-Tag eine Länge von 5-50 Aminosäuren aufweist und einen reaktiven Rest umfasst, der an einer
+              Isopeptidbindung in einem Protein, das zu einer spontanen Bildung einer Isopeptidbindung fähig ist, beteiligt ist;
+              b) der Bindungspartner (i) ein Fragment des Proteins umfasst, wobei das Fragment eine Länge von mindestens
+              20 Aminosäuren aufweist oder eine Sequenz umfasst, die zu mindestens 70 % mit dem Fragment identisch ist,
+5             und (ii) den anderen reaktiven Rest, der an der Isopeptidbindung in dem Protein beteiligt ist, umfasst; und
+              c) das Peptid-Tag und der Bindungspartner dazu fähig sind, sich durch spontanes Bilden einer Isopeptidbindung
+              aneinander zu binden, und wobei entweder das Peptid-Tag oder der Bindungspartner einen Glutaminsäure-
+              oder Asparaginsäurerest umfasst und weder das Peptid-Tag noch der Bindungspartner beide reaktiven Reste,
+              die an der Isopeptidbindung beteiligt sind, umfasst.
+10
+     3.   Paar aus einem Peptid-Tag und einem Bindungspartner nach Anspruch 2, wobei das Protein, welches dazu fähig
+          ist, spontan eine Isopeptidbindung zu bilden, das Hauptpilinprotein Spy0128 aus S. pyogenes oder die CnaB2-
+          Domäne von FbaB aus S. pyogenes oder ein Protein ist, das zu mindestens 70 % damit identisch und dazu fähig
+          ist, eine oder mehrere Isopeptidbindung(en) zu bilden.
+15
+     4.   Paar aus einem Peptid-Tag und einem Bindungspartner nach Anspruch 2 oder 3, wobei der Bindungspartner die
+          Reste 31-291 der in SEQ ID NO. 1 aufgeführten Sequenz unter Ausschluss des Asparaginrests von Position 303
+          von SEQ ID NO. 1 umfasst, oder ein Fragment von SEQ ID NO. 6 umfasst, das ein Lysin von Position 15 von SEQ
+          ID NO. 6 oder eine Sequenz, welche zu mindestens 70 % mit dieser identisch ist, umfasst.
+20
+     5.   Paar aus einem Peptid-Tag und einem Bindungspartner nach Anspruch 2 oder 3, wobei das Peptid-Tag die Reste
+          302-308 der in SEQ ID NO. 1 aufgeführten Sequenz umfasst, oder ein Fragment von SEQ ID NO. 6 umfasst, das
+          eine Asparaginsäure von Position 101 von SEQ ID NO. 6 oder eine Sequenz, die zu mindestens 70 % mit dieser
+          identisch ist, umfasst und eine Länge von weniger als 50 Aminosäuren aufweist.
+25
+     6.   Peptid-Tag, das (i) die Reste 302-308 der in SEQ ID NO. 1 aufgeführten Sequenz oder eine Sequenz umfasst, die
+          zu mindestens 70 % mit dieser identisch ist und Asparagin aus Rest 303 von SEQ ID NO. 1 umfasst, wobei das
+          Peptid-Tag eine Länge von weniger als 50 Aminosäuren aufweist und wobei das Peptid-Tag dazu fähig ist, spontan
+          eine Isopeptidbindung mit einem Bindungspartner zu bilden, welcher die Reste 31-291 der in SEQ ID NO. 1 aufge-
+30        führten Sequenz umfasst, oder (ii) ein Fragment der Sequenz von SEQ ID NO. 6, das den Asparaginsäurerest an
+          Position 101 mit einschließt, oder eine Sequenz umfasst, die zu mindestens 70 % mit dieser identisch ist und den
+          Asparaginsäurerest an Position 101 von SEQ ID NO. 6 umfasst, wobei das Peptid-Tag eine Länge zwischen 5-50
+          Aminosäuren aufweist und dazu fähig ist, sich kovalent an einen Bindungspartner zu binden, der ein Fragment von
+          SEQ ID NO. 6 aufweist, das den Lysinrest an Position 15 von SEQ ID NO. 6 mit einschließt,.
+35
+     7.   Peptid-Tag nach Anspruch 6, wobei das Peptid-Tag die Reste 293-308 von SEQ ID NO. 1 oder eine Sequenz
+          umfasst, die zu mindestens 70 % mit dieser identisch ist und Asparagin von Rest 303 von SEQ ID NO. 1 umfasst.
+
+     8.   Bindungspartner, der (i) die Reste 31-291 der in SEQ ID NO. 1 aufgeführten Sequenz oder eine Sequenz umfasst,
+40        die zu mindestens 70 % mit dieser identisch ist undLysin aus Rest 179 und Glutaminsäure aus Rest 258 von SEQ
+          ID NO.1 umfasst, oder einen Asparaginsäurerest an dieser Position unter Ausschluss der Sequenz von SEQ ID
+          NO. 1 aufweist, wobei der Bindungspartner dazu fähig ist, spontan eine Isopeptidbindung mit einem Peptid-Tag zu
+          bilden, welches die Reste 302-308 der in SEQ ID NO. 1 aufgeführten Sequenz umfasst, und wobei der Bindungs-
+          partner nicht den Asparaginsäurerest von Position 303 von SEQ ID NO. 1 umfasst, oder (ii) ein Fragment der
+45        Sequenz von SEQ ID NO. 6, welches das Lysin an Position 15 von SEQ ID NO. 6 mit einschließt, oder eine Sequenz
+          umfasst, die zu mindestens 70 % mit dieser identisch ist, und Lysin an Position 15 von SEQ ID NO. 6 umfasst,
+          wobei der Bindungspartner eine Länge von mindestens 20 Aminosäuren aufweist und dazu fähig ist, sich kovalent
+          an ein Peptid-Tag zu binden, das ein Fragment von SEQ ID NO. 6, welches den Asparaginsäurerest an Position
+          101 mit einschließt, umfasst, welches eine Länge zwischen 5-50 Aminosäuren aufweist.
+50
+     9.   Bindungspartner nach Anspruch 8, wobei der Bindungspartner ein Fragment von SEQ ID NO. 1 ist.
+
+     10. Paar aus einem Peptid-Tag und einem Bindungspartner nach einem der Ansprüche 2 bis 5, ein Peptid-Tag nach
+         einem der Ansprüche 5, 6 oder 7oder ein Bindungspartner nach einem der Ansprüche 4, 8 oder 9, wobei das Peptid-
+55       Tag und/oder der Bindungspartner mit einem Nukleinsäuremolekül, einem Protein, einem Peptid, einer niedermo-
+         lekularen organischen Verbindung (unter anderem einem Fluorophor), einem Metall-Ligand-Komplex, einem Poly-
+         saccharid, einem Nanopartikel, einem Nanoröhrchen, einem Polymer oder einer Kombination davon konjugiert ist.
+
+
+
+
+                                                                 38
+
+=== PAGE 39 ===
+                                                         EP 2 534 484 B1
+
+     11. Nukleinsäuremolekül, das ein Paar aus einem Peptid-Tag und einem Bindungspartner nach einem der Ansprüche
+         2 bis 5, ein Peptid-Tag nach einem der Ansprüche 5, 6 oder 7 oder einen Bindungspartner nach einem der Ansprüche
+         4, 8 oder 9 kodiert.
+
+5    12. Vektor, umfassend ein Nukleinsäuremolekül nach Anspruch 11.
+
+     13. Kit, umfassend einen Vektor, der ein Peptid-Tag nach einem der Ansprüche 2 bis 5 kodiert, und einen Vektor, der
+         einen Bindungspartner nach einem der Ansprüche 2 bis 5 kodiert.
+
+10   14. Zelle, umfassend ein Nukleinsäuremolekül nach Anspruch 11 oder einen Vektor nach Anspruch 12.
+
+     15. Verwenden eines Paares aus einem Peptid-Tag und einem Bindungspartner nach einem der Ansprüche 2 bis 5 für
+         das Multimerisieren oder Zirkularisieren eines Proteins, wobei das Verwenden das getrennte Verknüpfen des Peptid-
+         Tags und des Bindungspartners des Paares an unterschiedlichen Enden eines interessierenden Proteins, welches
+15       multimerisiert oder zirkuliert werden soll, umfasst.
+
+     16. Verfahren zum Einfangen oder Reinigen einer Einheit, die mit einem Peptid-Tag nach einem der Ansprüche 2 bis
+         5 oder 6 oder 7 markiert ist, umfassend das Führen der mit dem Peptid markierten Einheit über einen immobilisierten
+         Bindungspartner nach einem der Ansprüche 2 bis 5 oder 8 oder 9, wobei das Peptid-Tag und der Bindungspartner
+20       dazu fähig sind, spontan eine Isopeptidbindung zu bilden.
+
+
+     Revendications
+
+25   1.   Une méthode de production d’une paire marqueur peptidique - partenaire de liaison capable de se lier mutuellement
+          en formant spontanément une liaison isopeptidique, la méthode comprenant les étapes suivantes :
+
+              a) sélection d’une protéine capable de former spontanément une liaison isopeptidique,
+              b) identification de la position d’une liaison isopeptidique dans ladite protéine,
+30            c) conception d’un partenaire de liaison à partir de ladite protéine, où ledit partenaire de liaison comprend un
+              résidu réactif impliqué dans la liaison isopeptidique
+              d) soit la conception d’un marqueur peptidique à partir de ladite protéine, soit le criblage d’une bibliothèque de
+              peptides en utilisant le partenaire de liaison de la partie c) afin d’identifier un marqueur peptidique, où ledit
+              marqueur peptidique comprend l’autre résidu réactif impliqué dans la liaison isopeptidique et où soit le marqueur
+35            peptidique, soit le partenaire de liaison comprend un résidu acide glutamique ou un résidu acide aspartique,
+              mais ni le marqueur peptidique, ni le partenaire de liaison ne comprennent les deux résidus réactifs impliqués
+              dans la liaison isopeptidique, et
+              e) la production de la paire marqueur peptidique - partenaire de liaison.
+
+40   2.   Une paire marqueur peptidique - partenaire de liaison où
+
+              a) ledit marqueur peptidique a une longueur comprise entre 5 et 50 acides aminés et comprend un résidu réactif
+              impliqué dans une liaison isopeptidique dans une protéine capable de former spontanément une liaison
+              isopeptidique ;
+45            b) ledit partenaire de liaison (i) comprend un fragment de ladite protéine où ledit fragment a une longueur d’au
+              moins 20 acides aminés ou comprend une séquence au moins 70 % identique audit fragment et (ii) comprend
+              l’autre résidu réactif impliqué dans la liaison isopeptidique de ladite protéine, et
+              c) lesdits marqueur peptidique et partenaire de liaison sont capables de se lier l’un à l’autre en formant spon-
+              tanément une liaison isopeptidique, et où soit le marqueur peptidique, soit le partenaire de liaison comprend
+50            un résidu acide glutamique ou acide aspartique mais ni le marqueur peptidique, ni le partenaire de liaison ne
+              comprennent les deux résidus réactifs impliqués dans la liaison isopeptidique.
+
+     3.   La paire marqueur peptidique - partenaire de liaison de la revendication 2 où ladite protéine capable de former
+          spontanément une liaison isopeptidique est la protéine piline majeure Spy0128 issue de S. pyogenes, ou le domaine
+55        CnaB2 de la FbaB issue de S.pyogenes, ou une protéine au moins 70 % identique, et qui est capable de former au
+          moins une liaison isopeptidique.
+
+     4.   La paire marqueur peptidique - partenaire de liaison des revendications 2 ou 3, où ledit partenaire de liaison comprend
+
+
+
+
+                                                                 39
+
+=== PAGE 40 ===
+                                                         EP 2 534 484 B1
+
+          les résidus 31-291 de la séquence énoncée dans SEQ ID NO. 1 à l’exception du résidu asparagine de la position
+          303 de SEQ ID NO. 1, ou comprend un fragment de SEQ ID NO. 6 comprenant une lysine de la position 15 de la
+          SEQ ID NO. 6, ou une séquence au moins 70 % identique.
+
+5    5.   La paire marqueur peptidique - partenaire de liaison de la revendication 2 ou 3, où ledit marqueur peptidique
+          comprend les résidus 302-308 de la séquence énoncée dans SEQ ID NO. 1, ou comprend un fragment de SEQ ID
+          NO. 6 comprenant un acide aspartique de la position 101 de SEQ ID NO 6, ou une séquence au moins 70 %
+          identique, et a une longueur inférieure à 50 acides aminés.
+
+10   6.   Un marqueur peptidique qui (i) comprend les résidus 302-308 de la séquence énoncée dans SEQ ID NO. 1, ou une
+          séquence au moins 70 % identique qui comprend l’asparagine du résidu 303 de SEQ ID NO. 1, où ledit marqueur
+          peptidique a une longueur inférieure à 50 acides aminés et où ledit marqueur peptidique est capable de former
+          spontanément une liaison isopeptidique avec un partenaire de liaison qui comprend les résidus 31-291 de la sé-
+          quence énoncée dans SEQ ID NO. 1, ou (ii) comprend un fragment de la séquence de SEQ ID NO. 6 comportant
+15        le résidu acide aspartique de la position 101, ou une séquence au moins 70 % identique comprenant le résidu acide
+          aspartique à la position 101 de SEQ ID NO. 6, où ledit marqueur peptidique a une longueur comprise entre 5 et 50
+          acides aminés et est capable de former une liaison covalente avec un partenaire de liaison comprenant un fragment
+          de SEQ ID NO. 6 qui comporte le résidu lysine à la position 15 de SEQ ID NO. 6.
+
+20   7.   Le marqueur peptidique de la revendication 6 où ledit marqueur peptidique comprend les résidus 293-308 de SEQ
+          ID NO. 1, ou une séquence au moins 70 % identique qui comprend l’asparagine du résidu 303 de SEQ ID NO. 1.
+
+     8.   Un partenaire de liaison qui (i) comprend les résidus 31-291 de la séquence énoncée dans SEQ ID NO. 1, ou une
+          séquence au moins 70 % identique qui comprend la lysine du résidu 179 ainsi que l’acide glutamique du résidu 258
+25        de SEQ ID NO. 1, ou qui a un résidu acide aspartique à cette position, à l’exception de la séquence de SEQ ID NO.
+          1, où ledit partenaire de liaison est capable de former spontanément une liaison isopeptidique avec un marqueur
+          peptidique qui comprend les résidus 302-308 de la séquence énoncée dans SEQ ID NO. 1 et où ledit partenaire
+          de liaison ne comprend pas de résidu asparagine de la position 303 de SEQ ID NO. 1, ou (ii) comprend un fragment
+          de la séquence SEQ ID NO. 6 comportant la lysine à la position 15 de SEQ ID NO. 6, ou une séquence au moins
+30        70 % identique qui comprend la lysine à la position 15 de SEQ ID NO. 6, où ledit partenaire de liaison a une longueur
+          d’au moins 20 acides aminés et est capable de former une liaison covalente avec un marqueur peptidique comprenant
+          un fragment de SEQ ID NO. 6 comportant le résidu d’acide aspartique à la position 101 et dont la longueur est
+          comprise entre 5 et 50 acides aminés.
+
+35   9.   Le partenaire de liaison de la revendication 8 dans lequel le partenaire de liaison est un fragment de SEQ ID NO. 1.
+
+     10. Une paire marqueur peptidique - partenaire de liaison d’une quelconque des revendications 2 à 5, un marqueur
+         peptidique tel que défini dans une quelconque des revendications 5, 6 ou 7, ou un partenaire de liaison tel que défini
+         dans une quelconque des revendications 4, 8 ou 9, où ledit marqueur peptidique et/ou ledit partenaire de liaison
+40       est conjugué à une molécule d’acide nucléique, à une protéine, à un peptide, à un composé organique de type
+         petite molécule (y compris les fluorophores), à un complexe métal-ligand, à un polysaccharide, à une nanoparticule,
+         à un nanotube, à un polymère ou à une combinaison de ces derniers.
+
+     11. Une molécule d’acide nucléique codant une paire marqueur peptidique - partenaire de liaison d’une quelconque
+45       des revendications 2 à 5, un marqueur peptidique tel que défini dans une quelconque des revendications 5, 6 ou
+         7, ou un partenaire de liaison d’une quelconque des revendications 4, 8 ou 9.
+
+     12. Un vecteur comprenant une molécule d’acide nucléique de la revendication 11.
+
+50   13. Un kit comprenant un vecteur codant un marqueur peptidique tel que défini dans une quelconque des revendications
+         2 à 5, et un vecteur codant un partenaire de liaison tel que défini dans une quelconque des revendications 2 à 5.
+
+     14. Une cellule comprenant une molécule d’acide nucléique de la revendication 11, ou un vecteur de la revendication 12.
+
+55   15. L’utilisation d’une paire marqueur peptidique - partenaire de liaison d’une quelconque des revendications 2 à 5 dans
+         le but de multimériser ou circulariser une protéine, où ladite utilisation comprend le fait de lier séparément le marqueur
+         peptidique et le partenaire de liaison de ladite paire à différentes extrémités d’une protéine présentant un intérêt et
+         devant être multimérisée ou à circularisée.
+
+
+
+
+                                                                  40
+
+=== PAGE 41 ===
+                                                      EP 2 534 484 B1
+
+     16. Une méthode pour capturer ou purifier une entité marquée avec un marqueur peptidique tel que défini dans une
+         quelconque des revendications 2 à 5 ou 6 à 7, comprenant le passage de l’entité peptide marquée au-dessus d’un
+         partenaire de liaison immobilisé tel que défini dans une quelconque des revendications 2 à 5 ou 8 à 9, où lesdits
+         marqueur peptidique et partenaire de liaison sont capables de former spontanément une liaison isopeptidique.
+5
+
+
+
+
+10
+
+
+
+
+15
+
+
+
+
+20
+
+
+
+
+25
+
+
+
+
+30
+
+
+
+
+35
+
+
+
+
+40
+
+
+
+
+45
+
+
+
+
+50
+
+
+
+
+55
+
+
+
+
+                                                              41
+
+=== PAGE 42 ===
+EP 2 534 484 B1
+
+
+
+
+      42
+
+=== PAGE 43 ===
+EP 2 534 484 B1
+
+
+
+
+      43
+
+=== PAGE 44 ===
+EP 2 534 484 B1
+
+
+
+
+      44
+
+=== PAGE 45 ===
+EP 2 534 484 B1
+
+
+
+
+      45
+
+=== PAGE 46 ===
+EP 2 534 484 B1
+
+
+
+
+      46
+
+=== PAGE 47 ===
+EP 2 534 484 B1
+
+
+
+
+      47
+
+=== PAGE 48 ===
+EP 2 534 484 B1
+
+
+
+
+      48
+
+=== PAGE 49 ===
+EP 2 534 484 B1
+
+
+
+
+      49
+
+=== PAGE 50 ===
+EP 2 534 484 B1
+
+
+
+
+      50
+
+=== PAGE 51 ===
+EP 2 534 484 B1
+
+
+
+
+      51
+
+=== PAGE 52 ===
+EP 2 534 484 B1
+
+
+
+
+      52
+
+=== PAGE 53 ===
+EP 2 534 484 B1
+
+
+
+
+      53
+
+=== PAGE 54 ===
+                                                   EP 2 534 484 B1
+
+REFERENCES CITED IN THE DESCRIPTION
+
+This list of references cited by the applicant is for the reader’s convenience only. It does not form part of the European
+patent document. Even though great care has been taken in compiling the references, errors or omissions cannot be
+excluded and the EPO disclaims all liability in this regard.
+
+
+Patent documents cited in the description
+
+•   WO 2009027768 A2 [0005]                                     •   US 5773577 A [0006]
+•   WO 2006042027 A2 [0005]
+
+
+Non-patent literature cited in the description
+
+•   HUX et al. Journal of the American Chemical Society,        •   IZORE et al. Structure, 2010, vol. 18 (1), 106-15
+    2011, vol. 26, 133 [0005]                                       [0022]
+•   H.J. KANG et al. Journal of Biological Chemistry,           •   EI MORTAJI et al. J. Biol. Chem., 2010, vol. 285 (16),
+    2009, vol. 284 (31 [0005]                                       12405-15 [0022]
+•   DONG RUI-PING et al. Journal of Immunology, 1995,           •   FORSGREN et al. J Mol Biol, 2010, vol. 397 (3),
+    vol. 154 (9 [0005]                                              740-51 [0022]
+•   TOMINAGA et al. Biomacromolecules, 2005, vol. 6             •   HAGAN RM ; BJÖRNSSON R ; MCMAHON SA ;
+    (4), 2299-2304 [0006]                                           SCHOMBURG B ; BRAITHWAITE V ; BÜHL M ;
+•   KANG et al. Science, 2007, vol. 318 (5856), 1625-8              NAISMITH JH ; SCHWARZ-LINEK U. NMR spectro-
+    [0022]                                                          scopic and theoretical analysis of a spontaneously
+•   POINTON et al. J. Biol. Chem., vol. 285 (44),                   formed Lys-Asp isopeptide bond. Angew Chem Int
+    33858-66 [0022]                                                 Ed Engl., 02 November 2010, vol. 49 (45), 8421-5
+•   OKE et al. J. Struct Funct Genomics, 2010, vol. 11              [0029]
+    (2), 167-80 [0022]                                          •   DAS.R ; BAKER.D. Macromolecular modeling with
+•   BUDZIK et al. PNAS USA, 2007, vol. 106 (47),                    rosetta. Annu Rev Biochem, 2008, vol. 77, 363-82
+    19992-7 [0022]                                                  [0044]
+•   KANG et al. PNAS USA, 2009, vol. 106 (40),                  •   An improved selection procedure for the screening
+    16967-71 [0022]                                                 of phage display peptide libraries. J Immunol Meth-
+•   NYLANDER et al. Acta Crystallogr Sect F Struct Biol             ods, 2001, vol. 247 (1-2), 191-203 [0056]
+    Cryst Commum., 2011, vol. 67, 23-6 [0022]                   •   JUNG et al. J. Mol. Biol., 1999, vol. 294 (1), 163-80
+                                                                    [0056]
+
+
+
+
+                                                           54

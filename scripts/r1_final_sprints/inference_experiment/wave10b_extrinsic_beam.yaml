@@ -1,0 +1,49 @@
+# @package _global_
+# Wave-10B Extrinsic Beam Search (thinking_high + C_RAS=BURIED + 5-metric verifier)
+
+defaults:
+  - inference_on_user_inputs
+  - _self_
+
+batch_size: 1
+prevalidate_inputs: true
+compile_lengths: null
+metrics_tags: [peptide_tag_triad_burial]
+
+metrics:
+  inline_metrics:
+    peptide_tag_triad_burial:
+      _target_: rfd4_triad_burial_metric.PeptideTagTriadBurialMetric
+      ref_npz: <DATA_ROOT>/peptide_tag/r1_final_sprints/sprint3/track3b_wave10/inputs/ref11_cas.npz
+      ref_linear_cif: <DATA_ROOT>/peptide_tag/r1_final_sprints/sprint3/track3b_wave10/inputs/spy003_triad_polyala14.cif
+      ref_hp16_cif: <DATA_ROOT>/peptide_tag/r1_final_sprints/sprint3/track3b_wave10/inputs/bb08_triad_polyala16.cif
+
+search:
+  n_branch: 2
+  beam_width: 4
+  checkpoints:
+    "30":
+      use_clean_prediction: true
+      metrics: [peptide_tag_triad_burial]
+      rewards:
+        peptide_tag_triad_burial.triad_geom_score: {weight: 3.5}
+        peptide_tag_triad_burial.burial_score: {weight: 4.0}
+        peptide_tag_triad_burial.roof_score: {weight: 2.0}
+        peptide_tag_triad_burial.exit_cone_score: {weight: 0.5}
+    "45":
+      use_clean_prediction: true
+      metrics: [peptide_tag_triad_burial]
+      continuation_criteria:
+        peptide_tag_triad_burial.triad_geom_score: {min: 0.25}
+      rewards:
+        peptide_tag_triad_burial.triad_geom_score: {weight: 3.5}
+        peptide_tag_triad_burial.burial_score: {weight: 4.0}
+        peptide_tag_triad_burial.roof_score: {weight: 2.0}
+        peptide_tag_triad_burial.exit_cone_score: {weight: 0.5}
+    "60":
+      metrics: [peptide_tag_triad_burial]
+      rewards:
+        peptide_tag_triad_burial.triad_geom_score: {weight: 3.5}
+        peptide_tag_triad_burial.burial_score: {weight: 4.0}
+        peptide_tag_triad_burial.roof_score: {weight: 2.0}
+        peptide_tag_triad_burial.exit_cone_score: {weight: 0.5}

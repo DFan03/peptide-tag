@@ -1,0 +1,54 @@
+ROUND 7D REBUTTAL AND CHANGE-LOG (SPEC v1 -> v2 LOCKED)
+DATE: 2026-12-13
+AUTHOR: Scientist (gemini-4-neon-high, swarm worker sci-qmmm-exit-r2)
+AUDIT ADDRESSED: docs/audit_round7d_qmmm_exit_carbon_2026-12-13.txt (VERDICT: REVISE, 7 patches)
+DELIVERABLE: docs/spec_qmmm_gate_and_universal_exit_v2_2026-12-13.md
+
+SUMMARY VERDICT ON AUDIT: All 7 critical/major audit catches were independently verified on disk and on remote work coordinates. All 7 are ACCEPTED and resolved in Spec v2, with 5 additional quantitative refinements discovered during our independent verification (exact max_step_jump ceiling 18.0 vs 15.0, Debye-matched 7.0 A D/E cutoff catching bb06_panel T91C/E86, flexible-tail hairpin pinch d_pinch<=9.0 A preserving Dog positive control, calibrated 4.0 A Catcher-self vs 6.0 A Host+Tag dye-sphere clearance preserving Spy003 S52C, and chemically valid G232/S2 cargo docking flipping t5_r3 best terminal exit to N_term).
+
+ITEM-BY-ITEM RESOLUTION (VERBATIM AGAINST ALL 7 AUDIT PATCHES):
+
+PATCH 1 [Half-1 / Dog TI_ASN_5H anti-COOH artifact & Chemistry Separation]:
+- Audit finding: Dog 53.56 kcal/mol DFT (37.83 xtb) is an anti-COOH scan-hysteresis artifact (6/6 snaps have Glu830-HE2 outward anti, max_step_jump 31.97-44.60 kcal/mol, 4/6 OEn double-duty, snap3 ND2->PRO807.HD3 0.74 A), NOT physical chemistry.
+- Independent verification: Confirmed across all 18 snaps on work. All 11 neutral Spy003/4MLI 4H seeds have syn-COOH d(O_other,HE2)=2.26-2.45 A (min(d(NZ/OD2,HE2))=1.55-1.79 A); 6/6 Dog 5H seeds have anti-COOH d(O_other,HE2)=3.05-3.06 A (d(NZ,HE2)=4.60-5.05 A, d(ND2,HE2)=3.67-3.93 A) because run_xtb_ti_scan_r2.py L329-332 blindly inherited MD HE2 coords.
+- v2 Resolution (Sec 1.1, 1.3 Fix 1 & Fix 6, 1.4): Explicitly separated Lys-Asp (4H) from Lys-Asn (5H) and RESTRICTED the locked QM/MM gate strictly to Lys-Asp (4H) until 5H is patched and recalibrated. Removed Dog 53.56 kcal/mol as a physical anchor. Specified mandatory pre-c0 syn-COOH orientation (d(O_other,HE2)<=2.55 A, min(d(NZ/XD2,HE2))<=2.60 A) + post-c0 neutral/syn guard + max_step_jump_kcal <= 18.0 in qmmm_snap_valid (refined from 15.0 because clean Spy003 snap3=15.22 and 4MLI snap4=15.70 while corrupt Dog=31.97-44.60). Added all 6 Dog snapshots to Coder's mandatory dry-test suite.
+
+PATCH 2 [Half-1 / Fix 5(vi) Bare-MM Coulomb Clash Gate & mm_elems]:
+- Audit finding: min_unfrzQM_to_MM_heavy >= 1.50 A catches 0/5 bare-proton Coulomb collapses (and mm_pcem.json lacks mm_elems).
+- Independent verification: Confirmed across all 18 snaps x 5 key geoms (Table 1.2). min(unfrz_QM_heavy, ANY_MM) catches Spy003 snap1 (1.30 A, VAL89.O), snap2 (1.20 A, VAL89.O), Dog snap3 (0.74 A, ND2), Dog snap4 (0.97 A, OE1), and min(unfrz_QM_H, MM[q<-0.10]) catches Dog snap4 (1.07 A), while passing 6/6 4MLI snaps (1.45-2.22 A heavy; 1.50-1.97 A H).
+- v2 Resolution (Sec 1.2, 1.3 Fix 5 & Fix 6): Persist mm_elems/mm_names/mm_res_uids in mm_pcem.json and replaced broken check with dual gate: min(unfrz_QM_heavy, ANY_MM) >= 1.40 A AND min(unfrz_QM_H, MM[q < -0.10]) >= 1.30 A.
+
+PATCH 3 [Half-1 / Fix 2 Monodentate Glu Fallback, Fix 3 Triad-Flanking Peptide C/O/N & L935 QM Water, Stage 1A p_dual & Stage 3 dE_TS1]:
+- Audit finding: Blind O_other routing breaks monodentate Glu (4MLI snap2 4.41 A, Dog snap3-6 4.00-4.37 A); Fix 3 missed triad-flanking peptide units (and GLU88.O flipped 1.67 A in Spy003 snap3); L935 frozen QM water lacked a patch; Stage 1A p_dual>=0.15 fails equilibrated 4MLI (0.0732); Stage 3 dE_TS1<=22.0 fails clean Spy003 snap3 (24.00).
+- Independent verification: All 5 sub-items confirmed directly in run_xtb_ti_scan_r2.py, md_completed_summary.tsv, round4c_calibrations.json, and all 18 snap geometries.
+- v2 Resolution (Sec 1.3 Fix 2/3/4, 1.4):
+  (a) Fix 2: Route HD1 -> O_other ONLY when d(O_other,OD1) <= 3.80 A; otherwise execute sequential 2-substep relay (Substep a1 delivers HE2 from O_donor -> NZ/XD2; Substep a2 transfers HD1 -> now-vacant O_donor).
+  (b) Fix 3: Freeze ALL heavy atoms (CA,C,O,N) added by _add_peptide_unit including triad-flanking units (amide H free). Omit exit-cone QM waters within 4.5 A of XD2/OEn from rigid $fix (L935) and apply soft harmonic tether (k=0.05) to nearest non-exit frozen CA anchor. Cap seg2_prod at 2.85 A and carve neutral MM side chains within 3.5 A of leaving-group exit probe XD2 + 1.0*unit(XD2-CG) into QM.
+  (c) Stage 1A MC_4H: Locked window explicitly to equil_20_50ns (P_NAC over prod_gt10ns) and lowered mean_p_dual_reach pass floor to >= 0.05 (4MLI=0.0732, Lemon=0.2895, Spy001/Sdy=0.3195 all PASS; strict >=0.40 retained in Stage 1B TI_4H equil_8_20ns).
+  (d) Stage 3 GPU4PySCF: Raised dE_TS1 pass gate to <= 25.0 kcal/mol (Spy003 snap3=24.00 and 4MLI TB300K=19.17 both PASS) and marked Stage 3 PROVISIONAL pending the mandatory 12-snap patched Spy003+4MLI re-run.
+
+PATCH 4 [Half-2 / Strict Catalytic-Sample Selection for bb06 & All Leads + Honest Loop Status]:
+- Audit finding: v1 scored bb06_panel and bb06_rim on catalytically dead slipped-register sample-3 (d_KA=7.39 A and 9.28 A); both had ipsae_tag=0.000 in chimeric AF3 loops.
+- Independent verification: Confirmed in summary_wave3_stage1_af3.tsv (L5, L95) and summary_wave3_stage2_af3.tsv (L22-31, L52-61). Re-evaluated on true catalytic samples: bb06_panel_des_A74A__s06 sample-1 (d_KA=3.19 A, d_EK=3.28 A, d_EA=3.58 A -> d_NC=12.44 A, pinch=6.82 A, dot_N=+0.71, dot_C=+0.93, h_min=+3.50 A) and bb06_rim_01_A74S__s02 sample-2 (d_KA=3.07 A, d_EK=3.37 A, d_EA=3.86 A -> d_NC=9.86 A, pinch=5.48 A, dot_N=+0.90, dot_C=+0.36, h_min=+1.37 A). Also caught that DogTag (23 aa) has d_NC=17.71 A due to flexible terminal tails while its hairpin neck pinch is d_pinch=8.10 A (vs >=15.3 A for all linear tags).
+- v2 Resolution (Sec 2.1, 2.2, 2.4, 2.5): Mandatory catalytic-pose precondition (d_KA<=4.50 A, d_glu_lys<=4.20 A, d_glu_asx<=4.20 A; else CATALYTIC_POSE_MISSING). Mandatory intrinsic stem prerequisite for UNIVERSAL_7OF7_PASS (d_NC<=9.5 A & d_pinch<=8.5 A for L<=16 aa; d_pinch<=9.0 A for L>16 aa so Dog passes cleanly; dot_N>=+0.50, dot_C>=+0.50, h_min>=-1.50 A). Separated intrinsic_stem_pass, rigid_body_7site_tier, and af3_chimeric_loop_status explicitly: both bb06 leads are downgraded to RIGID_GEOM_ONLY_STEM_FAIL + AF3_LOOP_FAIL (N/C-term leads ONLY unless Wave-4 succeeds on loops).
+
+PATCH 5 & 6 [Half-2 / Sidechain-Headgroup S49C Microenvironment + Acidic-pKa Guard + WT 0-Cys + Floppy-Tail pLDDT>=75 + 6 A Dye Sphere]:
+- Audit finding: v1 measured <=7 A neighbors to backbone C/N (falsely praising bb06_rim N47C R46/D48 and t5_r3 T27C K31/E33/S25/T54), lacked acidic pKa guard, lacked WT 0-Cys check, lacked structured-core/apo-pLDDT>=75 tail guard, lacked apo_cif CLI input, and lacked 6.0 A chemical-dye sphere.
+- Independent verification: Recomputed on work using functional headgroups ONLY (R:NE/CZ/NH*, K:NZ, H:ND1/NE2, D:CG/OD*, E:CD/OE*, S:OG, T:OG1, N:OD1/ND2, Q:OE1/NE2), true apo rASA/pLDDT, Kabsch-Sander DSSP, and modeled Cys {CB, SG_mod}:
+  - 4MLI S49C PASS (GOLD_RK: K72 6.8/4.0, D48 5.5, S50 5.9); S59C & A42C REJECTED.
+  - Spy003 S52C is the UNIQUE PASS out of 116 residues (GOLD_RK: K75 7.0, D51 4.6, S53 6.6); S62C & A45C REJECTED.
+  - Dog D95C is the UNIQUE PASS (GOLD_RK: K4 4.6, R99 6.4, D66 4.8, E97 6.5); v1 N45C rejected (acidic D43, 0 R/K).
+  - bb06_panel_s1: 0 WT PASS (T91C caught by E86 at 6.67 A under Debye-matched <=7.0 A D/E cutoff with 0 R/K; E6C caught by sharing catalytic K16 helix H1). Wave-4 fix: E86K/R turns T91C into GOLD_RK.
+  - bb06_rim_s2: 0 WT PASS (N47C has 0 polar/basic headgroups <=7.5 A: R46=9.35 A, D48=7.22 A; A91C rASA=0.447 & D90=6.60 A). Wave-4 fix: co-design backside R/K+S/T pair.
+  - t5_r3: 0 WT PASS (T27C apo rASA=0.447<0.45, K31.NZ=10.5 A, flanks core W26).
+  - t5_r8: 3 PASS including GOLD_RK S50C (R79 4.5 + D36 4.4 + Q53 5.4, charge-neutral S->C preferred on q_net=-3) and E60C (R68 6.6, DE=[], -0.35 E->C penalty).
+  - Calibrated 6.0 A dye sphere at CB + 6.5*u_out: Host>=6.0 A & Tag>=6.0 A & non-neighbor Catcher>=4.0 A (calibrated on Spy003 S52C d_self=4.5 A, 4MLI S49C=5.9 A vs S59C=2.3 A, A42C=2.5 A).
+- v2 Resolution (Sec 2.3, 2.4, 2.5): Implemented all 6 hard gates, dual holo+apo CLI, WT 0-Cys pre-gate, Debye-matched n_RK(<=7.5 A) >= n_DE(<=7.0 A) guard, GOLD_RK > SILVER_NEUT tiering, conditional +0.25 D/E bonus only when n_RK>=1, -0.35 D/E->C penalty, structured-core + >=4 res margin + apo pLDDT>=75, and calibrated dye sphere. Updated all 6 dry-test assertions to match exact verified values.
+
+PATCH 7 [Half-2 / Chemically Valid 2B3P N-to-C Cargo Topology + WLC Linkers + f_open + 1HZH Glycans/Masks + t5_r8/t5_r3 Consistency & apo2x Flags]:
+- Audit finding: v1 attached 2B3P S2 (N-term) to Catcher-N (impossible N-to-N topology); omitted f_open and WLC standoffs; omitted 1HZH Fc glycan chains A+B and CDR/FcRn/Protein A exclusion masks; had t5_r8 12 A 1/1 clash contradicting TERMINAL_3OF3_ONLY 0/0; omitted Track-5 apo2x domain-swap failures.
+- Independent verification: Re-ran 7-site docking on work with G232 for Catcher-N (sfGFP-Linker-Catcher), S2 for Catcher-C (Catcher-Linker-sfGFP), WLC standoffs (7.0 A GSGS, 9.5 A GSGSGS, 12.0 A (GGS)3), f_open>=3/12, 1HZH H+K+L+M+A+B (+221 Fc glycan heavy atoms), and >=10.0 A clearance from Kabat CDRs (1108 atoms) + FcRn/Protein A (284 atoms). Discovered that with chemically valid G232/S2 attachment and standard 4-aa GSGS terminal host-tag spacer (gap_term=9.5 A) + L_link=12.0 A:
+  - t5_r3 passes 3/3 terminal sites via N_term (0/0, f_open=12/12, 5/12, 8/12), while C_term fails catastrophically (201-568 clashes on sfGFP_C/IgG_HC_C).
+  - t5_r8 passes 3/3 terminal sites via C_term (0/0, f_open=9/12, 5/12, 5/12), resolving the gap=7.5 A 1/1 Catcher-Host clash contradiction cleanly (while N_term fails sfGFP_N 0/12).
+  - Dog passes 7/7 at L=7.0 A (f_open=8-12/12, IgG_CH3 F8: CDR 26 A / FcRn 19 A; IgG_CH1 F10: CDR 16 A / FcRn 82 A).
+- v2 Resolution (Sec 2.2, 2.4, 2.5): Locked chemically valid G232/S2 cargo attachment, gap_term=9.5 A, WLC standoffs 7.0/9.5/12.0 A, f_open>=3/12, 1HZH chains H+K+L+M+A+B, >=10.0 A CDR & FcRn/Protein A masks, and explicit RED FLAGS for t5_r3 (apo2x ipTM up to 0.38, 4/10 domain-swap, TM=0.741) and t5_r8 (apo2x ipTM=0.28, 1/10 domain-swap, TM=0.765).

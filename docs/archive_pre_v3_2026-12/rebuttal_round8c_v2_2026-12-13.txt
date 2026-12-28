@@ -1,0 +1,33 @@
+ROUND 8C -> V2 REBUTTAL & 4-POINT CHANGE-LOG (FOR ROUND 8D CONVERGENCE)
+AUTHOR: sci-r8d-lawbook (gemini-4-neon-high)
+DATE: 2026-12-13
+LOCKED SPEC: docs/synthesis_hairpin_vs_linear_lawbook_v2_2026-12-13.md
+
+ALL 4 ROUND 8C BLOCKING PATCHES ACCEPTED & RESOLVED IN FULL (ZERO DISAGREEMENTS; 3 PRECISION IMPROVEMENTS ADDED):
+
+1. BLOCKING PATCH 1 (Control-Calibrated AF3_apo1x Cleft Openness & Patch SASA Gate -> run_wave4_funnel.py):
+   - Replaced over-tight v1 cuts with empirically calibrated thresholds on pLDDT_holo >= 75 / pLDDT_apo >= 70 non-cleft core alignment:
+     * median cleft_rmsd_ord70 <= 2.0 A AND max <= 2.5 A (7/7 active controls: 0.32-1.88 A med / 0.40-1.98 A max; collapsed dnipb1: 5.92 / 6.59 A REJECTED).
+     * median ord70_bb_clash_2p2A <= 2 atoms (Tag[2..N-1] N/CA/C/O; dropped <= 2 sc < 2.5 A cut).
+     * 0 new apo-only cross-cleft beta-H-bonds (d_holo(CA1,CA2) >= 7.0 A -> d_apo(N,O) <= 3.5 A & d_apo(CA1,CA2) <= 5.8 A).
+     * Dropped whole-residue rASA_apo_pred(E) >= 0.10; locked median rASA_apo_pred_ord70(Catcher_cat_K_or_D) >= 0.05 (computed on pLDDT_apo >= 70 ordered Catcher atoms so full-length spy003's 21-aa disordered N-tail does not falsely occlude K34 to 0.023 in the 7/7 control unit test while keeping compact controls identical).
+     * Locked median max_contig_hyd_sc_patch_SASA <= 350 A^2 (largest <= 4.5 A heavy-atom connected component of >= 5 A^2 exposed {V,I,L,F,Y,M,W} sidechain SASA inside <= 6 A holo cleft; passes 7/7 controls at 76.1-264.2 A^2).
+
+2. BLOCKING PATCH 2 (Exact Step-0 T1-T4 Sequences + Step-2 MC_4H_std/MC_4H_inv Charge Gate -> build_wave4_sfgfp_targets.py & install_triad_on_binder.py):
+   - Updated Step-0 WAVE4_TEMPLATES (100% Face A & turn geometry unchanged, < 5 s CPU rebuild, mandatory for Arm-2 rm_target_seq=False; 0 C/P/K/W, 0 RR/RXR/RXXR, 0 N-glycan, 0 DG/NG/DS/DN/DP, max_blacklist_run <= 3):
+     * T1 (16aa, E8-G9): RVTIRVTEGTQTIRYE (q74_free=+0.798, q74_sc=+0.999, q_int=+1, 3R/2E, GRAVY=-0.694, hyd=5/5, bl=2)
+     * T2 (16aa, S8-G9): RITVRQTSGTVTIQYE (q74_free=+0.798, q74_sc=+0.998, q_int=+1, 2R/1E, GRAVY=-0.462, hyd=5/5, bl=3)
+     * T3 (18aa, G9-T10): RYTVRITQGTVTIQVQTE (q74_free=+0.798, q74_sc=+0.998, q_int=+1, 2R/1E, GRAVY=-0.367, hyd=6/6, bl=2)
+     * T4 (18aa, G9-S10): RVQIRQTTGSVTIEVRYE (q74_free=+0.798, q74_sc=+0.999, q_int=+1, 3R/2E dual NHB staple R1-E18 + R5-E14, GRAVY=-0.583, hyd=6/6, bl=2)
+   - Precision edge-case fix caught while checking score_bakeoff_filters.compute_charge_and_pi(): free N/C termini add -0.201 so q_int=0 with 1 Tyr gives q74_free=-0.202 (< -0.20!). Therefore post-triad mature Tags gate sidechain charge compute_tag_sc_charge_74(t_seq) in [-0.20, +1.20] (the true fused-Tag charge; q_int=0 -> -0.002, q_int=+1 -> +0.998) AND 0 <= n_R+n_K-n_D-n_E <= 1, n_Arg <= 3, 0 non-cat Lys, 0 RR/RXR, d(every_Tag_Arg, cat_Asp_or_Glu) > 5.5 A (pre-MPNN R1<->E_N swap or unlock if d_r1 <= 5.5 A), and post_triad GRAVY in [-1.20, -0.20] with n_hyd >= 3 (preventing false rejection if cat_Asp replaces Face-A V6 on T1, GRAVY=-1.175, n_hyd=4).
+   - Handled MC_4H_inv +2 swing explicitly: chemistry-aware Stage-1 LigandMPNN Face-B bias (MC_4H_std: R +0.35, E -0.25; MC_4H_inv: E +0.35, Q/T +0.25, R -0.65) plus deterministic unlocked mid-strand Arg->Q rebalance on the 10% fixed-Tag MC_4H_inv arm.
+
+3. BLOCKING PATCH 3 (16-aa vs 18-aa Strand-Parity & pH-7.4 Thr Rules -> build_wave4_sfgfp_targets.py & install_triad_on_binder.py):
+   - Locked pH-7.4-safe turn-proximal Thr strictly on outward Face B: 1-based pos 7 & 10 (0-based [6, 9]) in 16-aa T1/T2; pos 7 & 12 (0-based [6, 11], exact PMC11369966 Q4T NHB lock) in 18-aa T3/T4. NEVER mutates buried Face-A pos 6 (16-aa) or pos 8, 11 (18-aa); zero unpaired Glu next to T1 E8-G9 turn; Face-A unlocked positions omit DER in Stage-1 LigandMPNN to block core NHB ion-pair fraying.
+   - Deferred Pro-turn sub-arm out of Wave-4; scoped 50 ns free-Tag MD strictly to Stage-3 Top-6 as a non-gating diagnostic tie-breaker.
+   - Incorporated both Section 1 provenance precision notes (Keap1 DEETGE -4 vs +3/+4 Arg steering; Wen 2000 27-aa nNOS weak NMR binding vs short ~13-15 aa > 100 uM).
+
+4. BLOCKING PATCH 4 (Top-6 Scrambled-Tag Specificity, Outer Beta-Edge Gatekeeper & Untethered MC_4H MD -> run_wave4_funnel.py + Stage-3 MD):
+   - Added deterministic outer non-Tag beta-edge gatekeeper check (helix cover >= 3 CAs <= 8 A OR >= 1 interior {D,E,K,R,P} rASA >= 0.15 / beta-bulge; uncapped == 0) + Top-6 periodicity-preserving Tag_scrambled AF3_1seq control (same composition & Face-A/B periodicity, <= 25% pos identity, cat slot displaced >= 2; require median ipSAE_scrambled < 0.30 AND median ipSAE_cognate - median ipSAE_scrambled >= 0.25; skip redundant DogTag AF3).
+   - Scoped Stage-3 MD to 20 ns untethered 2-chain MC_4H MD (10 ns kill switch) on Top-4 to Top-6 finalists gating on core intra-hairpin beta-HB retention >= 70%, mean d_CA(Tag_2, Tag_{N-1}) <= 6.5 A (mean d_NC <= 8.0 A), d_nz_cg_mean <= 4.5 A, waters_4A(NZ) <= 1.0; reserved 20 ns sfGFP Loop-A holo MD + 20 ns apo MD for Top-2 wet-lab leads.
+   - Added 3 mandatory Neon-specified real-artifact CPU dry tests (Step-0 T1-T4 rebuild, Step-2 4MLI + MC_4H_std/inv + R1-swap tests, Funnel 7/7 pass + dnipb1 fail on real work AF3 CIFs) prior to GPU launch.

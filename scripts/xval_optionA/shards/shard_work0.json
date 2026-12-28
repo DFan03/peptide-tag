@@ -1,0 +1,310 @@
+{
+  "shard": "shard_work0",
+  "n_tasks": 38,
+  "tasks": [
+    {
+      "control_id": "ctl_3phs",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3kptN",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3kptN",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3kptN",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_spy001",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_3phs",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "core"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb1_split",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_dnipb2_split",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_spy001_f75v_f92a_i3y",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_spy003_e77q",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_spy003_e77q",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    },
+    {
+      "control_id": "ctl_spy003_e77q",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "tail"
+    }
+  ]
+}

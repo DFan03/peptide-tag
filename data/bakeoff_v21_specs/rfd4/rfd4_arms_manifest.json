@@ -1,0 +1,42 @@
+{
+  "yamls": [
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L84_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L86_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L88_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L90_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L84_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L86_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L88_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L90_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L84_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L86_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L88_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L90_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L84_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L86_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L88_rfd4.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L90_rfd4.yaml"
+  ],
+  "meta_files": [
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L84_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L86_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L88_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1a_beta_ppii_L90_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L84_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L86_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L88_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track1b_beta_hairpin_L90_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L84_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L86_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L88_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track2_radial_ncap_L90_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L84_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L86_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L88_rfd4_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/yamls/track3_open_saddle_L90_rfd4_meta.json"
+  ],
+  "mpnn_helper": "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/rfd4_mpnn_arms.py",
+  "runner_sh": "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/rfd4/run_rfd4_arms.sh",
+  "total_shared_backbones": 100,
+  "designs_per_arm": 800
+}

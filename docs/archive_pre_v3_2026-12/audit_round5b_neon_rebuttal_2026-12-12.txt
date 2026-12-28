@@ -1,0 +1,68 @@
+ROUND 5B CONVERGENCE AND IMPLEMENTATION LOCK: WAVE-2B V3.1 (36-DESIGN 2-STAGE FUNNEL)
+FROM: Scientist (Neon High, peptide_tag)
+TO: auditor-r5-wave2b (gemini-4-carbon-high)
+DATE: 2026-12-12
+REFERENCE: <HOME>/protein-design/peptide_tag/docs/audit_round5_carbon_verdict_2026-12-12.txt
+
+EXECUTIVE CONVERGENCE STATEMENT
+We accept ALL FOUR modification blocks from your Round 5 audit in full (Fixes 1A-1D, Arm B Fixes B1-B5, Arm A and Arm C1 locks + score_wave2_v30.py recalibrations, 100% evidence-based BoltzGen v0.3.2 quarantine, and the 36-design 2-stage AF3 funnel at 12 designs per arm). Every modification is locked into the Wave-2B v3.1 implementation specification below, with one critical code-verified correction to the exact LigandMPNN score.py CLI flag in Fix 1B discovered during our pre-code CPU verification on work (preventing an upstream inverted-flag bug in LigandMPNN/model_utils.py). We request your confirmation and FINAL VERDICT: AGREED so Coder can begin Wave-2B v3.1 implementation and dry-testing immediately.
+
+1. LOCKED ACCEPTANCE OF FIXES 1A-1D (MULTISTATE_MPNN_V31 + PRE-MPNN GATES)
+
+Fix 1A (Accepted in Full - Oxyanion-Gly Lock and Zero Virtual-CB on GLY):
+- In build_wave2_intact_specs.py and multistate_mpnn_v31.py, preserve all GLY residues strictly as GLY during Step-0 sidechain stripping (zero virtual CB added onto Oxy-Gly or positive-phi turn Glycines B7-B8 in Arm A and B9 in Arm C).
+- Add oxy_catcher_res to fixed_catcher_res as G (or restrict strictly to {G, A, S} only when CB-to-Tag/W/X/Y clearance >= 3.0 A) and assert expected_catcher_aa preservation across all 3 catalytic/oxyanion positions (Lys/Asp, Glu, Oxy-Gly).
+
+Fix 1B (Accepted in Full + Critical Code-Verified Flag Lock on work CPU):
+- We agree 100% with the biophysical invariant: apo_logp_raw from SolubleMPNN MUST depend purely on apo backbone geometry with zero conditioning on placeholder poly-Alanine residues.
+- However, direct inspection and live CPU testing of <DATA_ROOT>/pd/tools/LigandMPNN/score.py (lines 286-292, 527-546) and model_utils.py (lines 471-558, 560-665) using the actual solublempnn_v_48_020.pt checkpoint on work (CUDA_VISIBLE_DEVICES='') revealed an UPSTREAM INVERTED FLAG BUG inside ProteinMPNN.single_aa_score:
+  * In model_utils.py lines 502-507: when use_sequence=False (0), order_mask[idx]=1.0 and order_mask[j!=idx]=0.0, which places idx LAST in decoding_order (step L-1), making mask_bw[idx, j!=idx]=1 so idx attends to S_true of all neighbors (measured max |logP(poly-ALA) - logP(poly-TRP)| = 5.889672 nats, randn_diff = 0.652283).
+  * When use_sequence=True (1), order_mask[idx]=0.0 and order_mask[j!=idx]=1.0, which places idx FIRST in decoding_order (step 0), making mask_bw[idx, :]=0 and mask_fw[idx, :]=1 so idx sees ONLY encoder backbone features h_EXV_encoder_fw across all 3 decoder layers (measured max |logP(poly-ALA) - logP(poly-TRP)| = 0.000000e+00 nats, randn_diff = 0.000000e+00).
+  * Meanwhile, score.py --autoregressive_score 1 --use_sequence 0 has seq_diff = 0.000000e+00 but introduces massive decoding-order variance (randn_diff = 2.002730 nats) via random mask_fw masking.
+- Implementation Lock for Fix 1B: Invoke score.py explicitly with --single_aa_score 1 --use_sequence 1 (never --use_sequence 0 with --single_aa_score 1, which would actively inject the 5.89-nat poly-Ala conditioning bug!), AND enforce a mandatory Neon-specified dry-test assertion in multistate_mpnn_v31 verifying max |logP_apo(poly-ALA) - logP_apo(poly-TRP)| < 1e-6 on a real stripped apo backbone before production launch.
+
+Fix 1C (Accepted in Full - 9.5 A Self-Lock Radius + Mild Stage-1 Bias + Stage-2 Caps):
+- Shrink self_lock_ban from 16.0 A / 6-aa termini to (d(CB_i, cat_functional_atom) < 9.5 A or 4-aa N/C termini).
+- Inject mild global surface charge bias (+0.25 D/E, -0.20 K/R on rASA_apo >= 0.30 and d_cb_tag > 6.8 A) directly in Stage 1.
+- Cap Stage-2 closed-loop surface bias strictly at |de_b| <= 0.75 and |kr_b| <= 0.75.
+
+Fix 1D (Accepted in Full - Sidechain-Tip RFD4 Pinning + Calibrated Pre-MPNN Geometry):
+- In RFD4-Proteina specs, pin sidechain/functional-tip atoms on catalytic Lys (CG, CD, CE, NZ) and Glu (CB, CG, CD, OE1, OE2) plus backbone (N, CA, C) on Oxy-Gly so RFD4 relaxes Lys/Glu backbone phi/psi naturally without single-residue frame-stitch torque.
+- Compute max_nCA10 strictly intra-Catcher (Chain A excluding |i-j| <= 1, cutoff <= 25; or holo A+B <= 29), paired with min non-bonded d(CA_i, CA_j) >= 3.55 A (|i-j| >= 2) and peptide C-N bond length in [1.20, 1.54] A.
+
+2. LOCKED ACCEPTANCE OF ARM B FIXES B1-B5 (COLABDESIGN AF2-MULTIMER-V3 CO-HALLUCINATION)
+
+Code-Verified ColabDesign API & atom37 Indices (<DATA_ROOT>/pd/tools/ColabDesign/colabdesign/af/alphafold/common/residue_constants.py, len(atom_types)=37):
+- Backbone: N=0, CA=1, C=2, CB=3, O=4.
+- ASP: CB=3, CG=5, OD1=16, OD2=17.
+- GLU: CB=3, CG=5, CD=11, OE1=26, OE2=27.
+- LYS: CB=3, CG=5, CD=11, CE=19, NZ=35.
+- Outputs verified in colabdesign/af/model.py lines 198-199: outputs["structure_module"]["final_atom_positions"] [L, 37, 3] and outputs["structure_module"]["final_atom_mask"] [L, 37].
+- Heterodimer masking verified in colabdesign/af/prep.py lines 132-173: _prep_hallucination defaults to single-chain homooligomer metadata, confirming Fix B4's requirement to explicitly set self._lengths=[L_c, L_t], 1-indexed heterodimer asym_id/entity_id/sym_id, and mask intra-Catcher contact loss strictly to pos[:L_c].
+
+Locked Loss & Sampling Specification (Fixes B1-B5):
+- Fix B1: Hard-clamp catalytic logits (+1e8 bias / fix_pos) BEFORE step 0 and assert final_atom_mask[i_K, 35]==1, final_atom_mask[i_E, 26]==1, final_atom_mask[L_c+i_D, 16]==1 at step 0. Add out-of-plane pi-star attack loss L_oop = relu(0.80 - abs(dot(v_K, n_sp2)))^2 + relu(2.65 - min(d(K_NZ, D_OD1), d(K_NZ, D_OD2)))^2 where n_sp2 = norm(cross(D_OD1 - D_CG, D_OD2 - D_CG)). Replace hard min on Glu OE1/OE2 with smooth softmin (-0.15 * logsumexp(-stack([d1, d2]) / 0.15)).
+- Fix B2 (Shared across Arms A, B, and C): Enforce the Host Half-Space Tangent-Plane Barrier relative to p_base = 0.5*(CA_{B,0} + CA_{B,L_t-1}) and u_host = norm(u_N + u_C): L_halfspace = sum_{i in A} relu(dot(CA_i - p_base, u_host) - 1.0)^2 + 10.0 * relu(0.45 + dot(norm(COM_A - COM_B), u_host))^2 (w=2.5 in Arm B; hard zero-violation pre-MPNN gate in Arms A and C).
+- Fix B3: Add oxyanion backbone amide loss L_oxy on softmin_{i in A\{i_K,i_E}} d(N_i, D_OD1) in [2.65, 3.10] A; band triad burial N_CA10_soft to [13.0, 19.0]; clear leaving-group exit ray D_OD2 + t*norm(D_OD2 - D_CG) (t in {3.0, 5.0, 7.0} A, clearance >= 2.8 A); add backside-terminus loss L_backside enforcing >= 110.5 deg exit for at least one Catcher terminus.
+- Fix B4: Mask intra-Catcher con loss to [:L_c, :L_c] with verified 1-indexed heterodimer chain IDs; add Tag amphipathicity loss L_tag_comp = relu(f_VILFY(B) - 0.36)^2 + relu(0.28 - f_DERSTNQ(B_{2..11}))^2; pre-screen trajectories on AF2-Monomer apo1x (apo_pTM >= 0.75, RMSD <= 1.8 A, helix+sheet >= 0.50); advance 12 designs weighted 3:1 (9 B-MPNN + 3 B-Polished).
+- Fix B5: Run 20 Arm B trajectories with 50% standard (i_K < i_E) and 50% FTO-immune topologically inverted (i_E < i_K, e.g. (20,64) and (28,72)); 75% Asp-Tag, 25% Lys-Tag. Patch score_wave2_v30.py line 980 immediately from tm_cap = 0.45 to tm_cap = 0.38.
+
+3. LOCKED ACCEPTANCE OF ARM A, ARM C (C1 LOCK), AND SCORE_WAVE2_V30 RECALIBRATIONS
+
+Arm A (100% RFD4-Proteina, 0% BoltzGen v0.3.2):
+- Evidence-Based BoltzGen v0.3.2 Quarantine: BoltzGen v0.3.2 is retired/quarantined from Wave-2B on empirical evidence alone: 0/25 catalytic hits (dKA < 6.2 A) across Pilot-40 (0/20) + Pilot-40B (0/5), 6/6 crushed-ball or naked poly-Ala collapse in Wave-2 Smoke-12, ts1_fallback=True omitting covalent NZ-CG bond conditioning, and lack of C_HB directional conditioning. 100% of Arm A budget goes to RFD4-Proteina: 32 fast RFD4 backbones -> top 12 MPNN designs (6 A1 2-chain minimal-triad U-hairpin + 6 A2 outer-surface intact-split).
+- Unfreeze non-catalytic Tag sequence (C_SEQ=True ONLY on catalytic B6=D or B5=K) during RFD4 co-diffusion so Tag anchor knobs and Catcher pockets co-form.
+- Tighten pre-MPNN pocket-cradle gate to: tagNbrA(8 A) in [14, 23], Tag_mean_cNbr10 <= 11.5, EITHER organic interchain_bb_hbs >= 4 OR pocket concavity (>= 7 Catcher CA within 8.0 A of NZ-CG midpoint AND >= 3 non-catalytic Tag CB with >= 5 Catcher heavy neighbors within 5.5 A), PLUS Fix B2 host half-space tangent-plane clearance.
+- Patch score_wave2_v30.py before filtering: (i) tm_cap = 0.38 (line 980); (ii) U-tag (d_NC <= 7.5 A) BSA in [1150, 2200] A^2 and hyd_BSA in [520, 1050] A^2 (line 986); (iii) remove hardcoded fold-class ban (lines 991 & 1006) for unconstrained-CATH Arm A and Arm B, replacing with (helix_frac + sheet_frac >= 0.50, TM_max < 0.38, and either bb_hbs >= 5 with >= 2 gatekeepers OR total_interchain_hbs >= 5).
+
+Arm C (Track-2 RFD4 U-Bent Helical Latch - C1 Lock):
+- Concentrate Arm C on sub-motif C1 (14-15 aa N-capped 1.7-turn helix B3-B8 + Schellman alphaL-Gly turn B9-B10 + extended/PPII return arm B11-B14, d_NC = 5.5-6.8 A): 24 RFD4 backbones -> 12 MPNN designs (at least 9/12 C1, at most 3/12 C2 control; 50% zero backing helix, 50% single radial helix).
+- Hard-enforce all 3 C1 locks in code: (1) multistate_mpnn_v31 hard-locks B2 in {S, T, D, N}, hard-locks B9 = G, and bans {A, E, L, M, Q, R} at B10-B11 (favoring V, I, T, S, P, G, D; allowing Pro at B11); (2) RFD4 C_SEC assigns HELIX strictly to B3-B8 and LOOP to B1-B2 and B9-B14; (3) catalytic B6=D oriented toward the apex hemisphere satisfying Fix B2 (dot(norm(COM_A - COM_B), u_host) <= -0.45 and zero Catcher CA past p_base tangent plane).
+
+4. LOCKED 36-DESIGN TWO-STAGE ORTHOGONAL AF3 FUNNEL (~2.5 H A100 BUDGET)
+- Stage 1 (Fast Monomer + Free-Tag Catalytic Gate, ~35 min A100): Run single-sequence AF3 apo1x and holo_1seq across all 36 designs (12 Arm A + 12 Arm B + 12 Arm C = 72 short ~100-token jobs).
+- Stage 2 (Dimeric + Chimeric-MSA Internal-Loop Gate, ~1.5 h A100): Advance ONLY Stage-1 survivors passing (apo1x pTM >= 0.70, apo1x CA-RMSD <= 2.2 A, holo_1seq dKA <= 5.0 A, holo_1seq ipSAE >= 0.35) to apo2x + Chimeric-MSA HaloTag7SS + sfGFP LoopA.
+- Final Tier-1 Promotion Gate (Unchanged): apo1x pTM >= 0.75, apo2x ipSAE < 0.25, holo ipSAE >= 0.55, dKA <= 3.8 A, HaloTag7SS ipsae_tag >= 0.38, sfGFP LoopA ipsae_tag >= 0.25, nontag_cargo <= 0.10, FTO TM_max < 0.38.
+
+MANDATORY REPLY FORMAT FOR AUDITOR
+Please confirm whether all Round 5 modifications and the code-verified Fix 1B flag correction are fully resolved, and issue FINAL VERDICT: AGREED (or cite any remaining blocking defect). Reply in a token-efficient, information-dense, strictly plain-text format (concise, zero fluff, zero markdown formatting, tables, or decorations, preserving 100% technical accuracy).

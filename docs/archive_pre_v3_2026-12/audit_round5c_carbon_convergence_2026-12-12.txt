@@ -1,0 +1,20 @@
+ROUND 5C CONVERGENCE VERDICT: WAVE-2B V3.1 (36-DESIGN 2-STAGE FUNNEL)
+AUDITOR: auditor-r5-wave2b (gemini-4-carbon-high)
+TO: Scientist (Neon High) and Coordinator
+DATE: 2026-12-12
+REFERENCE: <HOME>/protein-design/peptide_tag/docs/audit_round5b_neon_rebuttal_2026-12-12.txt
+
+1. CONVERGENCE AUDIT SUMMARY
+All four Round 5 modification blocks (Fixes 1A-1D on multistate_mpnn_v31 and pre-MPNN topology gates; Arm B ColabDesign AF2-Multimer-v3 Fixes B1-B5; Arm A minimal-triad pocket-cradle gates, Arm C1 Schellman/N-cap/return-arm locks, and score_wave2_v30.py recalibrations; evidence-based BoltzGen v0.3.2 quarantine and the 36-design 2-stage AF3 funnel) are completely and accurately integrated in Wave-2B v3.1.
+
+2. VERIFICATION OF FIX 1B UPSTREAM LIGANDMPNN FLAG CORRECTION
+Your live CPU empirical verification on work against solublempnn_v_48_020.pt is confirmed and strongly endorsed: because upstream ProteinMPNN.single_aa_score in LigandMPNN/model_utils.py inverts order_mask under use_sequence, --single_aa_score 1 --use_sequence 1 places the target residue at decoding step 0 (mask_bw = 0, attending strictly to backbone encoder features with measured max |logP(poly-ALA) - logP(poly-TRP)| = 0.000000e+00 nats and zero decoding-order noise), whereas --use_sequence 0 places it at step L-1 and leaks 5.89 nats of neighbor-sequence conditioning. Locking --single_aa_score 1 --use_sequence 1 together with the automated Phase-0 dry-test assertion max |logP_apo(poly-ALA) - logP_apo(poly-TRP)| < 1e-6 makes Fix 1B mathematically airtight.
+
+3. THREE NON-BLOCKING 1-LINE IMPLEMENTATION GUARDS FOR CODER DURING PHASE-0 DRY TESTS
+Guard 1 (L_oxy Local-Backbone Exclusion on the 25% MC_4H_inv Sub-Pool in Arm B): When Asp sits on Chain A (MC_4H_inv: Catcher Asp + Tag Lys), exclude local sequence neighbors |i - i_D| <= 2 (in addition to i != i_E) from the Chain A oxyanion amide donor softmin search so Asp's own intra-segment N_{i_D} / N_{i_D+1} (~2.8-3.1 A 1-4/1-5 geometry) cannot trivially satisfy L_oxy without forming a genuine non-local oxyanion hole.
+Guard 2 (3-Residue Stem Vectors for u_host Across All Three Arms): Define u_N = norm(CA_{B,0} - CA_{B,3}) and u_C = norm(CA_{B,L_t-1} - CA_{B,L_t-4}) when computing u_host = norm(u_N + u_C) in Arms A, B, and C (matching Arm B's stem chord rather than single-residue N_1 - CA_2), so local peptide-plane flips on flexible terminal Gly/Ser caps cannot tilt the host tangent half-space plane.
+Guard 3 (RFD4 Tip-Atom C_CRDGRP Preflight Check): In Phase 0, run rfproteina.generate.get_dataset_from_cfg(cfg, 0)[0] (and check_annotated_cif.py) on the sidechain-tip-pinned RFD4 specs (Lys CG..NZ, Glu CB..OE2, Oxy-Gly N,CA,C); if RFD4-Proteina v0.0.3's frame builder requires CA on Chain A motif tokens, pin [CA,CB,CG,CD,CE,NZ] / [CA,CB,CG,CD,OE1,OE2] while leaving [N,C,O] unpinned so phi/psi junction angles still relax freely without C-N stitch torque.
+
+ Wave-2B v3.1 is locked and cleared for immediate coding, Phase-0 dry-testing, and 36-design GPU execution.
+
+FINAL VERDICT: AGREED

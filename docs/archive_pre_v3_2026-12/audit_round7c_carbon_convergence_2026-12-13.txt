@@ -1,0 +1,23 @@
+ROUND 7C FINAL CONVERGENCE AUDIT & EXECUTION CLEARANCE
+REVIEWER: auditor-r7-wave4
+DATE: 2026-12-13
+SUBMISSION VERIFIED: audit_round7b_neon_rebuttal_2026-12-13.txt
+
+1. VERIFICATION OF PATCH #1 ANTIBODY-DEVELOPABILITY REFINEMENT (T1-T4 & TURN CHEMISTRY)
+- Upgrading Patch #1 to ban BOTH eukaryotic N-glycosylation sequons (N-[^P]-[ST]) AND chemical Asp/Asn succinimide-isomerization / deamidation / cleavage dipeptides (DG, NG, DS, DN, DP) is scientifically superior to DG-only turns for long-shelf-life mAb and enzyme conjugates.
+- Independent residue-by-residue parity audit of T1-T4 confirms 100% exact 2:2 antiparallel beta-hairpin amphipathic register (paired cross-strand positions p + q = 17 for 16-aa T1/T2 and p + q = 19 for 18-aa T3/T4 place all 5-6 hydrophobics plus central Q/T pocket-sizers on Face A and 100% hydrophilic residues on Face B, GRAVY -0.51 to -0.26, 0 Cys, 0 Pro, 0 Lys, 0 N-[^P]-[ST], 0 DG/NG/DS/DN/DP).
+- Two non-blocking 1-line implementation guards to include when coding Patch #1:
+  (a) Scope the DG/NG/DS/DN/DP regex strictly to [Linker_L + Tag + Linker_R] plus the two newly formed host-linker junctions [Host_L[-1] + Linker_L[0]] and [Linker_R[-1] + Host_R[0]] (while scanning N-[^P]-[ST] across [Host_L[-2:] + Linker_L + Tag + Linker_R + Host_R[:2]]), so native wild-type sfGFP Asp173-Gly174 (D173-G174 immediately following Loop A) does not trigger a false-positive HostFlank assertion crash.
+  (b) On 18-aa T3, swap central turn [9:T, 10:G] (Type I', which puts beta-branched Thr9 into +phi alpha_L) to [9:G, 10:T] (Type II', i+1 Gly9 at +phi and i+2 Thr10 in standard negative-phi space), keeping identical composition, GRAVY (-0.26), and strand register while removing ~1 kcal/mol of beta-branched +phi turn strain.
+
+2. VERIFICATION OF PATCHES #2-#8
+- Patch #2 (explicit tag_bsa_2sided >= 1550 A^2 vs nontag_bsa_1sided, 0.0 A^2 on sfGFP barrel 1..238 with d_min >= 4.5 A, radial normal + 14 A clear hemisphere input-PDB preflight, cargo terminus d_exit >= 18.0 A and outward dot >= 0.25): VERIFIED.
+- Patch #3 (ColabDesign apical-only hotspot assertion, Tag-only sliced i_pae, CB-CB < 10.5 A log1p-bounded host_rep w=1.0, discrete Catcher buckets {94, 102} with hoisted XLA compilation): VERIFIED.
+- Patch #4 (8-backbone RFD4 smoke gate >= 25% sheet_frac >= 0.18 and bb_hbs >= 6, conditional alpha+beta SS/fold conditioning + 192-backbone scale-up): VERIFIED.
+- Patch #5 (install_triad_on_binder.py Class I + Class II CB vector union, polar-headgroup rASA_holo <= 0.05, unpaired bb-NH or MPNN-locked sidechain oxyanion residue m, r_min_bb >= 1.60 A -> r_min_allatom >= 1.20 A, non-cheating poly-Ala-interface 4MLI Top-5 dry test): VERIFIED.
+- Patch #6 (< 1 s OpenMM ff19SB local restrained pocket relaxation -> LigandMPNN explicit triad + oxyanion + 2.8 A leaving-water HOH atom context + >= 2 nonpolar Glu collar residues within 5.0 A inside <= 8.0 A + multistate/SolubleMPNN outside 8.0 A): VERIFIED.
+- Patch #7 (>= 90% constrained joint Catcher+Tag co-design locking cat residue + zero-liability turn + 1 base staple, 0 non-cat Lys, hydrophobic/GRAVY caps, Tag_2x ipTM < 0.35): VERIFIED.
+- Patch #8 (Stage-2 Chimeric-MSA loop catalytic pose d(NZ,CG) <= 4.5 A & d(Glu,cat) <= 4.2 A + ipsae_nontag_cargo <= 0.05 + nontag_bsa_1sided <= 150 A^2, 5/5 max apo2x ipTM < 0.25, Top-6 bare-host -ctl, post-MPNN Tag+Catcher FTO scan, GPU4PySCF dE_dag_eff <= 26.0 and dE_rxn <= -6.0 kcal/mol, single-GPU bb06_rim_01_A74S__s02 TI_ASP_4H + 10ns-gated MC_4H diagnostic): VERIFIED.
+
+FINAL VERDICT: AGREED
+Wave-4 specification is fully converged and cleared for immediate code implementation, dry-test verification, and production GPU launch.

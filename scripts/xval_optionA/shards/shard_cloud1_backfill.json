@@ -1,0 +1,204 @@
+{
+  "shard": "shard_cloud1_backfill",
+  "n_tasks": 18,
+  "tasks": [
+    {
+      "job_id": "t2_ctl_spy002_cat_rep1",
+      "control_id": "ctl_spy002",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy002_cat_rep2",
+      "control_id": "ctl_spy002",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy002_cat_rep3",
+      "control_id": "ctl_spy002",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_dnipb2_split_cat_rep1",
+      "control_id": "ctl_dnipb2_split",
+      "kind": "cat",
+      "replicate": 1,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_dnipb2_split_cat_rep2",
+      "control_id": "ctl_dnipb2_split",
+      "kind": "cat",
+      "replicate": 2,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_dnipb2_split_cat_rep3",
+      "control_id": "ctl_dnipb2_split",
+      "kind": "cat",
+      "replicate": 3,
+      "temp_k": 300.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_lemon_apo_350K_rep3",
+      "control_id": "ctl_lemon",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_sdy_wt_short_apo_350K_rep2",
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_sdy_wt_short_apo_350K_rep3",
+      "control_id": "ctl_sdy_wt_short",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 350.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy001_e77d_apo_310K_rep1",
+      "control_id": "ctl_spy001_e77d",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy001_e77d_apo_310K_rep2",
+      "control_id": "ctl_spy001_e77d",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy001_e77d_apo_310K_rep3",
+      "control_id": "ctl_spy001_e77d",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy001_f75v_f92a_i3y_apo_310K_rep1",
+      "control_id": "ctl_spy001_f75v_f92a_i3y",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy001_f75v_f92a_i3y_apo_310K_rep2",
+      "control_id": "ctl_spy001_f75v_f92a_i3y",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy001_f75v_f92a_i3y_apo_310K_rep3",
+      "control_id": "ctl_spy001_f75v_f92a_i3y",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy003_e77q_apo_310K_rep1",
+      "control_id": "ctl_spy003_e77q",
+      "kind": "apo",
+      "replicate": 1,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy003_e77q_apo_310K_rep2",
+      "control_id": "ctl_spy003_e77q",
+      "kind": "apo",
+      "replicate": 2,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    },
+    {
+      "job_id": "t2_ctl_spy003_e77q_apo_310K_rep3",
+      "control_id": "ctl_spy003_e77q",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "dt_fs": 1.5,
+      "eq_dt_fs": 1.0,
+      "phase": "backfill_from_colab"
+    }
+  ]
+}

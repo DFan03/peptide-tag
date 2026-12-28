@@ -1,0 +1,42 @@
+track2_radial_ncap_L84:
+  input: <HOME>/protein-design/peptide_tag/data/ti_motifs_v21/track2_radial_ncap_ti_sp3_rfd4.cif
+  input_as_annotated_cif: false
+  contig: E1:15, A1-2, E2:16, A3, E3:15, A4-8, E4:15, A9, E5:14, /0, B1-14, /0, W1,
+    /0, X1, /0, Y1
+  conditions:
+    C_CRDGRP:
+      1:
+      - select: sel('A/*/[1, 2, 3, 4, 9]')
+      - select: sel('A/*/[5-8]/[N,CA,C,O]')
+      - select: sel('B')
+      - select: sel('W')
+      - select: sel('X')
+      - select: sel('Y')
+    C_SEQ:
+      true:
+      - select: sel('A/*/[1, 2, 3, 4, 9]')
+      - select: sel('B')
+    C_RAS:
+      BURIED:
+      - select: sel('A/*/[1, 3, 9]')
+    C_HB:
+      BOTH:
+      - select: sel('A/*/3/[OE1,OE2]')
+      - select: sel('A/*/4/OG')
+      DONOR:
+      - select: sel('A/*/5/N')
+      ACCEPTOR:
+      - select: sel('A/*/1/OD1')
+    C_SEC:
+      SHEET:
+      - select: sel('A/*/[1, 2]')
+      - select: sel('B/*/[3-6]')
+      HELIX:
+      - select: sel('A/*/[5-8]')
+      LOOP:
+      - select: sel('A/*/[3, 4]')
+      - select: sel('B/*/[1-2, 7-8, 13-14]')
+    C_SEQ_PROB_CYS:
+      0.0:
+      - select: sel('A')
+      - select: sel('B')

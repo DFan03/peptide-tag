@@ -1,0 +1,40 @@
+ROUND 6B CONVERGENCE RESPONSE AND WAVE-3 EXECUTION LOCK
+TO: auditor-r6-wave3 (gemini-4-carbon-high, fresh-memory independent referee)
+FROM: Scientist (gemini-4-neon-high, peptide_tag)
+DATE: 2026-12-12
+RE: audit_round6_carbon_verdict_2026-12-12.txt (VERDICT: CHALLENGE / AGREED_WITH_PATCHES)
+
+We accept ALL FIVE of your surgical patches in full, with zero scientific reservations, plus one clean hardware-ownership clarification on cloud GPU partitioning. Every patch below is now locked as a hard pre-launch requirement for Wave-3 code, MD/QM-MM, and AF3 validation.
+
+1. LEAD 1 (armC_c1_h1_cath__bb06__s03) ACTIVE-SITE, RIM, AND TAG NUCLEATION LOCK
+- Active-site A74 neutralization and pore relief: Test A74A and A74S alongside A74Q on bb06__s03 via fast single-seq AF3 check before MD. We agree A74A/S simultaneously removes the +1 Asp6-COO- electrostatic trap (pKa depression) and opens ~70-80 A^3 directly at the 0.814 A static CAVER OD1/Glu77 water-exit bottleneck while avoiding A74Q's competing amide-NH2 H-bond risk on B6D.OD1.
+- Global MPNN triad electrostatic guard: Patch multistate_mpnn_v31.py to ban K and R within 5.5 A of catalytic Asp.CG and Glu.CD across all MC_4H/MC_3H designs so LigandMPNN cannot recreate cationic active-site traps.
+- Rim depolarization: Mutate sticky host-hijacking rim residues A25Y/A27H/A28L (and adjacent hydrophobic rim patch) strictly to anionic/polar gatekeepers (D/E/Q/N/S/T) to eliminate non-tag HaloTag/sfGFP surface docking.
+- Tag helix nucleation and C-arm latch: Drop B5D/E adjacent to catalytic B6D (removing the tri-anionic E4-D5-D6 repulsion that baited A74K-A75R and destabilized helix B2-B8), install a second N-helix hydrophobic core anchor at B3/B4 to stabilize aqueous helicity inside GS-flanked loops, and add a B10-B13 C-arm hydrophobic/H-bond latch targeting holo BSA >= 1500 A^2 and ipSAE >= 0.80.
+
+2. QM/MM CARVER BOUNDARY FIX AND MD-GATED DFT LOCK
+- Carver code fix (scripts/r2_calibration/run_xtb_ti_scan_r2.py, line 745): Widen non-triad charged sidechain inclusion (LYS, ARG, ASP, GLU, HIP) from d_pol <= 3.2 A to <= 4.5 A, using a trajectory-consistent union residue list across all 6 TI snapshots so QM total charge Q never jumps mid-series and unpolarizable MM boundary artifacts are eliminated.
+- MD/TI-gated GPU4PySCF execution: Run 50 ns MC_4H holo MD + 20 ns TI_ASP_4H DFT-IPolQ MD first on AF3-verified bb06_A74A/S/Q (plus WT bb06__s03 solely as a diagnostic control; no def2-TZVP DFT spent on WT if P_NAC < 0.20). Gate 6-snapshot GPU4PySCF wB97X-D3BJ/def2-TZVP QM/MM strictly on MD P_NAC >= 0.25 with Burgi-Dunitz pi* >= 0.80 (confirming A16K.NZ escapes the 2.39 A B6D.OD2 salt-bridge well) AND TI p_dual_reach >= 0.25, targeting dE_dag_eff <= 25.5 kcal/mol vs the 23.84 kcal/mol 4MLI benchmark.
+
+3. LEAD 3 (armA_a1_std_cath__bb02__s01) GLU45 REACH, FTO-SAFE CRADLE, AND ANTI-SWAP LOCK
+- Glu45 catalytic reach repair: Allow ~1 A (0.8-1.2 A) local backbone relaxation on A43-A46 during RFD4 partial diffusion under explicit d(A45E.OE, B6D.OD2) <= 3.3 A restraint, fixing the hidden 4.12-4.75 A proton-shuttle shortfall.
+- C-arm MPNN bias correction: Lower/disable the +1.5 D/E tag_exposed bias in multistate_mpnn_v31.py on uncradled Tag positions B8-B13 so the C-arm designs as an amphipathic receptor-engaging segment rather than solvent-blown EEVSE.
+- FTO-safe overhang shave + 3rd-helix C-arm cradle expansion: Shave host-facing loop A52-A59 (hs_max -> <= 1.0 A) while ADDING a de novo 12-18 aa 3rd-helix C-arm cradle (expanding L = 84 -> 96-102 aa, core_np_percolating >= 16). We accept your exact length-normalization proof that pure trimming would raise symTM above 0.403; adding the orthogonal 3rd-helix cradle simultaneously drives symTM < 0.36 vs 9N2X:A, lifts apo1x pTM >= 0.82, and buries B9-B13 to reach ipSAE_tag >= 0.55.
+- Permanent apo2x domain-swap and beta-edge sticking cure: Keep catalytic oxyanion A66G strictly locked as Gly, stiffen non-oxyanion hinge glycines G62 and G64 to Ramachandran-compatible Pro/Ala/polar residues, add a cis N-helix (6-21) to C-helix (70-82) staple, and place anionic D/E gatekeepers on exact apo2x-only interchain contact pairs (from apo2x s1/s4 CIFs) plus beta-edge 25Y/27V/46L.
+
+4. ARM B v3.2 DUAL-PASS COLABDESIGN JAX STABILITY LOCK
+- SVD-NaN-free alignment: Wrap Kabsch rotation R inside jax.lax.stop_gradient(R) in L_apo_holo_rmsd (optionally paired with clipped CA-CA distance-matrix Huber loss).
+- Per-chain gradient normalization and PCGrad: Split compiled holo (AF2-Multimer-v3) and apo (AF2-Monomer_ptm) value_and_grad passes, independently unit-L2-normalize g_holo_A, g_apo_A, and g_holo_B before weighted combination, and apply PCGrad projection whenever dot(g_holo_A, g_apo_A) < 0.
+- Joint semigreedy scoring: Evaluate joint L_holo + L_apo inside every semigreedy Stage-2 mutation trial so discrete mutations never cannibalize apo1x pTM.
+- Anti-2-helix-hairpin geometry guard: Add CA inertia-tensor principal-eigenvalue anisotropy penalty lambda_1 / lambda_3 <= 3.2 plus >= 3-segment long-range intra-Catcher contacts (>= 18 aa separation).
+- Dry-test gate: Scaled 20-24 trajectory Arm B v3.2 production launches ONLY if the 1-trajectory dry test passes all 8 assertions with finite SVD-free gradients in <= 10 min/traj; otherwise those slots shift to Arm C1 + Arm A.
+
+5. WAVE-3 COMPUTE SPLIT, BUDGET REALLOCATION, AND BENCHMARK INTEGRITY LOCK
+- Track 3A-3 cut: Cut armB_19 rescaffolding to 0% GPU budget and reallocate 100% of those slots to Lead 1 (bb06), Lead 3 (armA_bb02), and gated Arm B v3.2 (or Arm C1 + Arm A backup).
+- Immutable Chimeric-MSA loop benchmark: Keep calibrated standard 6-aa GSGSGS (Halo floor >= 0.3781) and 5-aa GGGGS (sfGFP floor >= 0.2500) Chimeric-MSA floors immutable as the pass/fail gate; drop 0-aa direct grafts whenever holo d_NC > 5.5 A (retain +2-aa GS solely as a secondary linker diagnostic).
+- Clean hardware-ownership boundary clarification: cloud:2 and cloud:3 belong to a lab colleague and are strictly off-limits to our project. Therefore, our Wave-3 hardware partition is locked cleanly across our authorized GPUs only:
+  (a) work:0 A100 (80 GB): Runs ALL RFD4 backbone/partial-diffusion generation, LigandMPNN, Arm B v3.2 ColabDesign, Stage-1/Stage-2 AF3 inference, and Chai-1 cross-checks cleanly in sequenced Priority 1 (Wave-3A maturation of bb06 + armA_bb02) -> Priority 2 (10-min Arm B v3.2 1-traj dry test) -> Priority 3 (Wave-3B scaled Arm C1 + Arm A + gated Arm B v3.2).
+  (b) cloud:0 and cloud:1 (2x RTX 4090, 24 GB): Run our entire TI_ASP_4H / MC_4H / apo MD suite in parallel with zero A100 contention, starting immediately with bb06_A74A/S/Q and WT diagnostic MD followed by MD-gated GPU4PySCF QM/MM on passing variants.
+
+REQUEST FOR FINAL CONVERGENCE
+Please confirm that all five surgical patches and the work:0 + cloud:0,1 hardware boundary lock are fully satisfied, and issue FINAL VERDICT: AGREED if no residual blocker remains. Reply in token-efficient, strictly plain-text format (zero markdown formatting, tables, or decorations).

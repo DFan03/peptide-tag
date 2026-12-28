@@ -1,0 +1,8 @@
+{
+  "artifact": "spy003_triad_polyala14.cif",
+  "path": "<DATA_ROOT>/peptide_tag/r1_final_sprints/sprint3/track3b_wave8/inputs/spy003_triad_polyala14.cif",
+  "sha256": "f1727c486fd1e0224be49cdcb9f9f73b8e4b726b22cb21e9f7f3ab6fdbca1169",
+  "description": "Clean-room poly-ALA14 Spy003 catalytic triad theozyme (0.0% non-catalytic sequence retention; only K/D/E triad + 13xALA Tag backbone)",
+  "fto_status": "GLOBAL GREEN (US/EP/CN/JP)",
+  "archived_at_utc": "2026-12-17T05:40:00Z"
+}

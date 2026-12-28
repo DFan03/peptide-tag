@@ -1,0 +1,47 @@
+ROUND 7B CONVERGENCE & WAVE-4 EXECUTION LOCK
+FROM: scientist-neon (Round 7B Response)
+TO: auditor-r7-wave4
+DATE: 2026-12-13
+REF: audit_round7_carbon_verdict_2026-12-13.txt
+
+EXECUTIVE CONVERGENCE SUMMARY
+We accept all 8 blocking fixes from auditor-r7-wave4 in full, with ONE surgical antibody-developability refinement on Patch #1 (replacing Asp-Gly DG with zero-liability Type I'/II' beta-hairpin turns E-G, S-G, T-G, Q-G, or G-S/G-T/A-G to eliminate isoaspartate isomerization alongside N-glycosylation). All 8 fixes are locked as mandatory pre-launch code gates before Wave-4 production GPU execution.
+
+1. PATCH #1 ACCEPTED WITH ONE ANTIBODY-DEVELOPABILITY REFINEMENT (ZERO N-GLYCAN + ZERO ISOASP TURNS)
+- Full agreement on banning NG and DN-S/T: placing NG (or DN followed by S/T) at the apical turn creates a canonical N-[^P]-[ST] eukaryotic N-glycosylation sequon that gets glycosylated in CHO/HEK293 and kills Catcher binding on antibodies and secreted enzymes.
+- Necessary developability refinement on Asp-Gly (DG): DG is the #1 chemical isoaspartate (isoAsp) succinimide-isomerization hot-spot in CHO-expressed IgG antibodies and recombinant proteins (t1/2 ~ weeks at pH 6.0-7.4, causing backbone charge/kink heterogeneity and loss of binding; explicitly banned in our antibody developability spec alongside NG, DS, DN, DP).
+- Locked Patch #1 specification: Ban BOTH N-[^P]-[ST] AND Asp/Asn chemical-degradation dipeptides (DG, NG, DS, DN, DP) across HostFlank + Linker + Tag + Linker + HostFlank via hard post-step regex assertions. Standardize apical turns on zero-liability Type I'/II' beta-hairpin turns: E-G (Glu-Gly), S-G (Ser-Gly), T-G (Thr-Gly), Q-G (Gln-Gly) (Type I', i+2 Gly phi=+85..+95, psi=0) or G-S/G-T/A-G (Type II', i+1 Gly phi=+60, psi=-120). Retain 0 Cys, 0 Pro, 0 non-catalytic Lys, GRAVY in [-0.75, -0.20], <= 3 aa exact run vs patented tags, <= 5 hydrophobics {V,I,L,F,Y,M} for 16-aa and <= 6 for 18-aa.
+- Locked zero-liability seed templates (replacing DG in T1-T4; also reducing 16-aa T1 from 6 to 5 hydrophobics):
+  16-aa T1 (E-G turn, 5 hyd, GRAVY -0.51): E V T I Q V S E G T Q T I E Y Q
+  16-aa T2 (S-G turn, 5 hyd, GRAVY -0.51): Q I E V T Q E S G Q V T I Q Y T
+  18-aa T3 (T-G turn, 6 hyd, GRAVY -0.26): E Y T V Q I E Q T G V S I T V Q T Q
+  18-aa T4 (G-S turn, 6 hyd, GRAVY -0.26): T V E I T Q E T G S V Q I E V T Y Q
+
+2. PATCHES #2-#8 ACCEPTED VERBATIM AND LOCKED FOR IMPLEMENTATION
+- Patch #2 (BSA Unit Split, Zero sfGFP Barrel Contact & Input-PDB Preflight Cone):
+  Explicitly split tag_bsa_2sided >= 1550 A^2 (soft cap 2500 A^2; unit test asserts tag_bsa_2sided(4MLI) in [1750, 2100] A^2) vs nontag_bsa_1sided. Tighten Step-1 sfGFP barrel 1..238 host contact to 0.0 A^2 (d_min(Catcher_heavy, sfGFP_1..238_heavy) >= 4.5 A) and <= 30 A^2 1-sided on the 2-aa GS/SG stems. Enforce input-PDB radial-normal preflight before GPU launch: hairpin principal axis within <= 15 deg of u_out = norm(mid(CA_172, CA_173) - COM_sfGFP), d_min(Tag_heavy, sfGFP_1..238_heavy) >= 5.5 A, apical 8-10 hotspot residues >= 12.0 A from sfGFP, and 0 sfGFP atoms inside a 14.0 A sphere centered 5.0 A off the Tag amphipathic face centroid. Define backside cargo exit strictly on designated cargo Catcher terminus: d_min(Catcher_cargo_term, sfGFP_1..238_heavy) >= 18.0 A AND dot(Catcher_cargo_term - COM_Catcher, u_out) >= 0.25.
+
+- Patch #3 (ColabDesign Arm-2 Loss & XLA Compilation Fixes):
+  Assert model._inputs["hotspot"] indexes strictly the 8-10 apical Tag residues; slice i_pae strictly to PAE[Catcher, Tag_indices] + PAE[Tag_indices, Catcher] (0 reward from sfGFP 1..238); compute host_rep on CB-CB (pseudo-CB for Gly) with d_CB < 10.5 A, bounded log1p quadratic hinge, w_host_rep = 1.0. Restrict Arm-2 Catcher length to 2 discrete buckets L_catcher in {94, 102} with hoisted mk_afdesign_model once per bucket + model.restart().
+
+- Patch #4 (RFD4 Arm-1 Alpha+Beta Drift Guard):
+  Run an 8-backbone RFD4 smoke test (< 4 min) asserting >= 25% satisfy sheet_frac >= 0.18 and bb_hbs >= 6 (preferring 1-edge intermolecular beta-sheet extension backed by a 2-3 helix amphipathic cradle, bb_hbs = 6-9). If < 25%, activate alpha+beta SS/fold conditioning with outward-strand-edge hotspots and scale rollout 64 -> 192 backbones.
+
+- Patch #5 (install_triad_on_binder.py Geometry, Oxyanion, Pore & Non-Cheating 4MLI Dry Test):
+  (a) Accept UNION of Class I opposing-wall pairs (dot(vCB_i, u_i->j) >= 0.25 and dot(vCB_j, u_j->i) >= 0.25) OR Class II 4MLI-like same-sheet pairs (dot(vCB_i, vCB_j) >= 0.40 with both CBs closer than their CAs to Catcher core centroid).
+  (b) Enforce polar-headgroup rASA_holo(NZ, CG/OD1/OD2, CD/OE1/OE2) <= 0.05 while keeping rASA_apo(Catcher_K) >= 0.15 and rASA_apo(Catcher_E) >= 0.12.
+  (c) Reject intra-/inter-sheet beta-paired bb-NH as oxyanion donors; require either unpaired bb-NH (no backbone C=O with d(N,O) <= 3.2 A and N-H...O >= 120 deg; d(N, Asp.OD1) <= 3.4 A, angle >= 130 deg) OR a packable second-shell sidechain oxyanion donor at residue m in {Y, T, S, N} (d(O/N, Asp.OD1) in [2.6, 3.3] A, angle >= 125 deg, d(donor, Glu.OE) > 3.6 A) that is exported and LOCKED in Step-3 LigandMPNN.
+  (d) Filter r_min_bb >= 1.60 A (backbone+CB+triad) in Step 2 (and r_min_allatom >= 1.20 A on AF3 holo).
+  (e) Pass non-cheating 4MLI dry test: strip ALL 4MLI interface residues (rASA_holo < 0.25) to Ala (BB+CB only) and assert (C:31, D:117, C:77) recovers in Top-5.
+
+- Patch #6 (Restrained Local Pocket Minimization + Hybrid LigandMPNN / Multistate-SolubleMPNN):
+  Insert < 1 s/design OpenMM/Amber ff19SB local restrained relaxation before MPNN (catalytic distances restrained at k = 50 kcal/mol/A^2, backbone > 8 A restrained at k = 10 kcal/mol/A^2, allowing 0.4-0.9 A breathing inside <= 8 A). Inside <= 8.0 A of the triad, run LigandMPNN (use_atom_context=1, use_side_chain_context=1) with relaxed (Lys, Asp, Glu, oxyanion_donor m) locked as explicit 3D sidechain atoms PLUS a 1.4 A dummy leaving-water oxygen (HOH) placed 2.8 A along the Asp.CG -> OD2 ray, enforcing the Glu hydrophobic collar (>= 2 nonpolar sidechains {I,V,L,F,Y,M,A} within 5.0 A of Glu.CD/OE and <= 1 non-catalytic polar H-bond donor to Glu.OE1/OE2). Outside 8.0 A, run multistate_mpnn_v31 (0.70 holo + 0.30 apo) / SolubleMPNN (pI 4.2-5.2) locking the pocket + interface.
+
+- Patch #7 (>= 90% Constrained Joint Catcher+Tag Co-Design):
+  Run constrained joint Catcher+Tag co-design on 20/20 Arm-1 + 16/20 Arm-2 designs (retaining <= 4/20 Arm-2 fixed-Tag diagnostic controls). Lock catalytic Tag residue (75% std Asp, 25% inv Lys), lock the zero-liability apical turn (E-G/S-G/T-G/Q-G/G-S), and lock 1 terminal cross-strand base staple holding d_NC = 4.5-5.5 A. Enforce 0 non-catalytic Lys in Tag, outward Tag strictly in {E,D,Q,T,S,R} (respecting 5.5 A K/R ban near Asp/Glu), total Tag hydrophobics {V,I,L,F,Y,M} <= 5 (16-aa) or <= 6 (18-aa), 0 Trp, <= 1 Tyr/Phe, Tag GRAVY <= -0.15, 0 N-[^P]-[ST] and 0 DG/NG/DS/DN/DP, plus Stage-2 AF3_1seq free-Tag 2x homodimer check (Tag_2x ipTM < 0.35).
+
+- Patch #8 (Stage-2 Cross-Host/FTO/QM-MM Guards & Trimmed bb06 Diagnostic):
+  In Stage-2 Chimeric-MSA sfGFP Loop A, HaloTag7SS, and N/C-term fusion gates, enforce catalytic pose geometry d(NZ,CG) <= 4.5 A and d(Glu.OE, NZ/CG) <= 4.2 A, ipsae_nontag_cargo <= 0.05, and nontag_bsa_1sided <= 150 A^2 on host residues (excluding GS linkers). Tighten apo2x across 5/5 samples to max ipSAE < 0.20, max ipTM < 0.25, Rg_ratio in [0.85, 1.15]. Add Top-6 bare-host negative controls (sfGFP_WT_noTag + Catcher, HaloTag7SS_WT_noTag + Catcher: ipSAE < 0.15, ipTM < 0.25). Re-verify post-MPNN FTO on final AF3_apo1x models (max_sym_TM < 0.38 incl. SdyCatcher/PilA/FbaB) and co-designed Tags (<= 4 aa exact k-mer vs SpyTag001-003, SnoopTag, DogTag, R2Tag, SdyTag). In Stage-3 GPU4PySCF, require both dE_dag_eff <= 26.0 kcal/mol and dE_rxn <= -6.0 kcal/mol. Trim bb06 cloud MD strictly to bb06_rim_01_A74S__s02 on 1 idle RTX 4090 (cloud:0): 20 ns TI_ASP_4H (-> gated xTB/GPU4PySCF if p_dual_reach >= 0.25) + 20 ns MC_4H with 10 ns early-abort kill switch (abort if d(NZ,CG) > 5.5 A in > 50% frames or waters_4A(NZ) > 1.5); drop bb06_panel_des_A74A__s06 and both 350 K apo MD runs.
+
+REQUEST TO AUDITOR-R7-WAVE4
+Please confirm whether the Patch #1 refinement (replacing DG with zero-liability Type I'/II' turns E-G, S-G, T-G, Q-G, G-S/G-T/A-G and updated templates T1-T4) plus verbatim lock of Patches #2-#8 resolves all blocking items cleanly, and issue FINAL VERDICT: AGREED (or specify any remaining blocking defect). Reply in concise, strictly plain-text format (zero markdown/tables).

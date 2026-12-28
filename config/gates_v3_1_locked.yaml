@@ -1,0 +1,365 @@
+# config/gates_v3_1_locked.yaml
+# Single-source-of-truth locked gate authority for peptide_tag v3.1.0.
+# Legacy config/gates_v3_0_locked.yaml (sha256: 139ebe387491...) MUST remain untouched on disk
+# for in-flight Colab worker bundles.
+gates_version: "3.1.0"
+status: "FROZEN_V3_1"
+supersedes: "3.0.0"
+
+af3_seed_budget:
+  holo: 3
+  apo1x: 1
+  apo2x: 1
+  sel_tag_scr_v2: 2
+  total: 7
+
+hard_hygiene:
+  max_cys: 0
+  forbid_nxst_sequon: true
+  forbid_furin_site: true
+  clean_fto_required: true
+  max_isoelectric_point: 7.8
+  camsol_min7_blowout_floor: -1.2
+
+pre_af3_harvest:
+  ros_dG_max: -58.0
+  ros_dG_overpack_warn: -98.0
+  ros_pack_min: 0.58
+  pka_acid_min: 6.2
+  dpka_max: {KD: 3.8, KN: 2.8}
+  cycA_max: 3.8
+  intA_min: 4.5
+  rism_ion_max: 0.8
+  rism_required: false
+  aimnet2_required: false
+  max_seqs_per_parent_backbone: 2
+  target_af3_batch_cap: 240
+
+p0b_v31:
+  ptm_min: 0.65
+  abs_dgap_mean_max: 2.5
+  dgap_p10_min: -3.5
+  dgap_p90_max: 4.0
+  core_plddt_min: 75.0
+  triad_win_plddt_min: 68.0
+  wHB_core_lt: 2
+  core_nnHB_max: 5
+  unmasked_core_hb_frac_min: 0.75
+  frac_wall_ge75_min: 0.6
+  s1a_pass_frac_min: 0.4
+  s2_superseded_by_apo_md: true
+
+stage1a_post_af3:
+  apo1x_ptm_mean_min: 0.65
+  holo_ipsae_mean_min: 0.6
+  frac_cat_comp_15_min: 0.5
+  apo2x_ipsae_blowout_max: 0.7
+  scr_ipsae_mean_max: 0.35
+  p0b_pass_frac_v31_min: 0.4
+  p0b_max_nnHB: 5
+  n_charged4_af3_max: 0
+  ros_dG_max: -58.0
+  ros_pack_min: 0.59
+  ros_sc_min: 0.68
+  max_shell1_farep_max: 4.0
+  d_E_D_postrelax_max: 4.0
+  pka_acid_min: 6.5
+  dpka_max: {KD: 3.5, KN: 2.5}
+  cycA_max: 3.8
+  rism_ion_max: 0.65
+  rism_required: false
+  aimnet2_required: false
+  use_qC_x_qT_hard_gate: false
+  required_s1a_fields:
+    - pI
+    - CamSol_min7
+    - apo1x_ptm_mean
+    - holo_ipsae_mean
+    - frac_cat_comp_15
+    - apo2x_ipsae_1s
+    - ros_dG
+    - ros_sc
+    - pka_acid
+    - dpka
+    - n_charged4_af3
+  required_s1a_nonlegacy_fields:
+    - scr_ipsae_mean
+  required_s1a_denovo_only_fields:
+    - p0b_pass_frac_v31
+    - max_shell1_farep
+    - d_E_D_postrelax
+  required_s2_extra_fields:
+    - apo310_core_rmsd
+    - apo350_lh_rmsd
+    - lh_sasa
+    - b1_p_dnz_lt4p5
+    - b1_tag_int_mean
+    - b1_fitcore_b_rmsd
+
+stage2a_b1_holo_neut_10ns:
+  common:
+    glu_ok: true
+    min_img_gate_pass: true
+    p_tag_retained_lt4A_min: 0.8
+    b1_p_dnz_lt4p5_min: 0.8
+    mean_tag_aligned_rmsd_A_max: 3.5
+    b1_tag_int_mean_max: 3.5
+    b1_fitcore_b_rmsd_A_max: 4.0
+    d_nz_cg_mean_A_max: 4.5
+    wat4_max: {KD: 0.2, KN: 0.15}
+  kd_triad:
+    primary_d_glu_leave_max: 3.6
+    primary_hb_total_min: 0.5
+    primary_hb_tri_min: 0.25
+    primary_dir_he2_od2_min: 0.3
+    bridge_fallback:
+      d_glu_leave_max: 3.85
+      wat4_max: 0.05
+      hb_tri_min: 0.7
+      d_glu_lys_max: 3.4
+      p_tag_retained_lt4A_min: 0.8
+  kn_triad:
+    primary_d_glu_leave_max: 3.7
+    bridge_fallback:
+      hb_tri_min: 0.5
+      d_glu_lys_max: 3.5
+  sequential_triage:
+    fold_kill_1rep_pRet_max: 0.62
+    fold_kill_1rep_p_dnz_max: 0.65
+    fold_kill_1rep_fitcore_b_rmsd_max: 4.5
+    fold_kill_2sib_pRet_max: 0.75
+    zone2_p_dnz_lo: 0.65
+    zone2_p_dnz_hi: 0.8
+    zone2_rep3_mean_min: 0.8
+    zone2_rep3_rep_floor: 0.75
+    zone2_rep3_min_reps: 2
+    zone2_band_sigma_mult: 2.0
+
+stage2b_ti_3x2ns:
+  min_reps_pass: 2
+  ti_wat4_med_max: {KD: 0.2, KN: 0.15}
+  ti_d_leave_med_max: {KD: 3.25, KN: 3.7}
+  ti_hb_tot_med_min: {KD: 0.5, KN: 0.5}
+
+stage2c_apo_5ns:
+  apo310_core_rmsd_max: 3.0
+  apo350_last_half_core_rmsd_blowout_max: 3.5
+  apo350_last_half_hyd_sasa_blowout_max: 25.0
+  apo350_last_half_max_patch_blowout_max: 950.0
+
+qc_warnings:
+  high_pka_desolvation_gt: 9.2
+  high_pka_portfolio_cap: 2
+  negative_deghost_dpka_lt: -0.5
+  low_kd_acid_coupling_w_ea_lt: 2.6
+
+layer_b_v31:
+  model_source: "global_regression_ablation_v31rc2_2026-12-21.json"
+  activity_barrier_index_note: "Standardized Ridge ranking index trained on log10(k2) (formerly pred_log10_k2); NOT a calibrated absolute rate prediction."
+  transform_formulas:
+    frac_cat_comp_15: "frac_cat_comp_15 (fraction of 15 holo AF3 samples catalytically competent)"
+    ros_dG_cap: "max(ros_dG, -88.0)"
+    dG_per_tag_res_cap: "max(dG_per_tag_res, -6.3)"
+    deficit_pka65: "max(0.0, 6.5 - pka_acid)"
+    excess_pka90: "max(0.0, pka_acid - 9.0)  # diagnostic comparison only unless enabled"
+    abs_dpka_m12: "abs(dpka - 1.2)"
+    rism_ion_cap: "min(rism_ion, 2.0)"
+    n_pol4_cap3: "min(n_pol4_af3, 3.0)"
+    ti_wat4_cap: "min(ti_wat4_mean, 2.0)"
+    ti_wat4_med_cap: "min(ti_wat4_med, 2.0)"
+    ti_dl_cap: "min(ti_dl_mean, 6.0)"
+    ti_dl_med_cap: "min(ti_dl_med, 6.0)"
+    ti_p_shuttle: "ti_p_shuttle (continuous proton-shuttle occupancy in [0, 1])"
+  thresholds:
+    tau_s1a_route: -0.2533
+    tau_s1a_high_conf: 0.0
+    tau_s2_lock: 0.0618
+    tau_s2_borderline_floor: -0.0189
+  S1A_v31_cls:
+    features:
+      - frac_cat_comp_15
+      - ros_dG_cap
+      - deficit_pka65
+      - abs_dpka_m12
+      - n_pol4_cap3
+    C: 0.25
+    medians:
+      frac_cat_comp_15: 0.8
+      ros_dG_cap: -67.45
+      deficit_pka65: 0.0
+      abs_dpka_m12: 1.8815
+      n_pol4_cap3: 0.0
+    mu:
+      frac_cat_comp_15: 0.6956521739130435
+      ros_dG_cap: -65.07310434782609
+      deficit_pka65: 0.4029565217391303
+      abs_dpka_m12: 2.0993260869565216
+      n_pol4_cap3: 0.782608695652174
+    sigma:
+      frac_cat_comp_15: 0.3629328131253775
+      ros_dG_cap: 12.584212117655797
+      deficit_pka65: 0.6040453105852868
+      abs_dpka_m12: 1.0315560387388567
+      n_pol4_cap3: 1.0614396187594524
+    w_std:
+      frac_cat_comp_15: 0.36791577780058304
+      ros_dG_cap: -0.4470780686725881
+      deficit_pka65: -0.39657774223896697
+      abs_dpka_m12: -0.46576249261924685
+      n_pol4_cap3: -0.4076877456220726
+    b_std: -1.037260965651396
+    w_raw:
+      frac_cat_comp_15: 1.0137297166169545
+      ros_dG_cap: -0.035526901842772685
+      deficit_pka65: -0.6565364142214843
+      abs_dpka_m12: -0.4515144840688164
+      n_pol4_cap3: -0.3840894370407559
+    b_raw: -2.5412865392955606
+    all_signs_biophysically_valid: true
+  S1A_v31_reg_activity_barrier_index:
+    features:
+      - frac_cat_comp_15
+      - ros_dG_cap
+      - deficit_pka65
+      - abs_dpka_m12
+      - n_pol4_cap3
+    alpha: 10.0
+    medians:
+      frac_cat_comp_15: 0.8
+      ros_dG_cap: -65.3624
+      deficit_pka65: 0.08099999999999996
+      abs_dpka_m12: 2.126
+      n_pol4_cap3: 0.0
+    mu:
+      frac_cat_comp_15: 0.64
+      ros_dG_cap: -63.960764705882355
+      deficit_pka65: 0.5345294117647059
+      abs_dpka_m12: 2.2748823529411766
+      n_pol4_cap3: 0.8235294117647058
+    sigma:
+      frac_cat_comp_15: 0.3895094954668288
+      ros_dG_cap: 10.22214349324061
+      deficit_pka65: 0.6511201314700201
+      abs_dpka_m12: 1.0397526788703133
+      n_pol4_cap3: 1.097338712128096
+    w_std:
+      frac_cat_comp_15: 0.3664481573607594
+      ros_dG_cap: -0.015043094691589444
+      deficit_pka65: -0.6414720644467106
+      abs_dpka_m12: -0.3110316421336992
+      n_pol4_cap3: -0.23810350912892356
+    b_std: 0.6444344432538576
+    w_raw:
+      frac_cat_comp_15: 0.940793900085978
+      ros_dG_cap: -0.001471618423429165
+      deficit_pka65: -0.9851823549034994
+      abs_dpka_m12: -0.2991400247909279
+      n_pol4_cap3: -0.2169826932170866
+    b_raw: 1.3340094452920295
+    all_signs_biophysically_valid: true
+  S2_v31_cls:
+    features:
+      - frac_cat_comp_15
+      - deficit_pka65
+      - abs_dpka_m12
+      - n_pol4_cap3
+      - ti_wat4_cap
+      - ti_dl_cap
+      - ti_p_shuttle
+    C: 0.25
+    medians:
+      frac_cat_comp_15: 0.8
+      deficit_pka65: 0.0
+      abs_dpka_m12: 1.8815
+      n_pol4_cap3: 0.0
+      ti_wat4_cap: 0.2567
+      ti_dl_cap: 3.6797
+      ti_p_shuttle: 0.0867
+    mu:
+      frac_cat_comp_15: 0.6956521739130435
+      deficit_pka65: 0.4029565217391303
+      abs_dpka_m12: 2.0993260869565216
+      n_pol4_cap3: 0.782608695652174
+      ti_wat4_cap: 0.5778260869565218
+      ti_dl_cap: 4.029752173913044
+      ti_p_shuttle: 0.11188260869565218
+    sigma:
+      frac_cat_comp_15: 0.3629328131253775
+      deficit_pka65: 0.6040453105852868
+      abs_dpka_m12: 1.0315560387388567
+      n_pol4_cap3: 1.0614396187594524
+      ti_wat4_cap: 0.6567886366499608
+      ti_dl_cap: 1.0077455893875482
+      ti_p_shuttle: 0.12432679466412529
+    w_std:
+      frac_cat_comp_15: 0.28201796661540407
+      deficit_pka65: -0.381494093901036
+      abs_dpka_m12: -0.4447866252634071
+      n_pol4_cap3: -0.3154334196923456
+      ti_wat4_cap: -0.3542569745132761
+      ti_dl_cap: -0.3232380241785031
+      ti_p_shuttle: 0.30784004461863723
+    b_std: -1.1634452868600156
+    w_raw:
+      frac_cat_comp_15: 0.7770528219447028
+      deficit_pka65: -0.631565359776387
+      abs_dpka_m12: -0.4311802835328144
+      n_pol4_cap3: -0.2971750951420162
+      ti_wat4_cap: -0.5393774416077167
+      ti_dl_cap: -0.3207535985098672
+      ti_p_shuttle: 2.4760555071839634
+    b_raw: 1.0154457578698506
+    all_signs_biophysically_valid: true
+  S2_v31_reg_activity_barrier_index:
+    features:
+      - frac_cat_comp_15
+      - deficit_pka65
+      - abs_dpka_m12
+      - n_pol4_cap3
+      - ti_wat4_cap
+      - ti_dl_cap
+      - ti_p_shuttle
+    alpha: 10.0
+    medians:
+      frac_cat_comp_15: 0.8
+      deficit_pka65: 0.08099999999999996
+      abs_dpka_m12: 2.126
+      n_pol4_cap3: 0.0
+      ti_wat4_cap: 0.74
+      ti_dl_cap: 3.6797
+      ti_p_shuttle: 0.0867
+    mu:
+      frac_cat_comp_15: 0.64
+      deficit_pka65: 0.5345294117647059
+      abs_dpka_m12: 2.2748823529411766
+      n_pol4_cap3: 0.8235294117647058
+      ti_wat4_cap: 0.688429411764706
+      ti_dl_cap: 4.094099999999999
+      ti_p_shuttle: 0.11784117647058823
+    sigma:
+      frac_cat_comp_15: 0.3895094954668288
+      deficit_pka65: 0.6511201314700201
+      abs_dpka_m12: 1.0397526788703133
+      n_pol4_cap3: 1.097338712128096
+      ti_wat4_cap: 0.698956461460441
+      ti_dl_cap: 1.0883628412058393
+      ti_p_shuttle: 0.13510235796620162
+    w_std:
+      frac_cat_comp_15: 0.2808527788952515
+      deficit_pka65: -0.6176421080585263
+      abs_dpka_m12: -0.213062421167675
+      n_pol4_cap3: -0.1311839698308831
+      ti_wat4_cap: -0.14981108910160051
+      ti_dl_cap: -0.09784387280213672
+      ti_p_shuttle: 0.24081686272195146
+    b_std: 0.6444344432538577
+    w_raw:
+      frac_cat_comp_15: 0.7210421880951792
+      deficit_pka65: -0.9485839528015956
+      abs_dpka_m12: -0.20491644359037994
+      n_pol4_cap3: -0.11954738166165194
+      ti_wat4_cap: -0.21433536616655113
+      ti_dl_cap: -0.08990004904405934
+      ti_p_shuttle: 1.782477125841107
+    b_raw: 1.560190410723138
+    all_signs_biophysically_valid: true

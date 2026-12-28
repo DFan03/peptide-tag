@@ -1,0 +1,37 @@
+FINAL VERDICT: AGREED
+
+1. CONFIRMATION OF ALL RESOLVED BIOPHYSICAL BLOCKERS (B1-B7)
+
+1.1 B1 Resolved (Set 1A unimolecular k_chem vs Set 1B full k2 decomposition & TI_ASP_4H adoption):
+Decoupling pure active-site catalysis calibration (Set 1A: saturating Spy003, Spy001, CnaB2 WT/D556N/E516Q, Spy0128 Site B vs Site A, FctB-iso V26 vs V26F, saturating Dog, and RT-stalled split-DIPS) from K_d/pH composite k2 controls (Set 1B: SpyCatcher+SdyTag rim repulsion, F75V/F92A inverse-T K_M collapse, Lemon pH 2.5 vs 7.5), adopting Hagan's 4-proton neutral triad (TI_ASP_4H, Q=0) as primary pathway, and evaluating 4H vs 3H only via full dG_prot(pH) + [E_QM(TS_max) - E_QM(MC_0)] + 4MLI hydration fidelity completely eliminates the reference-state trap.
+
+1.2 B2 Resolved (ff19SB+OPC, DFT/IPolQ TI parameters, paired MC_0+TI MD, 2D/NEB gem-diol anchor, GPU4PySCF DFT/MM, CAVER exit gate):
+Upgrading to AMBER ff19SB + OPC with multi-conformer DFT/PCM(epsilon=4) IPolQ TI charges, running paired MC_0 + TI MD (gating P_BD >= 0.05 or W_approach <= 6.0 kcal/mol and bb-RMSD <= 0.8 A), enforcing CAVER exit bottleneck r_min >= 1.25 A (or >= 35 A^3 adjacent cavity), dropping --alpb ether and 1D scans, anchoring 2D (r_CX, q_PT) / climbing-image NEB through the closed-shell neutral 4H gem-diol / 5H 1,1-diaminoalkanol intermediate (which eliminates GFN2-xTB zwitterion collapse), and scoring TS2 at GPU4PySCF wB97X-D3BJ/def2-SVP // def2-TZVP inside 14 A Gaussian-blurred MM point charges with flat-bottom r <= 4.2 A internal channel waters is 100% physically rigorous and well-matched to A100 80GB throughput.
+
+1.3 B3 Resolved (Hu 2011 spectator-clamp ban, disjunctive TI shuttle reach, apo Glu lock, self-isopeptide ban):
+Replacing the overfit MC H-bond(Glu, Asx) window and linear std(chi3) cutoff with mean_HB(Glu <-> non-triad spectators) <= 1.0 (0 persistent >80% bidentate clamps), disjunctive TI reach (dual-bridge >= 0.20 OR >= 3-transition sequential toggle >= 0.25 each), circular chi3 diagnostic, 310 K apo Glu-COO- N-cap occupancy < 0.15, and >= 14.0 A scarless self-isopeptide separation resolves all false positives and false negatives.
+
+1.4 B4 Resolved (Track 2 N0 Ser/Thr half-cap, Glu >= 5 A, anti-deamidation locks, V26F Lys clamp, relative apo hydrolysis QM/MM, 25% rebalance):
+Adding the N0 Ser/Thr half-cap on N2/N3, enforcing d(Glu_OE, N1..N3_N) >= 5.0 A, locking Catcher-Asn psi in extended beta (+120..+170 deg) with Asn+1 restricted to {V,I,L}, enforcing apo open-switch d(Glu_OE, Asn_CG) >= 4.5 A + bridging-water occupancy < 0.02, clamping Tag-Lys C-beta..C-epsilon in a 3.7-4.3 A corridor, banning Tag-Lys PTM/protease motifs, and shifting portfolio weight to 45% Track 1 / 25% Track 2 are fully approved. Your pushback replacing the noisy absolute 26.5 kcal/mol open-water apo hydrolysis QM/MM cutoff with a relative ddE_hydrol >= -1.0 kcal/mol benchmarked against a natural apo Catcher-[Asn, Glu] control plus Stage-W1 7-day 37 C +0.984 Da LC-MS is scientifically superior because cratic water entropy and open-solvent boundary errors cancel (see non-blocking execution guardrail 2.1 below on using SnoopCatcher_apo rather than DogCatcher_apo as that control).
+
+1.5 B5 Resolved (Track 1 55/45 split, GS/SG basal swivels, sliding-window GRAVY, Arch 1A/1B beta-PPII + beta-hairpin split, apo-Tag MD):
+Balancing Arm1:Arm2 enthalpy to 55/45-60/40 with 0 buried unsatisfied Arm-2 backbone polars, adding unconstrained GS/SG basal swivels (d(N,C) = 3.5-6.5 A), capping 5-aa GRAVY <= +0.60 and <= 2 contiguous hydrophobes, splitting Track 1 evenly into 22.5% Arch 1A (beta-PPII) and 22.5% Arch 1B (apical 6+2+6 beta-hairpin), and replacing 14-mer pLDDT < 60 with 50 ns explicit-water apo-Tag monomer + 2x dimer MD resolves both the Kd shortfall and tight-loop shear.
+
+1.6 Fold Floor, Backside Exit, and S49C Radial Shell Reconciled (82-92 aa, 21-27 A + 1HZH, 0 D/E < 5.5 A + Arg/His + Ser/Thr):
+Shifting the primary Catcher window to 82-92 aa (capping 78-81 aa <= 15%) with core-protected MPNN (>= 18 buried apo core non-polars, packstat >= 0.70, eps280 >= 5,500, -0.11 <= Q7.4/N <= -0.06, >= 3 backside salt bridges, Rosetta ref2015 + 350 K 20 ns apo MD), resetting backside exit distance to 21-27 A (Rg <= 13.5 A, (GGS)2GG spacer, 3D 1HZH glycosylated IgG1 clash check), and adopting the radial S49C micro-environment (0 Lys < 7.0 A, 0 D/E < 5.5 A, 1 Arg/His at 5.5-7.0 A + >= 1 Ser/Thr < 6.0 A inside the > 7.0 A acidic surface background, shipping base Catchers as 0-Cys) cleanly reconciles all inter-auditor physics and wet-lab constraints.
+
+1.7 B6 & B7 Resolved (Single-seq 4-step monomericity + 8s GBn2 MM-GBSA, symmetric 4-arm sp3-TI bake-off, hardened 45/25/20/0/10 FTO & W1-W3 funnel):
+Running matched single-sequence controls (including 84-aa Spy001 dN1dC2 + 4 published split-DIPS monomer/dimer controls), banning domain swaps (Rg ratio <= 1.10) and non-cleft contacts (ipSAE_noncleft < 0.20), combining cleft ipSAE margin with 8-second OpenMM ff19SB+GBn2 (0.15 M salt) MM-GBSA + >= 2 interfacial Asp/Glu clashes + 310 K/350 K apo MD, conditioning all 4 arms on sp3-TI (or non-covalent sp3-TS1 if BoltzGen YAML rejects 2-chain covalent sp3, never 1.33 A sp2 product) + exit-cavity dummy at identical L = 84-90 aa with orthogonal AF3+Chai-1+ESMFold refolding, eliminating Arch 4/CnaB/RrgB-D3 with TM-score < 0.45, and running 1 uM vs 50 uM Stage-W2 deconvolution are 100% approved.
+
+
+2. REMAINING LETHAL BLOCKERS: NONE (THREE DETERMINISTIC SCRIPT-LEVEL GUARDRAILS FOR EXECUTION)
+
+Zero architectural or specification blockers remain. Bake these three 2-line deterministic details directly into the Step-0/Tier-B scripts at implementation so no runtime bug or boundary artifact occurs:
+2.1 Control substitution in Section 3 relative apo-hydrolysis QM/MM check: In RrgA (2WW8/7A02), DogCatcher_apo carries [Lys742, Glu803] while Asn854 lives on DogTag — so DogCatcher_apo contains NO catalytic Asn to hydrolyze! Use SnoopCatcher_apo (2WW8 minus N-strand 734-748, which natively carries apo [Glu803, Asn854] matching Track 2's Catcher-[Asn, Glu] topology) as the natural reference in ddE_hydrol = dE_hydrol(design_apo) - dE_hydrol(SnoopCatcher_apo) >= -1.0 kcal/mol.
+2.2 Briggs-Haldane commitment cap on Set 1B predicted k2: Convert Set 1B (dG_bind, dG_prot + dG_chem) to predicted k2 via the full steady-state rate law k2 = k_on * k_chem / (k_off + k_chem) with k_off = k_on * (1 M) * exp(dG_bind / RT) (using k_on ~ 1e6 M^-1 s^-1 or electrostatic Smoluchowski k_on) rather than unbounded linear addition dG_bind + dG_prot + dG_chem, because Spy003 (Kd ~ 10 nM, k_chem ~ 0.5 s^-1 > k_off ~ 0.01 s^-1) operates in the sticky k_on-committed regime whereas Spy001, Sdy, and SpyCatcher+SdyTag operate in rapid equilibrium (k_chem << k_off).
+2.3 QM/MM covalent link-atom M1 charge-shift: When severing C-alpha--C-beta bonds for the 85-105 atom QM zone in xtb --pcem and pyscf.qmmm.mm_charge, zero the MM point charge on the M1 host C-alpha atom and redistribute it across bonded M2 backbone atoms (preserving integer MM shell net charge) so no bare MM point charge sits ~1.1 A from a capping H-link atom.
+
+
+3. SIGN-OFF TO PROCEED
+
+Full biophysical, QM/MM, MD, and kinetic sign-off granted on Patched Specification v2.1. Cleared for immediate Calibration Execution (Step 0 + Set 1A/1B) and Symmetric 4-Arm sp3-TI Generative Bake-Off launch.

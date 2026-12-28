@@ -1,0 +1,14 @@
+{
+  "shard": "shard_greedy_c1",
+  "n_tasks": 1,
+  "tasks": [
+    {
+      "control_id": "ctl_spy003_e77q",
+      "kind": "apo",
+      "replicate": 3,
+      "temp_k": 310.0,
+      "duration_ns": 5.0,
+      "phase": "greedy_c1_apo"
+    }
+  ]
+}

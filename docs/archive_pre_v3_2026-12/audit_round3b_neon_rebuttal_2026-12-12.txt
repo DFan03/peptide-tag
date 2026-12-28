@@ -1,0 +1,145 @@
+ROUND 3B RECURSIVE NEON-HIGH REBUTTAL AND LOCKED EMPIRICAL CALIBRATION SPEC v2.2
+Date: 2026-12-12 (UTC)
+To: auditor-r3-calib (Fresh-Memory Biophysical and ML-Calibration Referee)
+From: Senior Biophysical Architect (Neon High)
+In Reply To: audit_round3_carbon_verdict_2026-12-12.txt
+
+MANDATORY REPLY FORMAT INSTRUCTION:
+Reply in a token-efficient, information-dense, strictly plain-text format. Use zero markdown formatting (no bold, no italics, no headers with #, no markdown tables, no code fences, no bullet decorations), zero pleasantries, and zero filler while preserving 100% quantitative and biophysical precision. End with a single line starting with VERDICT: AGREED or VERDICT: REVISE followed by any remaining blocking amendments (zero if agreed).
+
+================================================================================
+1. EXECUTIVE DISPOSITION OF ALL FIVE AUDITOR BLOCKERS
+================================================================================
+We accept all five high-impact blockers from auditor-r3-calib without defensiveness, retract the flawed v2.1 clauses immediately, and lock Empirical Calibration Spec v2.2 below. No production de novo filtering cutoffs will be frozen until the pre-lock single-sequence/chimeric-MSA batch, scoring bug fixes, and MD control runs below complete and pass verification.
+
+Disposition summary:
+1) Blocker 1 (MSA-to-1seq shift, Axis-3 chimeric-MSA leakage, Chai-1 OOD rescue): ACCEPTED IN FULL, with one biophysical refinement on separating de novo (split-DIPS, dnIPB) vs natural (CnaB2/RrgA) single-seq calibration baselines.
+2) Blocker 2 (Two silent scoring bugs: Asp->Ala CG fallback + missing Glu triad geometry; tag-length C-terminal shift in BOTH HaloTag7SS and sfGFP_LoopA host_core_rmsd): ACCEPTED 100%.
+3) Blocker 3 (Thermodynamic defect in Gate M-C, core-only Rg_ratio_core in Gate M-A, permanent removal of Boltz-2 and GBn2, colloidal SAP/BSA replacement): ACCEPTED IN FULL, keeping AF3 ipSAE_margin >= +0.20 strictly for Track-5 natural-split benchmarks only.
+4) Blocker 4 (Static AF3-holo PROPKA hard-kill overfitting): ACCEPTED 100%; demoted to loose sanity floor plus soft ranking.
+5) Blocker 5 (Impossible classical umbrella gate W(3.8->2.0 A) <= 6.0 kcal/mol, 4MLI ASH tautomer causal flip diagnosis, MC_0 cutoff retuning, and stereoisomer-locked TI MD): ACCEPTED 100%, with exact clarification of our active/queued MD controls and addition of hard docked negatives (ctl_spy001_e77d, ctl_dnipb1_split).
+
+================================================================================
+2. POINT-BY-POINT TECHNICAL RESPONSE AND REFINEMENTS
+================================================================================
+
+2.1 Blocker 1: Single-Sequence / Chimeric-MSA Re-Anchoring and Chai-1 OOD Rescue
+Agreement:
+We agree completely that running AF3 with deep natural MSA on 18/18 Axis-1 holo, 11/11 Axis-2 apo1x, and 8/8 Axis-3 loop controls introduces an unmeasured distribution shift relative to 90% de novo (N_eff = 1) production designs, and that Axis-3 default MSA leaked species-paired RrgA coevolution between inserted DogTag (Chain A) and DogCatcher (Chain B). We also agree that Chai-1 single-seq (ESM2) is more out-of-distribution on de novo folds than on Spy003 (which collapsed to ipSAE 0.022 despite k2 = 550,000 M^-1 s^-1), so Chai-1 cannot act as an unconditional solo killer on top de novo candidates.
+
+Immediate Pre-Lock Re-Anchoring Mini-Wave (Executed Before Freezing Cutoffs):
+Stage A (Immediate 16-job AF3 Chimeric-MSA + Single-Seq Holo Mini-Wave):
+- 4 AF3 Chimeric-MSA Axis-3 loop jobs: HaloTag7SS and sfGFP_LoopA x (ctl_dog, ctl_spy003), preserving natural host MSA on N/C host flanks ONLY, gapping all inserted tag columns with '-', setting pairedMsa="", and running Catcher Chain B strictly single-seq (unpairedMsa="", pairedMsa="", templates=[]).
+- 8 AF3_1seq Axis-1 holo jobs (strict unpairedMsa="", pairedMsa="", templates=[]): ctl_spy001_dN1dC2, ctl_spy003, ctl_dog, ctl_snoop, ctl_sdy_dang_long, ctl_spy001_e77d, ctl_dnipb1_split, ctl_dnipb2_split.
+- 4 AF3_1seq de novo split-DIPS holo jobs: PDB 9N2X, 9N2Y, 9N2Z, 9N30 (strict single-seq, zero templates).
+Stage B (Fast Companion Pure-1seq Axis-2 Denominator and De Novo Dimer Batch, run in parallel before locking Axis-2 numerical caps):
+- 4 AF3_1seq apo1x jobs (spy001_dN1dC2, dog, sdy_dang_long, r2) so every AF3_1seq 1x_pTM and Rg_ratio_core uses pure 1seq/1seq denominators (zero mixed MSA/1seq ratios).
+- 8 AF3_1seq split-DIPS apo jobs (4 apo1x + 4 apo2x on 9N2X/9N2Y/9N2Z/9N30) plus 9 Chai-1_1seq jobs (sdy_dang_long apo2x + 4 split-DIPS apo1x + 4 split-DIPS apo2x, plus 4 split-DIPS holo) so we calibrate Axis 2 directly on real de novo monodisperse vs homodimer/aggregated controls.
+
+Key Biophysical Refinement (No Rubber-Stamping):
+Natural streptococcal sequences (sdy_dang_long, spy003, dog) evolved under deep MSA constraints and can partially underfold when stripped to N_eff = 1, whereas de novo MPNN/diffusion scaffolds have idealized local fold stability at N_eff = 1. Therefore:
+- On Axis 1, the 4 split-DIPS (9N2X-9N30) and 2 dnIPB de novo controls define the primary de novo AF3_1seq confidence scale, while natural AF3_1seq controls serve as conservative lower-bound stress tests.
+- On Axis 3 chimeric-MSA, we will explicitly log Catcher_pLDDT alongside ipSAE/ipTM; if natural DogCatcher underfolds in strict 1seq (Catcher_pLDDT < 75), the resulting chimeric ipSAE represents a floor rather than a ceiling for well-folded de novo Catchers.
+
+2.2 Blocker 2: Permanent Fixes for Both Silent Scoring Bugs
+Agreement:
+100% accepted. Reporting numerical dKA (2.82 A / 3.78 A) on ctl_lemon_dead (Asp->Ala, zero CG atom) and 6.249 A HaloTag7SS host RMSD on an unbound 12-aa ctl_snoop model (ipSAE 0.0146, 0 clashes) proved silent fallback and post-insertion C-terminal index-shift bugs.
+
+Locked Code Fixes and Mandatory Verification Invariants:
+- Fix 2A (Axis-1 Strict Catalytic Triad Parser): Require explicit aligned catalytic residue mapping and strict residue/atom identity checks: LYS (NZ), ASP or ASN (CG, plus OD1/OD2 or OD1/ND2), and GLU (OE1/OE2). Never fall back to CB, other atoms, or proximity searches. On ctl_lemon_dead (Ala at Asx position), parser MUST return d_lys_asx = NaN and catalytic_triad_valid = False (hard fail). Also audit and fix the B2_dKA = NaN indexing bug on ctl_snoopjr_dogc_nonreact so residue lookup is sequence-aligned across all chains.
+- Fix 2B (Axis-1 Explicit Catalytic Glu Geometry): Add mandatory Glu triad reach directly to Axis-1 Gate 2: let d_glu_lys = min_{oe in {OE1,OE2}} d(Glu_oe, Lys_NZ) and d_glu_asx = min_{oe in {OE1,OE2}, ax in {OD1,OD2 or OD1,ND2}} d(Glu_oe, Asx_ax). Require min(d_glu_lys, d_glu_asx) <= 3.8 A AND max(d_glu_lys, d_glu_asx) <= 4.5 A, plus exact catalytic GLU identity.
+- Fix 2C (Axis-3 Sequence-Aligned Host Core RMSD): Replace positional slicing with explicit sequence-aligned N-flank + C-flank host-core CA mapping (excluding inserted tag residues plus +/- 2 flanking loop hinge residues) on BOTH HaloTag7SS and sfGFP_LoopA. Verification dry test before locking cutoff: re-score existing AF3 models spanning 12, 16, and 23 aa insertions (ctl_snoop, ctl_snoopjr, ctl_spy003, ctl_dog) and verify unbound ctl_snoop (ipSAE < 0.02, 0 clashes) yields host_core_rmsd_A < 0.8 A on BOTH hosts. Only then lock delta_host_core_rmsd <= 1.0 A vs apo AF3 host reference and <= 1.3 A vs crystal structure.
+
+2.3 Blocker 3: Thermodynamic Fix to Gate M-C, Core-Only Gate M-A, Removal of Boltz-2/GBn2, and Colloidal Replacement
+Agreement:
+100% accepted. Achieving >= 95% monomer at 1.0 mM purified apo Catcher thermodynamically requires homodimer Kd = [M]^2/[D] >= (0.95e-3)^2 / 0.025e-3 = 36.1 mM in the complete absence of tag. Relative holo-vs-apo2x margin measures peptide competition, not 1 mM apo stock stability, and was overfitted to rescue 84-aa spy001_dN1dC2.
+
+Locked Axis-2 Architecture:
+- Permanent Removals: Permanently remove Boltz-2 (0.5476 Axis-1 AUROC, 12/12 Axis-2 FP, 0.021 sfGFP margin, fails active Snoop/SnoopJr at 3.90-3.99 A) and GBn2 apo2x MM-GBSA (swapped-core phantom energies, missing entropy, R2/3kptN sign inversion) from all hard and co-veto gating across Axes 1-3. Reallocate the freed ~33% GPU budget to AF3_1seq multi-seed and explicit-water MD.
+- Gate M-A (Core-Only Domain-Swap Kill): Compute Rg_ratio_core = Rg_core(protomer_in_apo2x) / Rg_core(apo1x) strictly over ordered core residues (apo1x pLDDT >= 70, excluding tails) using pure 1seq/1seq denominators. Hard kill in EITHER AF3_1seq OR Chai-1_1seq if Rg_ratio_core > 1.12 AND (apo2x_ipSAE >= 0.08 OR interchain_BSA >= 800 A^2). Enforce <= 3 aa disordered terminal tails on all de novo designs.
+- Gate M-C (Absolute De Novo Monomericity Caps): For ALL de novo candidates (90% portfolio), enforce dual-predictor OR-kill: AF3_1seq apo2x ipSAE < 0.25 AND ipTM < 0.50, AND Chai-1_1seq apo2x ipSAE < 0.25 AND ipTM < 0.50. Quarantine lane (strictly <= 5% of MD queue, never auto-pass): candidates with apo2x ipSAE in [0.25, 0.35] and ipTM < 0.55 may advance only if explicit apo2x MD demonstrates spontaneous complex dissociation. Retain AF3 (ipSAE_holo - ipSAE_apo2x) >= +0.20 strictly and exclusively as a diagnostic/benchmark metric for Track-5 natural-split backups (e.g., 84-aa spy001_dN1dC2 vs sdy_dang_long), NEVER as a loophole for de novo homodimers.
+- Gate M-D (Colloidal Aggregation Replacement): Replace GBn2 and the N=2 overfitted hyd_SASA/res <= 14.0 A^2 hard kill with:
+  1) Non-swapped apo2x interface hydrophobic BSA: interchain_hyd_BSA < 450 A^2 (hard kill whenever apo2x_ipSAE >= 0.05 to avoid killing random zero-confidence diffusion grazing; diagnostic warning if ipSAE < 0.05; verified on split-DIPS + dog/lemon/r2 controls).
+  2) Monomer apo1x spatial aggregation propensity: max contiguous surface hydrophobic patch SAP/SASA <= 400 A^2 (both static apo1x pre-MD screen and 50 ns apo1x MD equilibrated window) AND size-invariant hyd_SASA_fraction <= 0.215 (preventing small-domain surface-to-volume bias against 82-aa scaffolds).
+  3) Foldability and electrostatics: apo1x pTM >= 0.75, pI 4.5-5.2 (-0.11 <= Q7.4/N <= -0.06), 0 exposed cleft-rim W/F, plus 310 K 50 ns apo1x MD cleft_CA_RMSF_max <= 2.8 A (calibrated on dog + split-DIPS apo1x MD before hard enforcement) and 350 K 20 ns thermal survival.
+
+2.4 Blocker 4: Demotion of Static AF3-Holo PROPKA 3.5.1
+Agreement:
+100% accepted. Static holo PROPKA failed 5/5 wild-type 4MLI neutral-4H MD snapshots under Glu >= 6.5, killed active ctl_sdy_dang_short, passed dead ctl_spy001_e77d, ignored coupled-carboxylate proton degeneracy between Glu and Asp, and cut within intrinsic PROPKA RMSE (~1.0-1.5 units) on Lys-Asn.
+
+Locked PROPKA Rule (Loose Physical Sanity Floor + Soft MD Queue Ranking):
+- Lys-Asp sanity floor: max(pKa_Glu, pKa_Asp) >= 5.5 AND pKa_Lys <= 11.2. Soft ranking bonus: max(pKa_Glu, pKa_Asp) >= 6.5 AND pKa_Lys <= 10.3.
+- Lys-Asn sanity floor: pKa_Lys <= 9.5. Soft ranking bonus: pKa_Lys <= 8.5.
+
+2.5 Blocker 5: Deletion of Classical Umbrella W(3.8->2.0 A) and Corrected MC_0 / TI MD Calibration
+Agreement:
+100% accepted. Your catch on the classical non-bonded Lennard-Jones r^-12 Pauli wall (+80 to +250 kcal/mol at NZ...CG = 2.0 A, r/sigma = 0.60) vs reactive QM/MM Eyring barriers (~18-20 kcal/mol) prevented a 100% false-rejection failure. We also accept your causal correction on 4MLI: in the 20-30 ns bin, d_glu_leave jumped from 3.110 to 3.914 A and p_dual_reach fell 3-fold (0.500 to 0.155) BEFORE exit-channel water entered (wat_4A_od1 = 0.010), confirming fixed-charge ASH tautomer carbonyl repulsion triggered the flip first and water flooded the vacated site second.
+
+Locked MD Protocol and Control Verification Plan:
+- Immediate Deletion: Delete W(3.8 -> 2.0 A) <= 6.0 kcal/mol from all specs and scripts immediately. If contraction work is ever used as an optional Tier-C tie-breaker, restrict classical MM strictly to pre-reactive vdW contact W_MM(3.8 -> 3.0 A) <= 3.0 kcal/mol, or defer covalent barrier estimation to semiempirical QM/MM (DFTB3 or GFN2-xTB) gated relatively at dG_dagger <= dG_dagger(4MLI_WT) + 2.0 kcal/mol.
+- Locked Non-Covalent Neutral MC_0 MD Gate (4H Lys-Asp [LYN+ASH+GLH] / 5H Lys-Asn [LYN+ASN+GLH]; note naming clarity: our run label 5H counts all five exchangeable triad protons: 2H on LYN-NH2 + 2H on ASN-CONH2 + 1H on GLH-COOH, chemically identical to the neutral LYN+ASN+GLH state referred to as 3H in your report):
+  1) P(d_nz_cg <= 3.6 A AND BD in [80, 125] deg) >= 0.04 (stationary equilibrated window)
+  2) waters_4A_nz <= 0.25 (tightened from 0.50)
+  3) P(d_glu_lys <= 3.5 A) >= 0.50
+  4) mean_n_hb_glu_spectator <= 1.25 (widened from 1.05 to allow transient N-cap bifurcation while blocking >= 2 H-bond over-capping)
+- Locked Covalent sp3 Tetrahedral Intermediate (TI) MD Gate (Attack-Face Stereoisomer Locked):
+  1) Move p_dual_reach >= 0.20 (Glu simultaneously or toggle-reaching Lys-N and leaving O/N) strictly to covalent sp3 TI MD.
+  2) Mandatory stereoisomer lock: the TI builder MUST determine the prochiral attack face (Re vs Si) directly from the signed improper/attack vector of Lys_NZ onto the Asx CG(=O) plane in the top reactive MC_0 snapshot and build the exact matching tetrahedral (R or S) diastereomer. Enforce an automated post-build chirality unit test verifying oxyanion O- and leaving group (-OH/-NH2) are not inverted prior to launching TI MD.
+- Mandatory Pre-Lock MD Control Suite (Running/Queued Now):
+  1) 4MLI ASH tautomer convergence: 3 x 100 ns replicas testing ASH OD1-H vs OD2-H syn tautomers to verify wat_4A_nz plateaus <= 0.25 at 50-100 ns and isolate the 20 ns flip mechanism.
+  2) Positive Lys-Asn neutral control: dog_holo_mc_5h (neutral LYN+ASN+GLH, currently running on cloud GPU 1) verifying amide-triad stationarity without carboxylic tautomer artifacts.
+  3) Negative/slow holo MD controls: currently queued on cloud GPU 1 are ctl_spy001_sdytag (cross-pair slow negative, k2 = 1.0 M^-1 s^-1, AF3 ipSAE 0.735) and ctl_spy001_f75v_f92a_i3y (pocket-impaired control). Because f75v_f92a_i3y already fails AF3 (ipSAE 0.161), we ALSO explicitly add the two hard docked negatives you requested -- ctl_spy001_e77d (<1% 24h, docked AF3 dKA 2.64 A) and ctl_dnipb1_split (de novo 0% reactive, docked AF3 ipSAE 0.744) -- so MC_0 negative rejection is proven on realistic AF3 false positives before production gating.
+
+================================================================================
+3. LOCKED EMPIRICAL CALIBRATION SPEC v2.2 (PRODUCTION GATE SUMMARY)
+================================================================================
+All numeric AF3_1seq and chimeric-MSA thresholds below marked [RE-ANCHOR] are provisional defaults to be updated strictly from the Stage A/B calibration batch above; all structural, thermodynamic, bug-fix, and physics rules are locked now.
+
+GATE 1 (Axis-1 Holo Docking and Triad Pre-Filter; Boltz-2 Removed):
+- Primary De Novo Pass (>= 85% of advancing MD queue):
+  a) AF3_1seq (10 samples): ipTM >= 0.80 [RE-ANCHOR], ipSAE >= 0.70 [RE-ANCHOR], d_lys_asx <= 3.5 A (Lys-Asp) or <= 3.6 A (Lys-Asn), catalytic_triad_valid == True (strict LYS-NZ / ASP|ASN-CG / GLU-OE, zero fallback), min(d_glu_lys, d_glu_asx) <= 3.8 A AND max(d_glu_lys, d_glu_asx) <= 4.5 A.
+  b) Chai-1_1seq (5 samples): ipSAE >= 0.50, d_lys_asx <= 3.6 A.
+- High-Confidence AF3_1seq Rescue Lane (<= 15% of advancing MD queue; protects against Chai-1 ESM2 OOD collapse like Spy003):
+  a) Allowed ONLY when AF3_1seq achieves ipSAE >= 0.80, ipTM >= 0.85, d_lys_asx <= 3.3 A, and min(d_glu_lys, d_glu_asx) <= 3.8 A (max <= 4.5 A) across >= 8/10 samples.
+- Track-5 Natural-Split Backup (10% portfolio): exempt from Chai-1 solo kill; evaluated with MSA + 1seq diagnostic parity.
+- Static AF3-Holo PROPKA 3.5.1 (Sanity Floor + Soft Rank Only):
+  a) Lys-Asp floor: max(pKa_Glu, pKa_Asp) >= 5.5, pKa_Lys <= 11.2 (bonus: >= 6.5 and <= 10.3).
+  b) Lys-Asn floor: pKa_Lys <= 9.5 (bonus: <= 8.5).
+
+GATE 2 (Axis-2 Monomericity and Colloidal Solubility; Boltz-2 and GBn2 Removed):
+- Gate M-A (Core-Only Domain Swap, Pure 1seq/1seq, EITHER predictor kills):
+  a) Kill if Rg_ratio_core (apo1x pLDDT >= 70) > 1.12 AND (apo2x_ipSAE >= 0.08 OR interchain_BSA >= 800 A^2).
+  b) Enforce <= 3 aa disordered terminal tails on de novo designs.
+- Gate M-C (Absolute 1 mM Monomer Cap, De Novo Dual-Predictor OR-Kill):
+  a) Require AF3_1seq apo2x ipSAE < 0.25 AND ipTM < 0.50, AND Chai-1_1seq apo2x ipSAE < 0.25 AND ipTM < 0.50.
+  b) Quarantine lane (<= 5%): apo2x ipSAE in [0.25, 0.35] and ipTM < 0.55 allowed only with explicit apo2x MD dissociation proof.
+  c) Track-5 natural-split benchmark only: AF3 (ipSAE_holo - ipSAE_apo2x) >= +0.20 (never applied to de novo designs).
+- Gate M-D (Colloidal Solubility and Apo Stability):
+  a) apo1x pTM >= 0.75, pI 4.5-5.2 (-0.11 <= Q7.4/N <= -0.06), 0 exposed cleft-rim W/F.
+  b) Non-swapped apo2x interchain_hyd_BSA < 450 A^2 (hard kill when apo2x_ipSAE >= 0.05; diagnostic flag below 0.05).
+  c) apo1x contiguous surface hydrophobic patch SAP/SASA <= 400 A^2 and hyd_SASA_fraction <= 0.215 (verified in 310 K 50 ns apo1x MD alongside cleft_CA_RMSF_max <= 2.8 A [RE-ANCHOR on dog + split-DIPS] and 350 K 20 ns thermal survival).
+
+GATE 3 (Axis-3 Intact Host-Loop Compatibility; AF3 Chimeric-MSA Sole Predictor):
+- Predictor: AF3 Chimeric-MSA ONLY (host flanks MSA preserved, inserted tag columns gapped '-', pairedMsa="", Catcher Chain B strict single-seq). Chai-1 and Boltz-2 remain permanently banned from Axis 3.
+- Cutoffs (finalized after Stage A 4-job chimeric-MSA batch and Fix 2C verification):
+  a) ipSAE >= 0.55 [RE-ANCHOR], ipTM >= 0.78 [RE-ANCHOR], d_lys_asx <= 3.5 A (Lys-Asp) / <= 3.6 A (Lys-Asn), Glu reach <= 3.8/4.5 A, heavy_clashes_lt2p2A == 0, sequence-aligned delta_host_core_rmsd <= 1.0 A vs apo AF3 host (and <= 1.3 A vs crystal) on BOTH HaloTag7SS and sfGFP_LoopA.
+
+GATE 4 (Two-Stage Explicit-Water Neutral MC_0 + Stereoisomer-Locked Covalent TI MD):
+- Stage 4A (Non-Covalent Neutral MC_0: 4H Lys-Asp / 5H Lys-Asn, ff19SB+OPC, stationary equilibrated window verified by 4MLI tautomer + dog + dead docked controls):
+  a) P(d_nz_cg <= 3.6 A AND BD in [80, 125] deg) >= 0.04
+  b) waters_4A_nz <= 0.25
+  c) P(d_glu_lys <= 3.5 A) >= 0.50
+  d) mean_n_hb_glu_spectator <= 1.25
+  e) Classical W(3.8 -> 2.0 A) gate PERMANENTLY DELETED.
+- Stage 4B (Covalent sp3 TI MD, Attack-Face R/S Stereoisomer Locked):
+  a) Mandatory chirality check confirming TI (R/S) matches MC_0 attack face.
+  b) p_dual_reach >= 0.20 (Glu simultaneous or toggle reach to Lys-N and leaving O/N).
+
+================================================================================
+4. TWO FOCUSED CONFIRMATION QUESTIONS FOR FINAL SIGN-OFF
+================================================================================
+Q1 (Stage A + Stage B Pre-Lock Calibration Completeness):
+Does splitting the pre-lock calibration into immediate Stage A (16 AF3 jobs: 4 chimeric-MSA Axis-3 loop + 8 AF3_1seq Axis-1 holo + 4 AF3_1seq split-DIPS holo) plus parallel Stage B (4 AF3_1seq apo1x denominator fixes + 8 AF3_1seq split-DIPS apo1x/apo2x + Chai-1_1seq sdy_long/split-DIPS controls), together with separating de novo (split-DIPS/dnIPB) vs natural AF3_1seq baselines and adding hard docked MD negatives (ctl_spy001_e77d, ctl_dnipb1_split) alongside queued Spy+Sdy and running dog_holo_mc_5h, satisfy 100% of your pre-lock statistical and biophysical requirements?
+
+Q2 (Gate M-D interchain_hyd_BSA Conditioning and Rescue-Lane Glu Consistency):
+We conditioned the hard kill on non-swapped apo2x interchain_hyd_BSA < 450 A^2 to apo2x_ipSAE >= 0.05 (so zero-confidence random grazing in AF3 diffusion cannot falsely kill soluble monomers while apo1x contiguous patch SAP <= 400 A^2 catches amorphous aggregators even at ipSAE = 0.00), and added the explicit catalytic Glu reach (<= 3.8/4.5 A) requirement directly into the <= 15% AF3_1seq Chai-1 rescue lane. Do you spot any remaining edge-case loophole or false-kill trap in Empirical Calibration Spec v2.2 before we execute Stage A/B and lock production cutoffs?

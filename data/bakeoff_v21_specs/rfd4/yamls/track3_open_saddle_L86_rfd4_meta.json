@@ -1,0 +1,18 @@
+{
+  "track": "track3_open_saddle",
+  "target_len": 86,
+  "tag_len": 12,
+  "fixed_catcher_res": [
+    21,
+    44
+  ],
+  "triad_res": [
+    21,
+    44
+  ],
+  "expected_motif_aa": {
+    "21": "K",
+    "44": "E"
+  },
+  "self_lock_ban_aa": "D"
+}

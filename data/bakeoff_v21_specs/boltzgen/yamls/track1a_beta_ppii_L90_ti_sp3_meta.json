@@ -1,0 +1,21 @@
+{
+  "track": "track1a_beta_ppii",
+  "target_len": 90,
+  "tag_len": 14,
+  "ts1_fallback": false,
+  "fixed_catcher_res": [
+    22,
+    46,
+    69
+  ],
+  "triad_res": [
+    22,
+    46
+  ],
+  "expected_motif_aa": {
+    "22": "K",
+    "46": "E",
+    "69": "G"
+  },
+  "self_lock_ban_aa": "D"
+}

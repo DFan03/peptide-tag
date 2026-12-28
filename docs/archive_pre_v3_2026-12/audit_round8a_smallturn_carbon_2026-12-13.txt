@@ -1,0 +1,66 @@
+INDEPENDENT ADVERSARIAL FIRST-PRINCIPLES AUDIT - ROUND 8A
+REVIEWER: auditor-r8-turn (fresh-memory carbon-high adversarial referee)
+DATE: 2026-12-13
+PROPOSAL AUDITED: Asymmetric 14-18 aa "1-Strand Anchor (9-11 aa) + Short Polar Return-Hook (4-6 aa)" vs Locked Wave-4 Deep-Groove U-Hairpin (T1-T4, 16-18 aa)
+
+VERDICT: DECLINE
+
+1. GEOMETRIC CLOSURE ARITHMETIC (d_NC <= 9.0 A & HOST HALF-SPACE CLEARANCE)
+
+1A. Exact Backbone Vector Proof That "9-11 aa Beta-Strand + 4-6 aa Turn/Stub" Cannot Close to d_NC <= 9.0 A:
+- Canonical antiparallel beta-strand axial rise is a_beta = 3.32 A/res (virtual CA_i-CA_{i+1} covalent step = 3.80 A). An n1-residue anchor strand spans L_anchor = (n1 - 1) x 3.32 A from CA_1 to CA_{n1}:
+  n1 = 9  -> L_anchor = 26.56 A
+  n1 = 10 -> L_anchor = 29.88 A (33.2 A full N_1-to-C_10 backbone span)
+  n1 = 11 -> L_anchor = 33.20 A
+- The tightest unstrained 180-deg polypeptide reversal (2-residue Type I'/II' beta-turn at residues n1+1, n1+2) consumes 2 residues (3 virtual CA-CA bonds) solely to step laterally across the inter-strand van der Waals / H-bond spacing dy = 4.80 A (dy = 5.5-6.5 A for non-H-bonded polar/PPII turns) with zero backward axial travel (dz_turn ~ 0.0 A; CA_{n1+3} lands opposite CA_{n1} at z = L_anchor, y = 4.80 A).
+- For an m_tail = (N - n1)-residue turn+return segment (m_tail = 2 turn + n2 return residues, where L_return = (n2 - 1) x 3.32 A and unpaired axial overhang dz = |n1 - n2| x 3.32 A), exact terminal distance d_NC = sqrt(dz^2 + dy^2) is:
+  (i)  10-aa anchor + 4-aa tail (2 turn + 2 stub, N=14): L_return = 3.32 A, dz = 26.56 A -> d_NC = sqrt(26.56^2 + 4.80^2) = 26.99 A. Even the unphysical zero-volume ghost-chain covalent triangle-inequality lower bound (4 virtual CA bonds x 3.80 A = 15.20 A max return chord, 0-radius turn) forces d_NC >= 29.88 - 15.20 = 14.68 A (mathematically impossible in R^3 under any dihedral angles).
+  (ii) 10-aa anchor + 6-aa tail (2 turn + 4 stub, N=16): L_return = 9.96 A, dz = 19.92 A -> d_NC = sqrt(19.92^2 + 4.80^2) = 20.49 A (17.28 A for 9+6; 23.73 A for 11+6; even a maximally stretched 3.63 A/res non-beta return after a 2-step steric reversal yields d_NC >= 16.1 A).
+- Therefore the literal "9-11 aa extended strand + 4-6 aa turn/stub" proposal misses d_NC <= 9.0 A by +8 to +18 A and rips open HaloTag7SS D139-E140 (native d_CA = 3.8 A), sfGFP Loop A (4.2-5.5 A), and IgG1 tight loops identically to linear SpyTag003.
+
+1B. Exact Maximum Asymmetric Ratio Satisfying d_NC <= 9.0 A & Why Internal Loops Force 1.0 : 1.0 Bound Symmetry:
+- Solving sqrt(dz^2 + 4.80^2) <= 9.0 A yields dz_max = 7.61 A -> |n1 - n2|_max = floor(7.61 / 3.32) = 2 residues (or <= 2 residues at dy = 6.0 A, dz_max = 6.71 A):
+  N = 18 aa: max 9 + 2 + 7 (L_anchor : L_return = 26.56 : 19.92 = 1.33 : 1; n1 : n2 = 9 : 7 = 1.29 : 1; d_NC = 8.19 A)
+  N = 16 aa: max 8 + 2 + 6 (L_anchor : L_return = 23.24 : 16.60 = 1.40 : 1; n1 : n2 = 8 : 6 = 1.33 : 1; d_NC = 8.19 A)
+  N = 14 aa: max 7 + 2 + 5 (L_anchor : L_return = 19.92 : 13.28 = 1.50 : 1; n1 : n2 = 7 : 5 = 1.40 : 1; d_NC = 8.19 A)
+- Crucial Host Exclusion Half-Space proof: Even a 2-residue (6.64 A) overhang on Arm 1 is unusable for Catcher binding in internal loops. Because the host protein C-flank attaches at CA_N (z = 6.64 A), the Host Exclusion Plane sits at z = 6.64 A. Any Catcher wall reaching z = 0..6.64 A to bind overhanging residues 1-2 protrudes 6.64 A past CA_N straight into the host protein volume (violating the -1.5 A half-space gate by >5 A and clashing with sfGFP/HaloTag7SS), while dz = 6.64 A axial shear unwinds HaloTag7SS's 3.8 A alpha-helix (+3 to +5 kcal/mol strain). Leaving residues 1-2 outside the Catcher simply makes them an unbound 2-aa stem linker, reducing the actual Catcher-bound core strictly to 1.0 : 1.0 equal-length arms (dz <= 1.5 A, d_NC = 4.6-5.5 A).
+
+2. BINDING-ENERGY & LOOP-COMPETITION PHYSICS (tag_bsa_2sided >= 1550 A^2)
+
+2A. Why 4MLI's 1-Strand BSA (~1,850-2,000 A^2 2-Sided) Disappears Under d_NC <= 9.0 A Unless Both Arms Pack:
+- In 4MLI, SpyTag's 10-aa core strand achieves tag_bsa_2sided = 1,850-2,000 A^2 (925-1,000 A^2 1-sided) only because it spans ~30 A linearly without folding back onto itself.
+- Once d_NC <= 9.0 A forces a 16-18 aa tag into an equal-arm U-turn (7+2+7 or 8+2+8), its ~2,320-2,600 A^2 unfolded SASA loses 450-650 A^2 to intra-hairpin cross-strand contact and 150-250 A^2 at the basal host-clearance stems, leaving 1,450-1,850 A^2 of accessible SASA split across BOTH arms (~725-925 A^2 per arm).
+- If Arm 2 is a weakly bound polar stub (<= 150 A^2 2-sided contact), even aggressive 65% burial of Arm 1's remaining outer surface (~520 A^2 1-sided = 1,040 A^2 2-sided) yields total tag_bsa_2sided = 1,040-1,250 A^2. That lands squarely in the Wave-3 failure zone (1,146-1,278 A^2 2-sided, 0/140 Chimeric-MSA passes), where random 880-980 A^2 1-sided (1,760-1,960 A^2 2-sided) non-tag patches on 240-300 aa sfGFP and HaloTag7SS outcompete the Tag cleft.
+- Attempting to recover >= 1,550 A^2 on Arm 1 alone by wrapping >270 deg around both Face A and Face B of Arm 1 is physically blocked by Arm 2 sitting 4.8 A away across the turn (no Catcher wall can fit between Arm 1 and Arm 2 without splitting d_NC > 12-15 A) and creates a deep, apo-unstable / apo2x-dimerizing jaw (dSASA_hyd > 650 A^2) that retards bimolecular k_on.
+- Conversely, cradling Face A of BOTH equal-length arms + 1 outer beta-edge (Wave-4: ~500-600 A^2 1-sided on Arm 1+turn plus ~300-450 A^2 1-sided on Arm 2) achieves tag_bsa_2sided = 1,650-2,200 A^2 in an open, non-enveloping ~160-deg half-pipe groove.
+
+3. THERMODYNAMICS & KINETICS ON FREE N/C TERMINI VS INTERNAL LOOPS (TESTING ALL RESCUE ALTERNATIVES)
+
+3A. Primary-Data Refutation of the "700x DogTag Free-Terminus Unpinning Penalty" Premise:
+- Experimental kinetics in Keeble et al. 2022 directly falsify the assumption that DogTag's 760 M^-1 s^-1 terminal rate reflects a ~700x two-strand free-terminus folding penalty:
+  DogTag free N-terminus (MBP):     k2 = 760 +- 20 M^-1 s^-1
+  DogTag Gre2p internal Loop B:     k2 = 850 +- 12 M^-1 s^-1
+  DogTag sfGFP internal Loop A:     k2 = 1,000 +- 80 M^-1 s^-1
+  DogTag HaloTag7SS internal helix: ~760-1,000 M^-1 s^-1
+- Pre-pinning DogTag's ends inside rigid protein loops accelerates reaction by only 1.12x to 1.32x (ddG_pinning = -0.07 to -0.16 kcal/mol), leaving 550x of the 720x gap vs SpyTag003 (5.5e5 M^-1 s^-1) unchanged. Furthermore, 1-strand linear SnoopTag (12 aa, zero hairpin) on the same RrgA D4 Lys-Asn scaffold reacts SLOWER than DogTag (< 760 M^-1 s^-1, requiring 1.5 M TMAO).
+- True decomposition of DogCatcher's ~720x (~3.9 kcal/mol) gap vs Spy003: (i) Lys-Asn inverse-protonation + carboxamide electrophilicity penalty (+5.4 kcal/mol zwitterion->neutral pre-equilibrium in Hu 2011; ~20-50x), (ii) incomplete apo DogCatcher receptor pre-organization after excising a 2-strand 23-aa segment from RrgA (~10-25x), and (iii) unoptimized local turn/docking (~3-10x; cf. 10x jump from R2Tag 3 M^-1 s^-1 to DogTag 30 M^-1 s^-1 via G842T/N847D/D848G). Wave-4 ALREADY eliminates (i) via Lys-Asp chemistry, (ii) via a pre-organized 2-3 helix-buttressed alpha/beta cradle (apo_vs_holo RMSD <= 1.5 A), and (iii) via zero-liability Type I'/II' beta-turns.
+
+3B. Audit of Rescue Alternative 1 - Secondary-Structure Rise Asymmetry (8-9 aa Alpha-Helix [1.50 A/res] + 2-3 aa Turn + 4-5 aa Beta-Strand [3.32 A/res]):
+- Geometry check: An 8-9 aa alpha-helix travels (n_alpha - 1) x 1.50 = 10.50-12.00 A axially, while a 4-5 aa return beta-strand travels (n_beta - 1) x 3.32 = 9.96-13.28 A across helix-to-strand lateral offset dy_ab ~ 7.5-8.5 A (inner-phased CA_1-to-CA_N dy_NC ~ 6.5-7.8 A), satisfying d_NC = 6.8-7.8 A <= 9.0 A at a 2.0-2.2 : 1 residue ratio (and 1.0 : 1.0 axial length).
+- Why it LOSES decisively to Wave-4 on thermodynamics, BSA, and catalysis:
+  (i)  BSA deficit (< 1,550 A^2): Because the entire motif is a compact 11.5-13.0 A tall stub (~2,150 A^2 unfolded SASA minus 550-700 A^2 intra-helical/helix-strand self-burial and ~200 A^2 host junction = 1,250-1,400 A^2 total accessible Tag SASA), any non-enveloping Catcher that respects the Host Exclusion Half-Space Gate achieves only tag_bsa_2sided ~ 1,050-1,350 A^2 (failing the >= 1,550 A^2 decoy-competition floor).
+  (ii) Higher free-terminus entropy penalty & low H-bonding: An 8-9 aa polar non-sticky alpha-helix (GRAVY <= -0.20, 0 Trp/Phe patch) is < 1-3% helical in free water due to the Zimm-Bragg helix nucleation barrier (-RT ln sigma ~ +3.4 kcal/mol; net dG_fold ~ +2.1 to +3.2 kcal/mol) while sequestering its own mainchain NH/C=O groups intra-helically, yielding only 2-3 intermolecular Catcher backbone H-bonds (failing Wave-4's bb_hbs >= 6 gate and reproducing Wave-3 bb06).
+  (iii) Catalytic-graft collapse: An 8-9 aa amphipathic helix presents only 2-3 inward hydrophobic knobs (i, i+3/4, i+7); replacing one with catalytic Asp/Lys destroys 33-50% of the helix hydrophobic anchor and lacks rigid beta-sheet backing against sp2 -> sp3 tetrahedral intermediate contraction.
+
+3C. Audit of Rescue Alternative 2 - Geometrically Equal (7+2+7 / 8+2+8) U-Loop With Energetically Asymmetric "75-80% Anchor Strand-1 + Weakly Bound Polar Return Strand-2":
+- Fails against Wave-4 on three hard physical constraints:
+  (i)  Face-A slot exhaustion vs amyloid stickiness: A 7-8 aa beta-strand has only 3-4 inward Face-A sidechain positions; 1 is occupied by catalytic Asp/Lys, leaving at most 2-3 Face-A hydrophobic slots on Strand-1 (-4.5 to -6.5 kcal/mol, far short of compensating +3.5 to +6.0 kcal/mol triad desolvation/pKa shift + peptide entropy if Strand-2 contributes ~0 hydrophobic burial). Concentrating 5-6 hydrophobics onto Strand-1 forces hydrophobics onto solvent-exposed Face B, causing Tag self-dimerization/amyloid sticking.
+  (ii) Active-site water flooding (rASA_holo > 0.12): Strand-2 sits 4.8 A directly beside Strand-1's catalytic residue. Making Strand-2 polar/weakly bound places hydrated polar sidechains and dynamic boundary waters next to Lys-Asp-Glu, clamping Asp-COO- (pKa ~3.9) and Glu-COO- (pKa ~4.3) and killing neutral-4H catalysis. Wave-4's 2-3 inward Face-A hydrophobics on Strand-2 serve as the mandatory Tag-borne hydrophobic water-sealing lid (rASA_holo <= 0.05) without exposing sticky aromatics on the apo Catcher rim (avoiding split-DIPS's 76% Catcher aggregation).
+  (iii) Internal-loop splaying & loss of BSA: Host loop tension pulls directly on Tag-C (Strand-2); a weakly bound polar Strand-2 peels away (the exact split dnIPB-1 0%-yield splaying failure), dropping BSA below 1,300 A^2. (Alternative beta-PPII or beta-arch return arms break 5-6 intra-Tag H-bonds, widen d_NC to 7.5-10 A, or add a 5-35% slow cis-Pro isomerization trap.)
+
+3D. Why Locked Wave-4 Already Solves Free-Terminus Kinetics via Sequential Induced-Fit Zippering:
+- Wave-4 ALREADY embeds the only physically productive asymmetry: 1-edge backbone H-bond + catalytic asymmetry (Strand-1 outer edge forms 6-9 intermolecular beta-sheet H-bonds with the exposed Catcher beta-edge and carries the catalytic residue) paired with symmetric 2-strand Face-A amphipathic hydrophobic burial (5-6 Val/Ile/Tyr split across Face A of Strand-1 and Strand-2, 100% hydrophilic Face B, GRAVY -0.51 to -0.26, d_NC = 4.6-5.3 A, tag_bsa_2sided = 1,600-2,200 A^2).
+- On free N/C termini, Wave-4 does NOT require concerted 2-strand pre-folding in bulk water: Strand-1 nucleates directly onto the Catcher's rigid exposed beta-edge at bimolecular encounter (matching Sahtoe 2022 edge-strand k_on ~ 10^6 M^-1 s^-1 and SpyTag003 dock-and-zip), after which the Type I'/II' turn closes unimolecularly on the 0.1-1 us timescale (C_eff ~ 20-50 mM, k_zip >> k_off,1) to snap Strand-2's hydrophobic lid over the catalytic triad. Wave-4 Patch #7/#8 sidechain pocket differentiation and explicit d(NZ,CG) <= 4.5 A pose gates already prevent 180-deg pseudo-C2 non-catalytic docking.
+
+4. BOTTOM-LINE ACTIONABLE DECISION
+- VERDICT: DECLINE. Reject the asymmetric "9-11 aa strand + 4-6 aa return-hook" proposal and its alpha-turn-beta / polar-return-arm variants. Proceed without diversion on the converged Round 7C Wave-4 Deep-Groove U-Hairpin specification.

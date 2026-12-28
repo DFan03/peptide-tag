@@ -1,0 +1,93 @@
+{
+  "bb08_res3": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/r1_final_sprints/sprint1/stage1a_af3/preds/res3_D41S_K43E_0cys__T2_WT__holo/res3_D41S_K43E_0cys__T2_WT__holo_model.cif",
+    "cseq": "DEKLEEILEKLENAETIEEYYEAFQELAKYLLEEFPDKVKSAEVTKDDENSVSLSIEVSQEIADKYKEYMEENFETTKQGNTVSAEESKEQFIEKIKKFVEILKES",
+    "tseq": "RVSYRVSEGTYSDQVQ",
+    "c_len": 106,
+    "t_len": 16
+  },
+  "bb08_az21": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/r1_final_sprints/sprint1/stage1a_af3/preds/az21_dc3_E78Q_0cys__T2_WT__holo/az21_dc3_E78Q_0cys__T2_WT__holo_model.cif",
+    "cseq": "DQKLQKILQKLENAQTIEQYYKAFQQLAKYLLKQFPDKVKDAKVTKDDENSVSLSIEVSQEIADKYKEYMEENFEIKQQGDTVSAEESKEQFIEKIKKFVEILKQS",
+    "tseq": "RVSYRVSEGTYSDQVQ",
+    "c_len": 106,
+    "t_len": 16
+  },
+  "w7_L98": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/r1_final_sprints/sprint3/track3b_wave7/pre_af3_funnel/af3_out/w7_s3_3b2_w7_spy003triad_polyala14_L98_310x__s3_3b2_w7_spy003triad_polyala14_L98_310x_1_s4__holo/w7_s3_3b2_w7_spy003triad_polyala14_L98_310x__s3_3b2_w7_spy003triad_polyala14_L98_310x_1_s4__holo_model.cif",
+    "cseq": "IKYEELPEGIPDSGILEFENKEEAYEFLKKHGLEILDELELDGVTYIKAANLEGLDEKEKELYYEAAKYWFKLIKEGKSPEKAHEEELKYLEKLFKEL",
+    "tseq": "MKVIVSIDRKVVEL",
+    "c_len": 98,
+    "t_len": 14
+  },
+  "w8_L104": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/r1_final_sprints/sprint3/track3b_wave8/pre_af3_funnel/af3_out/w8_s3_3b2_w8_spy003triad_polyala14_L104_310x__s3_3b2_w8_spy003triad_polyala14_L104_310x_48_s5__holo/w8_s3_3b2_w8_spy003triad_polyala14_L104_310x__s3_3b2_w8_spy003triad_polyala14_L104_310x_48_s5__holo_model.cif",
+    "cseq": "MTYKITLKIYDENGNLIDEKELSASSLEELLELEFEYLKPYLESMKPGEIFVKVINYDDSEINKKYLELVKEKLPEYLKSLGFELLSEEENKEKGEYTMTYKKL",
+    "tseq": "MKKITAIDSVIKEA",
+    "c_len": 104,
+    "t_len": 14
+  },
+  "w8_L104_Y66F": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/runs/w8_rescue_af3_2026-12-17/af3_preds/w8_L104_48_s5_Y66F__holo/w8_L104_48_s5_Y66F__holo_model.cif",
+    "cseq": "MTYKITLKIYDENGNLIDEKELSASSLEELLELEFEYLKPYLESMKPGEIFVKVINYDDSEINKKFLELVKEKLPEYLKSLGFELLSEEENKEKGEYTMTYKKL",
+    "tseq": "MKKITAIDSVIKEA",
+    "c_len": 104,
+    "t_len": 14
+  },
+  "A0A9X2H4H0_402": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/runs/exh_miner_af3_2026-12-16/af3_preds/A0A9X2H4H0_402__holo_paired/A0A9X2H4H0_402__holo_paired_model.cif",
+    "cseq": "FSVAKELSGVDAADLADGTAFQVRYVALEPGGTVATGVLALNPDGTPASPADDFPFGTRVTLVEIAPSDDVLPPELAWTDVTWSGDTTFVIDAT",
+    "tseq": "HPSFSLTVTDTAET",
+    "c_len": 94,
+    "t_len": 14
+  },
+  "E6MHV8_500": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/runs/exh_miner_batch2_af3_2026-12-17/af3_preds/E6MHV8_500__holo_paired/E6MHV8_500__holo_paired_model.cif",
+    "cseq": "ITVEKKWEGDSESNRPANIRFRLYRIKNGDTEHKEPYRDAQGNTIFTLNAGNWRKTFEGLIAKSGTDSYTYEVEEISVPNGYVVSYSESTG",
+    "tseq": "QSGTTLTIKNEMKT",
+    "c_len": 91,
+    "t_len": 14
+  },
+  "ctl_spy003": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/xval_tier1/af3_preds/af3_holo_spy003/af3_holo_spy003_model.cif",
+    "cseq": "GAMVTTLSGLSGEQGPSGDMTTEEDSATHIKFSKRDEDGRELAGATMELRDSSGKTISTWISDGHVKDFYLYPGKYTFVETAAPDGYEVATPIEFTVNEDGQVTVDGEATEGDAHT",
+    "tseq": "RGVPHIVMVDAYKRYK",
+    "c_len": 116,
+    "t_len": 16
+  },
+  "ctl_spy001_e77d": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/xval_tier1/af3_preds/af3_holo_spy001_e77d/af3_holo_spy001_e77d_model.cif",
+    "cseq": "GAMVDTLSGLSSEQGQSGDMTIEEDSATHIKFSKRDEDGKELAGATMELRDSSGKTISTWISDGQVKDFYLYPGKYTFVDTAAPDGYEVATAITFTVNEQGQVTVNGKATKGDAHI",
+    "tseq": "AHIVMVDAYKPTK",
+    "c_len": 116,
+    "t_len": 13
+  },
+  "ctl_dog": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/xval_tier1/af3_preds/af3_holo_dog/af3_holo_dog_model.cif",
+    "cseq": "GAMKLGEIEFIKVDKTDKKPLRGAVFSLQKQHPDYPDIYGAIDQNGTYQDVRTGEDGKLTFTNLSDGKYRLIENSEPPGYKPVQNKPIVSFRIVDGEVRDVTSIVPQ",
+    "tseq": "DIPATYEFTDGKHYITNEPIPPK",
+    "c_len": 107,
+    "t_len": 23
+  },
+  "ctl_snoop": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/xval_tier1/af3_preds/af3_holo_snoop/af3_holo_snoop_model.cif",
+    "cseq": "MKPLRGAVFSLQKQHPDYPDIYGAIDQNGTYQNVRTGEDGKLTFKNLSDGKYRLFENSEPAGYKPVQNKPIVAFQIVNGEVRDVTSIVPQDIPATYEFTNGKHYITNEPIPPK",
+    "tseq": "KLGDIEFIKVNK",
+    "c_len": 113,
+    "t_len": 12
+  },
+  "ctl_sdy_dang_short": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/xval_tier1/af3_preds/af3_holo_sdy_dC6/af3_holo_sdy_dC6_model.cif",
+    "cseq": "GLSGETGQSGNTTIEEDSTTHVKFSKRDANGKELAGAMIELRNLSGQTIQSWISDGTVKVFYLMPGTYQFVETAAPEGYELAAPITFTIDEKGQIWVDS",
+    "tseq": "DPIVMIDNDKPIT",
+    "c_len": 99,
+    "t_len": 13
+  },
+  "ctl_dnipb2_split": {
+    "af3_holo_cif": "<DATA_ROOT>/peptide_tag/xval_tier1/af3_preds/af3_holo_dnipb2/af3_holo_dnipb2_model.cif",
+    "cseq": "SAGMSPVEAAKAEAIAAGKGKLLREEWSEEKTTGEDGLLEIDLETGKKATFQKVDAETGKPLAGAVFRLYRFLFEENGEFVAERYVLVEVRSPEGYEPVVNTPIARITVTKDPETGKVTYEVEAVKNG",
+    "tseq": "ASASLDEQPPSLDKTRKIYNKKAVKLP",
+    "c_len": 128,
+    "t_len": 27
+  }
+}

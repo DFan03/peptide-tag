@@ -1,0 +1,41 @@
+ROUND 7F FINAL CONVERGENCE AUDIT: QM/MM GATE & UNIVERSAL EXIT / S49C SINGLE-CYS SPEC v2.1
+DATE: 2026-12-13
+AUDITOR: Auditor (gemini-4-carbon-high, fresh-memory swarm worker auditor-r7f-qmmm)
+FILES AUDITED:
+1. docs/audit_round7e_qmmm_exit_convergence_2026-12-13.txt
+2. docs/rebuttal_round7e_v2.1_2026-12-13.txt
+3. docs/spec_qmmm_gate_and_universal_exit_v2.1_2026-12-13.md
+INDEPENDENT NUMERICAL REPRODUCTION EXECUTED ON WORK:
+- scripts/r2_calibration/run_xtb_ti_scan_r2.py line-by-line cross-check + all 18 QM/MM input PDBs/summaries in <DATA_ROOT>/peptide_tag/r2_xtb/ti_{spy003_4h,4mli_4h,dog_5h}_rep1/snap1..6/
+- Full independent Python reproduction of Part 2 Modules 1 & 2 across reference/structures/{4MLI,2B3P,5UY1,1HZH}.pdb and all 6 AF3 holo/apo directories (Spy003, Dog, bb06_panel_des_A74A__s06, bb06_rim_01_A74S__s02, t5_r3_A0A0G3GTT5, t5_r8_A0A016QLI0_478)
+
+1. PATCH-BY-PATCH VERIFICATION OF ALL 5 ROUND 7E BLOCKING ITEMS
+
+- PATCH 1 (R7E.1 - xtb 6.5.1 single global force constant= in $constrain): 100% RESOLVED.
+  Spec v2.1 Sec 1.3 Fix 3 (L78-80) and Dry Test #1 (L107) delete all water distance/force-constant lines from $constrain and omit non-bridging exit-cone QM water O (min(d(W_O,XD2),d(W_O,OEn)) <= 4.5 A AND d(W_O,OD1) > 4.0 A AND min(d(W_O,Glu_OE1),d(W_O,Glu_OE2)) > 4.0 A) from frozen_1based ($fix). Preserves reaction-scan force constant=0.50 and 1-based $scan indices untouched while unfreezing Spy003 snap6 (3:A58F) and 4MLI snap4 (3:1187).
+
+- PATCH 2 (R7E.2 - Conditional pre-c0 HE2 re-placement + guarded Case B + 5 key_geoms scope): 100% RESOLVED.
+  Direct check of all 18 MD input PDBs on work confirms conditional pre-c0 HE2 check (missing HE2 OR d(O_other,HE2) > 2.65 A OR min(d(NZ,HE2),d(XD2,HE2)) > 2.80 A) touches 0/12 Spy003/4MLI seeds (d_syn=2.14-2.39 A, d_reach=2.00-2.38 A), preserving 4MLI snap2 syn OEf HE2 so Case B (d(O_other,OD1)=4.41 > 3.80 A AND d(O_donor,OD1)=3.04 <= 3.80 A) fires deterministically on 4MLI snap2, while firing on 6/6 Dog seeds (d_syn=2.95-3.03 A, d_reach=3.77-3.96 A). Fix 5 & Fix 6(vi) explicitly scope min_key5(uHv,ANY_MM) >= 1.40 A and min_key5(uH,MM[q<-0.10]) >= 1.30 A to the 5 exported key_geoms (mc, ts1, ti, ts2, prod), passing clean 4MLI snap4 (1.563 A).
+
+- PATCH 3 (R7E.3 - Explicit triad manifest supporting GLU/ASP & chain polarity + d(Acid_O,Lys.NZ) <= 4.60 A + unrounded ranking_scores.csv): 100% RESOLVED.
+  Independently verified on work across all 6 AF3 holo directories: <job>_ranking_scores.csv exists in 6/6 dirs; d(Lys.NZ,Asx.CG) <= 4.50 A, d(Acid_O,Lys.NZ) <= 4.60 A, d(Acid_O,Asx_O/N) <= 4.20 A passes 10/10 Dog samples (winner seed-202_sample-4, rs=0.9712, d=2.83/4.47/2.85 A), 6/10 Spy003 (seed-202_sample-0, rs=0.9462, d=2.60/3.59/2.48 A), unique 1/5 bb06_panel (seed-101_sample-1, rs=0.6199, d=3.19/3.28/3.58 A), unique 1/5 bb06_rim (seed-101_sample-2, rs=0.6277, d=3.07/3.37/3.86 A), 10/10 t5_r3 (seed-202_sample-0, rs=0.8596, d=2.60/2.64/2.61 A), and 10/10 t5_r8 (ASP 29 + B:5 Lys, seed-202_sample-4, rs=0.8698, d=2.83/2.43/2.39 A).
+
+- PATCH 4 (R7E.4 - Full Catcher+Tag n_cargo_holo + L=14.0 A (GGS)4 tier + t5_r3/t5_r8 Dry Tests #5-6): 100% RESOLVED.
+  Full 7-site x 4-linker (7.0, 9.5, 12.0, 14.0 A) reproduction with n_cargo_holo = Catcher + Tag matches every single open-azimuth integer and stem metric in Table 2.4 and Sec 2.5 Dry Tests #1-6 with zero discrepancy:
+  * 4MLI: TERMINAL_3OF3_ONLY, N_term L=7.0 [12,12,0,0,12,0,0]; stem (33.72, 15.71, -0.72, +0.84, -8.44).
+  * Spy003: TERMINAL_3OF3_ONLY, N_term L=7.0 [12,12,0,0,12,0,0]; stem (42.96, 22.37, -0.48, -0.72, -13.07).
+  * Dog: UNIVERSAL_7OF7_PASS, N_term L=7.0 [12,12,12,12,12,8,10]; stem (17.71, 8.10, +0.96, +0.74, +2.97).
+  * bb06_panel: RIGID_GEOM_ONLY_STEM_FAIL, N_term L=7.0 [12,12,12,12,12,7,6]; stem (12.44, 6.82, +0.71, +0.93, +3.50).
+  * bb06_rim: RIGID_GEOM_ONLY_STEM_FAIL, N_term L=7.0 [12,12,11,12,12,4,8]; stem (9.86, 5.48, +0.90, +0.36, +1.37).
+  * t5_r3 (s202_0): TERMINAL_3OF3_ONLY, C_term fails L=9.5 (term [12,4,1]) and passes L=12.0 [12,8,0,0,5,0,0]; N_term L=12.0 fails sfGFP_N [0,11,0,0,7,0,0].
+  * t5_r8 (s202_4): At L=12.0 BOTH fail (C_term [9,5,0,0,1,0,0], IgG_HC_C=1/12; N_term [0,9,0,0,5,0,0], sfGFP_N=0/12); at L=14.0 TERMINAL_3OF3_GGS4, C_term passes [9,8,0,0,5,0,0] while N_term fails sfGFP_N=2/12 [2,9,0,0,5,0,0].
+
+- PATCH 5 (R7E.5 - Standalone completeness: n_host, HETATM hygiene, top-level apo CIF, apo/holo split, >=3/12 dye-host clearance): 100% RESOLVED.
+  Independently verified exact atom counts (2B3P protein+CRO=1804, 5UY1=2328, 1HZH H+K+L+M+A+B=10576 total / 221 glycan / 1108 CDR / 284 FcRn), top-level <job>_model.cif in 6/6 apo dirs, and exact Single-Cys dry-test results across all 7 benchmarks (4MLI: 4 pass = S49C/S50C/K52C GOLD_RK + E96C SILVER_NEUT [min_az=12]; Spy003: 1 unique pass = S52C GOLD_RK [min_az=12]; Dog: 1 unique pass = D95C GOLD_RK [min_az=8]; bb06_panel: 0; bb06_rim: 0; t5_r3: 0 [T27C apo rASA=0.448 < 0.45]; t5_r8: 3 pass = E60C/S50C GOLD_RK + Q49C SILVER_NEUT [min_az=5]).
+
+2. TWO NON-BLOCKING IMPLEMENTATION NOTES FOR CODER (PREVENT FIRST-RUN PITFALLS)
+
+- Note A (Part 2 Sec 2.3 Gate 3 L247 "NOT directly backbone H-bonded to a Catcher catalytic beta-strand"): Implement strictly via DSSP beta-bridge pairing (bridge[i, j_catE]) with DSSP 'E' assigned only to beta-ladders (>= 2 consecutive bridges, keeping isolated bridges 'B'), OR require true geometric H-bonds (angle(N-H..O) >= 120 deg, d(H..O) <= 2.5 A). Do NOT reject a coil ('C') residue on an unguarded monopole E_KS < -0.5 kcal/mol check to a strand tip: in af3_apo_spy003_model.cif, coil S52(N-H) has a perpendicular 100.9 deg turn contact (d_HO=2.665 A, E_KS=-0.796 kcal/mol, bridge=False) to strand-tip K75(O) (5 residues upstream of E80). Checking bridge[i, j_catE] reproduces all 7 benchmarks (including Spy003 unique 1/116 S52C pass in Dry Test #1).
+- Note B (Part 1 Sec 1.3 Fix 1/2 L72 & L109 on Dog): Re-placing outward-anti HE2 onto glu_o_donor (OEn) on 6/6 Dog seeds flips O_other to OEf, routing Dog snap1-2 to Case B (MONODENTATE_SEQ, d(OEf,OD1)=3.83-4.37 > 3.80 A) and Dog snap3-6 to clean Case A (BIDENTATE, d(OEf,OD1)=3.26-3.57 <= 3.80 A), with 0/6 hitting Case C. Assert qmmm_snap_valid (Case A or Case B) on Dog rather than hardcoding MONODENTATE_SEQ specifically on Dog snap3-6.
+
+FINAL VERDICT: AGREED

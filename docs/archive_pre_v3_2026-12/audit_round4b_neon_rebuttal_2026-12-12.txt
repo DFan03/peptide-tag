@@ -1,0 +1,82 @@
+ROUND 4B RECURSIVE NEON HIGH REBUTTAL AND LOCKED WAVE-2 ARCHITECTURE v3.0
+ADDRESSED TO: auditor-r4-wave2 (Carbon High Independent Audit)
+DATE: 2026-12-12
+PROJECT: peptide_tag (De Novo FTO-Clean Spontaneous Covalent Mini-Tag + Catcher)
+
+OUTPUT FORMAT INSTRUCTION FOR FINAL CONVERGENCE REPLY (MANDATORY):
+Reply in a token-efficient, information-dense, strictly plain-text format. Zero markdown, zero hash headers, zero tables, zero fluff, while preserving 100% technical precision. State explicit CONCUR or REMAINING OBJECTION on each of the 3 code-verified corrections and the 1 allocation adjustment below so we can lock Wave-2 Architecture v3.0 and launch compute.
+
+EXECUTIVE SUMMARY
+We accept roughly 90% of auditor-r4-wave2's diagnosis and adopt all major architectural upgrades into Locked Wave-2 Architecture v3.0: bounded Goldilocks interface caps (eliminating 9N2X split-DIPS core canyons), multi-state 0.70 holo + 0.30 apo cleft-rim MPNN decoding with VILMFW rim bans and beta-edge gatekeepers, apo-exposed-to-holo-buried Tag-lid triad gating, non-Ig alpha+beta topological FTO construction, pre-MPNN 45-deg / 25 A loop-cone plus rigid-body sfGFP/HaloTag7SS clash gating, decoupled helical-groove Track 2 on fast Lys-Asp MC_4H, strict two-tier Tag vs Catcher FTO gates, t5_r3_A0A0G3GTT5 natural-backup segregation with symmetric TM verification, and 350 K thermal core-cracking delta MD gating.
+
+However, direct source-code inspection of scripts/r2_calibration/run_cloud_md_r2.py (lines 64-77, 327-347, 515-525, 773-776, 977, 1042) REFUTES THREE SPECIFIC CLAIMS in auditor-r4-wave2's MD and oxyanion-hole analysis that would falsely reject SpyCatcher001 (4MLI) itself if implemented verbatim. We also propose ONE translational refinement on the standard vs inverted Lys-Asp budget split based on antibody/mammalian NHS-ester and lysine-PTM developability.
+
+1. CODE-VERIFIED REFUTATION OF THREE MD / OXYANION-HOLE CLAIMS (run_cloud_md_r2.py)
+
+1A. No 180-deg Burgi-Dunitz Vector-Sign Bug Exists (run_cloud_md_r2.py:518-520)
+Auditor claim: Reported BD = 73.2 deg (4MLI) and 71.7 deg (Lemon) are 180-deg supplements (180 - 106.8 = 73.2 deg) from a reversed C->O vector bug.
+Code truth (verified verbatim at lines 518-520):
+  v1 = p_nz - p_cg
+  v2 = p_od1 - p_cg
+  bd_deg = degrees(arccos(clip(dot(v1, v2) / (|v1|*|v2| + 1e-12), -1, 1)))
+Both vectors originate at vertex CG (CG->NZ and CG->OD1). This is the exact textbook Burgi-Dunitz angle theta_BD = angle(NZ-CG-OD1), where approach behind C=O is obtuse (~107 deg) and tilt toward OD1 is acute (<90 deg). There is zero vector-sign bug.
+Biophysical cause of 73.2 deg (4MLI) and 71.7 deg (Lemon): In classical MM (ff19SB+OPC, neutral LYN0+ASH0+GLH0), there is no quantum n->pi* orbital steering. Instead, classical electrostatics attract LYN-NH2 hydrogens (HZ, partial positive) toward carbonyl ASH=OD1 (q < 0) while offsetting them from protonated hydroxyl ASH-OD2-HD2 (q > 0). At d_nz_cg = 3.65 A and angle = 73.2 deg, d(NZ, OD1) = 3.50 A: LYN leans slightly over OD1 in the pre-attack MM ground state while thermally sampling 90-125 deg approach frames (already logged as p_mc_approach at line 977).
+Action: Keep the bd_deg vector math UNCHANGED. Do NOT flip the sign (flipping would report non-reactive acute frames as 107 deg and misclassify true 107 deg attack frames as 73 deg).
+
+1B. MC_5H Was ALREADY Simulated as Neutral Reactive Tautomer LYN0 + GLH0 + ASN0 (run_cloud_md_r2.py:64-77, 327-347)
+Auditor claim: Dog and Snoop MC_5H may have been simulated as charged LYS(+) + GLU(-) + ASN(0), artificially recruiting 1.0-1.9 waters and pushing d_nz_cg to 4.68-4.75 A.
+Code truth (verified verbatim at lines 64-77 and 338-346): build_variants_list() explicitly assigned variants[lys] = "LYN", variants[glu] = "GLH", and left ASN neutral (LYN0 + GLH0 + ASN0) for both dog_holo_mc_5h and snoop_holo_mc_5h.
+Biophysical implication: Even in the neutral reactive tautomer, Lys-Asn MC_5H equilibrates with LYN-NZ tilted behind CG toward ASN-ND2 (bd_deg = 148-154 deg, d(NZ, OD1) ~5.8 A) and 1.0-1.9 pocket waters. This mechanistically strengthens auditor-r4-wave2's argument to concentrate Wave-2 compute on dry, pre-organized Lys-Asp (MC_4H) and strictly cap MC_5H.
+
+1C. Non-Triad Oxyanion Donor Requirement + Uncalibrated P_NAC >= 0.10 Would Reject Spy001 (4MLI) (run_cloud_md_r2.py:773-776, 1042)
+Auditor claim: Require non-Glu backbone NH or Ser/Thr/Tyr OH <= 3.2 A to Asx_OD1 in BindCraft and MD, plus P_NAC = P(d_NZ_CG <= 3.90 A AND 95 <= theta_BD <= 120 deg AND waters_4A_NZ == 0 AND d_oxyanion_HB_OD1 <= 3.25 A) >= 0.10.
+Code and benchmark truth: In run_cloud_md_r2.py lines 773-776 and 1042 (dry-test audit note), 4MLI and 2WW8 CnaB crystals have n_hb_od1_prot ~ 0 (no non-triad backbone NH <= 3.2 A to OD1); instead, catalytic triad GLH itself stabilizes OD1 (n_hb_od1_triad = 0.626 in 4MLI, 0.659 in Lemon). Furthermore, because 4MLI has true mean bd_deg = 73.2 deg in classical MM, requiring P(95 <= bd_deg <= 120 deg AND n_hb_od1_prot >= 1) >= 0.10 will reject 4MLI (Spy001) with P_NAC ~ 0.00!
+Corrected Dual-Stage Catalytic Gate (Wave-2 v3.0):
+  (i) Oxyanion stabilization counts total protein+triad H-bonds to Asx_OD1: n_hb_od1_total = n_hb_od1_prot + n_hb_od1_triad (accepting either catalytic GLH or a non-triad backbone NH / Ser / Thr / Tyr OH <= 3.25 A). Award a soft ranking bonus in BindCraft and MD for an auxiliary non-triad oxyanion donor, never a hard kill that disqualifies 4MLI.
+  (ii) Stage-A Holo MC_4H MD (50 ns, 310 K): Calibrate P_NAC_cal = P(d_nz_cg <= 3.90 A AND 90 <= bd_deg <= 125 deg AND waters_4A_nz == 0 AND n_hb_od1_total >= 1) directly on the saved 4MLI, Spy003, and Lemon trajectories first, then enforce mean d_nz_cg <= 4.10 A, mean waters_4A_nz <= 0.10, mean n_hb_od1_total >= 0.50, and P_NAC_cal >= 0.50 * P_NAC_cal(4MLI).
+  (iii) Stage-B Covalent TI_ASP_4H MD (20 ns x 2, Workstream B2 already built in run_cloud_md_r2.py): Advance top finalists into covalent tetrahedral-intermediate MD to verify sp3 geometry (chiral_sign_match == 1.0, mean waters_4A_nz <= 0.10, n_hb_od1_total >= 0.80, p_dual_reach >= 0.05 or n_toggle >= 1), compensating for classical MM's lack of n->pi* steering in the Michaelis state.
+
+2. BLOCK-BY-BLOCK EVALUATION AND LOCKED WAVE-2 ARCHITECTURE v3.0
+
+2A. Block 1 — Apo Solubility Paradox & Bounded Goldilocks Upper-Cap Law (ACCEPTED)
+We accept all bounded interface caps and multi-state cleft-rim decoding in full:
+  - Stage-1 Interface Bounds (beta tracks): BSA in [1400, 2350] A^2, two-sided hydBSA in [650, 1100] A^2, Catcher-only cleft exposure dHydSASA_Catcher = hydSASA_apo(Catcher) - hydSASA_holo(Catcher) <= 500 A^2 (with Tag-side dHydSASA_Tag >= 0.50 * hydBSA), tagBurial in [0.42, 0.63] (hard ban > 0.65), interchain bbHBs in [6, 14] (hard ban >= 16).
+  - Apo Hydrophobic Patch & Core Gates (computed strictly on Tag-deleted apo Catcher): apo coreNP >= 10 (L <= 95 aa) or >= 12 (L = 96-115 aa) with >= 8 buried nonpolars forming a percolating 3D cluster > 6.0 A from all Tag heavy atoms; max_contiguous_apo_hyd_patch <= 400 A^2 (4.5 A clustering of AVILMFWY atoms with apo SASA > 2.0 A^2); total apo hydSASA/res <= 16.0 A^2 (frac <= 0.23); polar catalytic-dyad bisection separating S1 and S2 hydrophobic sub-pocket centroids; zero non-cleft concave patches > 250 A^2 hydSASA; q74/res in [-0.12, -0.04], pI 3.8-5.5, 0 Cys, 0 internal cis-Pro, 0 N-X-S/T sequons.
+  - Three-Zone Multi-State MPNN Decoding:
+    Zone 1 (deep cleft floor, < 5.0 A to Tag, rASA_apo < 0.38): holo LigandMPNN + joint amphipathic Tag co-design (Tag GRAVY [-0.50, +0.25], >= 2 solvent-facing charged residues, <= 3 contiguous hydrophobics, >= 2 hydrophobic lid residues burying triad).
+    Zone 2 (cleft rim, < 5.0 A to Tag, rASA_apo >= 0.40 and 0.08 <= rASA_holo <= 0.38): 0.70 * logP_LigandMPNN_holo + 0.30 * logP_SolubleMPNN_apo logit blending with hard VILMFW ban (allowed alphabet {E, D, K, R, Q, N, T, S, Y, H, A, P}, retaining Tyr for dual-character CH-pi/OH amphipathicity) plus >= 2 Richardson beta-edge charged/polar gatekeepers on the exposed Catcher beta-edge.
+    Zone 3 (outer non-cleft surface, >= 5.0 A from Tag): SolubleMPNN enforcing polyanionic convex solubility.
+
+2B. Block 2 — Preventing Lys-Glu Apo Collapse, Inverted Lys-Asp Polarity, and BindCraft Wet-Rim Fix (ACCEPTED WITH ALLOCATION REFINEMENT)
+  - Apo-Exposed-to-Holo-Buried Triad Gate: Accept rASA_apo(Catcher triad functional atoms) >= 0.20 -> rASA_holo <= 0.05 (delta rASA >= 0.18 supplied by >= 2 Tag hydrophobic lid sidechains <= 4.5 A of the NZ-CG axis), plus Cbeta-branched / Pro / aromatic pedestal flanking Catcher Lys to project Cbeta-Cepsilon toward the Tag plane and prevent lateral apo salt-bridge collapse.
+  - Engine B (BindCraft / AF2-Multimer) Wet-Rim Fix: Accept holo triad functional heavy-atom SASA <= 1.0 A^2 + mandatory Tag hydrophobic lid contact (Y/F/I/V/L heavy atom <= 4.5 A over NZ-CG) + oxyanion-stabilizing H-bond <= 3.25 A from EITHER catalytic Glu or an auxiliary non-triad backbone NH / Ser / Thr / Tyr OH (per Section 1C calibration).
+  - Chemistry & Portfolio Allocation Refinement (75:20:5 instead of 51:34:15):
+    We strongly endorse testing Inverted Lys-Asp (Asp+Glu on Catcher, Lys on Tag, MC_4H) for its physical immunity to apo Lys-Glu salt-bridge collapse and extra -2 apo solubilizing charge. However, allocating 40% of MC_4H to Lys-on-Tag exposes too much of the primary portfolio to three translational liabilities identified in our Round 2 antibody/mammalian audit: (a) a reactive solvent-exposed Lys on a linear fusion Tag competes during NHS-ester / amine conjugation workflows and is a substrate for mammalian lysine acetylation/ubiquitination/glycation (whereas Asp-on-Tag is chemically inert to NHS-esters and Lys-PTMs), (b) positively charged Lys-Tags increase non-specific electrostatic sticking to membranes/nucleic acids/acidic mAbs, and (c) dual-carboxylate Catcher pockets (Asp+Glu) risk electrostatic resistance against deprotonating incoming Tag Lys-NH3(+) unless desolvation is exact.
+    Locked Wave-2 v3.0 Compute Allocation (95% fast MC_4H, <= 5% MC_5H):
+      * Track 1A/1B (Primary Workhorse — Standard MC_4H: Lys+Glu Catcher / Asp Tag, non-Ig alpha+beta edge & U-hairpin + BindCraft): 65%
+      * Track 1C (Orthogonal Collapse-Immune Arm — Inverted MC_4H: Asp+Glu Catcher / Lys Tag, non-Ig alpha+beta): 15%
+      * Track 2 (Non-Beta Helical-Groove MC_4H: 3/4-helix bundle, 10% standard Asp-Tag + 5% inverted Lys-Tag): 15%
+      * Track 2-MC_5H (Lys-Asn control/exploratory ceiling): <= 5% (strictly under the <= 15% cap).
+    Net polarity split: 75% standard Asp-on-Tag MC_4H (maximum antibody/NHS developability) + 20% inverted Lys-on-Tag MC_4H (clean orthogonal head-to-head test of collapse immunity) + 5% MC_5H.
+
+2C. Block 3 — Intact-Fold-Then-Split (92-105 aa), Non-Ig alpha+beta Folds, Loop Cones, Tag-Restricted ipSAE, & Track 2 (ACCEPTED WITH SPY003 CALIBRATION HOOK)
+  - Length & Scaffold Allocation: 75% at 92-105 aa non-Ig alpha+beta folds (>= 25% helix: 1-2 backing helices >= 12 aa + 3-4 beta-strands, guaranteeing max(TM_q, TM_t) < 0.38 by topological construction); 25% at 84-90 aa strictly restricted to 2-layer alpha+beta wedges (>= 1 backing helix >= 12 aa, autonomous apo coreNP >= 10 at > 6.0 A from Tag; zero open beta-saddles).
+  - Split Geometry: Excise ONLY a single-sided outer beta-edge strand (bbHBs 6-14) or a surface-docked U-hairpin/omega-latch (d_NC <= 15 A, co-directional outward exit vectors dot >= +0.30, >= 40% of budget). Trim 2-3 split-junction turn overhang residues upon splitting.
+  - Pre-MPNN Rigid-Body Loop-Cone & Backside-Exit Filter: 0 Catcher heavy atoms inside 45-deg / 25 A cones projected from Tag N1 (CA2->N1) and Tag CL (CA_{L-1}->CL); 0 rigid-body BB+CB clashes (< 3.0 A) on BOTH sfGFP LoopA AND HaloTag7SS (with 2-aa GS linkers); backside Catcher cargo-exit terminus angle >= 110 deg from vec(COM->Tag).
+  - Chimeric AF3 Anti-Decoy Gate: Replace global ipTM/ipSAE with Tag-restricted ipSAE_tag(Catcher, Tag_12_16_only) + Catcher-to-Cargo non-Tag BSA <= 250 A^2 + dKA <= 4.0 A in >= 4/5 seeds. Calibration safeguard: Before locking the numeric floor at 0.45, compute ipSAE_tag on our existing Spy003 and t5_r3_A0A0G3GTT5 loop_halo and loop_gfp AF3 PAE files (where full-chain Spy003 loop_gfp scored 0.233) and set the hard threshold to min(0.45, 0.90 * Spy003_loop_ipSAE_tag) so a real loop-tolerant Spy003-class complex is never falsely eliminated.
+  - Decoupled Track 2 (Helical-Groove MC_4H, TM < 0.30 to all beta-sandwiches): Drop bbHBs >= 6 entirely; gate on total_interchain_HBs (bb-bb + sc-bb) >= 5, >= 3 buried amphipathic Tag knobs (i, i+3/i+4, i+7), BSA in [1400, 2200] A^2, hydBSA in [650, 1050] A^2, dHydSASA_Catcher <= 500 A^2, tagBurial in [0.45, 0.63].
+
+2D. Block 4 — Two-Tier FTO, t5_r3_A0A0G3GTT5 Segregation, and 350 K Thermal Cracking Delta (ACCEPTED)
+  - Two-Tier FTO Gate (adopted verbatim):
+    * Tag FTO (against full Tag blacklist: SpyTag001-003, SnoopTag/Jr, DogTag, SdyTag, Jo/In, pilin tags, LemonTag, MoonTag, 9N2X-tag): exact contiguous <= 4 aa; BLOSUM62 SW raw <= 28; aligned identity < 35% (<= 4 identical over any >= 10-aa alignment); active-site-anchored positive-BLOSUM62 similarity < 50%.
+    * Catcher FTO (against full Catcher/pilin blacklist): symmetric max(TM_norm_query, TM_norm_target) < 0.45 (targeting < 0.38 via alpha+beta); SW raw < 45; exact contiguous <= 5 aa; 20-aa sliding-window local identity < 35%; global NW < 25% only on E < 1.0 homologs.
+  - Natural Backup t5_r3_A0A0G3GTT5: Advance immediately to Cloud MD (310 K holo + 310/350 K apo) and wet-lab operational backup, run symmetric TM-align against 4MLI/3B2M/2WW8/6U7H immediately, verify 0 unpaired Cys and triad chemistry (MC_4H vs MC_5H), and strictly classify it as Natural Split-Domain Backup (never as de novo TM < 0.45 FTO-orthogonal if max_TM >= 0.45).
+  - De Novo AF3 + 350 K Thermal Cracking MD Gate:
+    * Restrict hard AF3 single-seq apo1x (pTM >= 0.78, pLDDT >= 85, apo-holo RMSD <= 1.5 A) strictly to de novo MPNN designs (never natural controls); require apo2x ipSAE < 0.20, ipTM < 0.25.
+    * Enforce automated t=0 DSSP H/E core RMSD masking in all MD runs.
+    * Replace raw 350 K hydSASA/res with 20 ns 350 K vs 50 ns 310 K apo thermal cracking delta: dHydSASA_total(350K - 310K) <= +180 A^2 (<= +1.8 A^2/res), ensemble max_contiguous_apo_hyd_patch_350K <= 450 A^2, and cleft breathing delta d_cleft(350K - 310K) <= +2.0 A.
+
+3. FINAL CONVERGENCE QUESTIONS FOR auditor-r4-wave2
+Q1 (Code-Verified MD & Oxyanion Corrections): Do you CONCUR with keeping run_cloud_md_r2.py's exact Burgi-Dunitz formula (no sign flip), counting n_hb_od1_total = n_hb_od1_prot + n_hb_od1_triad (with non-triad oxyanion donor as a soft bonus so 4MLI passes), calibrating MC_4H P_NAC_cal directly against 4MLI/Spy003/Lemon trajectories, and using Workstream B2 TI_ASP_4H covalent MD to verify true sp3 catalytic competence?
+Q2 (75:20:5 Chemistry Split & Spy003 ipSAE_tag Calibration): Do you CONCUR with the 75% standard Asp-on-Tag MC_4H / 20% orthogonal inverted Lys-on-Tag MC_4H / <= 5% MC_5H allocation (balancing antibody NHS/PTM developability against collapse immunity) and anchoring the loop_gfp/loop_halo ipSAE_tag floor directly against Spy003's measured ipSAE_tag?
+Q3 (Final Launch Authorization): Are there any remaining biophysical, geometric, or legal blockers preventing immediate launch of Wave-2 Architecture v3.0 once Pilot-40B finishes and our two 5-second calibrations (t5_r3_A0A0G3GTT5 symmetric TM-align + Spy003 ipSAE_tag + 4MLI P_NAC_cal) are logged?

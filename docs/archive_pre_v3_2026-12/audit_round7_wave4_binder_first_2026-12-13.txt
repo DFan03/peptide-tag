@@ -1,0 +1,90 @@
+INDEPENDENT ADVERSARIAL BIOPHYSICS & COMPUTATIONAL DESIGN AUDIT — ROUND 7
+DATE: 2026-12-13
+TARGET AUDIENCE: Fresh-memory senior computational protein-design & biophysics referee (zero prior project context assumed).
+
+REQUIRED OUTPUT FORMAT (STRICT):
+Reply in a token-efficient, information-dense, strictly plain-text format. Zero fluff, zero markdown formatting, zero markdown tables, zero asterisks/backticks/decorations. Preserve 100% technical precision, numbers, failure modes, and concrete pass/fail verdicts or surgical parameter changes. End with a clear verdict: AGREED, REVISE_BEFORE_LAUNCH (list exact blocking fixes), or REJECT.
+
+========================================================================
+1. PROJECT GOAL & IMMUTABLE CONSTRAINTS
+========================================================================
+Goal: Design a patent-free (FTO-clean) de novo spontaneous covalent peptide mini-tag (<= 18-20 aa) + single universal compact Catcher protein (<= 105 aa, ideally << 9.5 kDa; SpyTag/SpyCatcher is the minimal baseline floor) that forms a spontaneous covalent isopeptide bond (Lys-Asp catalyzed by Glu, no external enzyme/cofactor, pH 7.0-7.4, room temperature, low uM-nM, SDS/boiling resistant) for site-specific fluorescent labeling of enzymes and antibodies.
+Priority hierarchy: Solubility & high-yield monomeric expression > compact Catcher size, with RT spontaneous covalent reactivity (matching/beating SpyCatcher baseline, k2 >= 2e3 M^-1 s^-1 N/C and >= 500 M^-1 s^-1 in internal loops) as a Pass/Fail gate.
+Universal geometry requirement: ONE single Catcher must bind cleanly across N-terminus, C-terminus, AND internal protein loops (validated in silico on two unrelated host proteins: HaloTag7SS internal loop with 6-aa GSGSGS linkers and sfGFP Loop A Glu172-Asp173 with 5-aa GGGGS linkers) with a backside/radial cargo-exit terminus and zero steric clash.
+FTO hard gate: Catcher symmetric TM-align (symTM) < 0.40 (target < 0.38) against natural isopeptide scaffolds (SpyCatcher 4MLI, DogCatcher 7P34, SnoopCatcher 2X5P, R2Catcher 9N2X, CnaB/CnaA homologs 2WW8/3B2M), <= 4 exact aa run, < 30% sequence identity, 0 Cys (until a single solvent-exposed dye Cys is added post-validation), 0 N-glycan sequons, pI 4.0-5.3.
+
+========================================================================
+2. CALIBRATED EXPERIMENTAL ORACLE BENCHMARKS (COMPLETED ON DISK)
+========================================================================
+We calibrated our AlphaFold3 (AF3), OpenMM MD (ff19SB+OPC), tetrahedral-intermediate (TI) MD, and QM/MM (xTB + GPU4PySCF wB97X-D3BJ/def2-TZVP) stack on experimental controls:
+- Chimeric-MSA AF3 loop-docking calibration floors (Host uses full MSA; synthetic Catcher + Tag use single-seq; 5 samples/seed):
+  SpyTag003/SpyCatcher003 in HaloTag7SS (6-aa GSGSGS): top ipsae_tag = 0.4201, calibrated pass floor = 0.3781, ipsae_nontag_cargo = 0.000.
+  sfGFP Loop A (5-aa GGGGS): calibrated pass floor = 0.2500.
+- 350 K apo MD stability (20 ns): separates unexpressible 3kptN (core_rmsd mean 3.29 A, max 5.01 A) from expressible DogCatcher (1.77 / 2.64 A), R2Catcher (1.66 / 2.51 A), SdyCatcher-long (2.15 / 3.25 A), SpyCatcher001 dN1dC2 (2.37 / 4.65 A).
+- Holo Michaelis-complex MD (50 ns, neutral Lys/Asp/Glu 4H state): 4MLI (SpyTag001/SpyCatcher001) maintains d(NZ,CG) mean = 3.65 A, 0.018 waters within 4 A of Lys.NZ (vs 4.33 waters in apo SpyCatcher!), P_NAC(d<=4.0 A, BD 60-125 deg, 0 waters, >=1 OD1 H-bond) = 0.546.
+- Tetrahedral-intermediate (TI) 20 ns MD + QM/MM (6 equilibrated snapshots, trajectory-consistent union QM region with 4.5 A charged-residue inclusion):
+  * ti_4mli_4h (SpyTag001/SpyCatcher001, fast Asp 4H): p_dual_reach = 0.573 (rep1) / 0.569 (rep2); GPU4PySCF wB97X-D3BJ/def2-TZVP dE_dag_eff = 23.38 (P25) / 23.84 kcal/mol (trimmed Boltzmann), dE_TI = -2.47 kcal/mol, dE_rxn = -12.81 kcal/mol.
+  * ti_spy003_4h (SpyTag003/SpyCatcher003, ultra-fast Asp 4H): p_dual_reach = 0.643 (rep1); xTB dE_dag_eff = 10.14 (P25) / 10.63 kcal/mol, dE_rxn = -5.08 kcal/mol (GPU4PySCF queued).
+  * ti_dog_5h (DogTag/DogCatcher, slow Asn 5H): p_dual_reach = 0.195 (rep1) / 0.154 (rep2); GPU4PySCF dE_dag_eff = 54.94 (P25) / 53.56 kcal/mol, dE_TI = +0.53 kcal/mol, dE_rxn = -4.17 kcal/mol (~30 kcal/mol higher barrier than 4MLI).
+  * ti_snoop_5h (SnoopTag/SnoopCatcher): p_dual_reach = 0.091 (rep1).
+
+========================================================================
+3. HONEST AUTOPSY OF PRIOR MOTIF-FIRST WAVE (WAVE-3: 32 DESIGNS -> 0/140 LOOP HITS)
+========================================================================
+In our prior wave, we matured two motif-first RFD4-Proteina leads (where a floating 3-residue catalytic triad was pinned FIRST and backbone diffusion grew a Catcher around it):
+- Branch A (16 designs: bb06_panel + bb06_rim_shave, L=98-102 aa, 14-aa Tag): All-alpha 5-helix bundle (helix_frac 0.74-0.77, sheet_frac 0.00, interchain bb_hbs = 1-2, pre-AF3 total Tag BSA = 1,146-1,277 A^2, i.e., 573-639 A^2 1-sided). Earlier parent bb06__s03 had holo ipSAE = 0.565 due to sticky hydrophobic rim residues (hyd_bsa = 611 A^2, max_apo_hyd_patch = 180 A^2) plus a catalytic-trapping A74K mutation. Wave-3 eliminated A74K (A74A/S/Q + global 5.5 A K/R ban) and polarized the sticky rim (max_apo_hyd_patch 114-137 A^2).
+  * Successes (3/9 Stage-2 bb06 designs):
+    1) bb06_rim_01_A74S__s02 (L=101, symTM=0.338, pI=4.42): apo1x pTM=0.844 / pLDDT=90.7, apo2x ipSAE=0.000 (5/5, ipTM 0.13-0.19, Rg_ratio 0.96-0.98), holo ipSAE_max=0.314, 2/5 catalytic samples (dKA=3.07 A / dGlu=3.37 A / RMSD=1.12 A; and 4.06 A / 2.49 A).
+    2) bb06_panel_des_A74A__s06 (L=102, symTM=0.339, pI=4.24): apo1x pTM=0.818 / pLDDT=90.4, apo2x ipSAE=0.000 (5/5, ipTM 0.10-0.12, Rg_ratio 0.89-0.92), holo ipSAE_max=0.172, 2/5 catalytic (dKA=3.19 A / dGlu=3.28 A / BD=79.7 deg; and 3.37 A / 3.36 A).
+    3) bb06_rim_12_A74A__s04 (L=101, symTM=0.338, pI=4.27): apo1x pTM=0.788 / pLDDT=87.8, apo2x ipSAE=0.000 (5/5), holo ipSAE_max=0.151, 1/5 catalytic (dKA=3.34 A / dGlu=2.35 A / RMSD=0.81 A).
+  * Failures: 5/9 Stage-2 bb06 designs domain-swapped in apo2x (ipSAE 0.477-0.827, Rg_ratio 1.41-1.65) and 1/9 (rim_05) had Rg_ratio=2.12. All 9 dropped in holo ipSAE (0.026-0.333 vs parent 0.565).
+- Branch B (16 designs: bb02_direct L=84 + bb02_cradle L=96-97 grafting a 12-aa 3rd helix onto an L=84 alpha+beta scaffold):
+  * bb02_cradle (8 designs) raised pre-AF3 BSA to 1,667-1,838 A^2 but collapsed apo1x folding completely (apo1x pTM 0.348-0.672, mean 0.491, pLDDT 52.0-82.5; holo RMSD 2.44-15.03 A, 7/8 > 6.4 A; holo ipSAE 0.014-0.225).
+  * bb02_direct (8 designs, L=84, symTM=0.403, halfspace_max=+10.61 A, exit_r_min=0.00 A) reached holo ipSAE_max=0.434 (b2__s02, apo2x=0.000) but scored 0/10 loop passes.
+- Quantitative proof of why 0/140 Stage-2 loop samples passed (70 loop_halo + 70 loop_gfp):
+  * Every bb06 design has 1-sided Tag BSA = 573-639 A^2 with 1-2 interchain backbone H-bonds (0 beta-sheet pairing).
+  * Across all 140 Chimeric-MSA loop samples, random non-specific docking onto native host surfaces buried median 879.2 A^2 (mean 897.9 A^2, range 137-1,629 A^2) on HaloTag7SS and median 977.2 A^2 (mean 965.5 A^2, range 389-1,605 A^2) on sfGFP (with bb06_panel_af3_s3_A74A__s06 locking onto the sfGFP barrel at ipsae_nontag_cargo = 0.605, nontag_bsa = 961 A^2).
+  * Because BSA_Tag_1sided (~580-640 A^2, 0 beta-HBs) < BSA_Host_random_1sided (~700-1,100 A^2), and the tethered loop Tag pays additional loop-opening entropy, a low-BSA motif-first interface cannot win the global free-energy minimum in AF3 or in solution.
+- Proposed immediate use of bb06 leads: Queue bb06_rim_01_A74S__s02 (holo s2, dKA=3.07 A) and bb06_panel_des_A74A__s06 (holo s1, dKA=3.19 A) onto our 2 RTX 4090s for 50 ns MC_4H + 20 ns TI_ASP_4H + 20 ns 350 K apo MD (gated into xTB/GPU4PySCF strictly on P_NAC >= 0.25 and p_dual_reach >= 0.25) strictly as a first de novo N/C-term catalysis proof-of-concept (accepting high Tag unbinding risk in MC_4H MD while TI_ASP_4H tests whether an all-alpha pocket can achieve 4MLI-like catalysis).
+
+========================================================================
+4. PROPOSED WAVE-4 ARCHITECTURE: LOOP-IN-SITU BINDER-FIRST -> CROSS-STRAND TRIAD INSTALLATION
+========================================================================
+Core Inversion: Stop pinning a brittle 3-residue triad before backbone diffusion. Instead:
+
+STEP 1 — HEAD-TO-HEAD IN-SITU HIGH-AFFINITY BINDER GENERATION (A100 80 GB):
+- Shared Target: INTACT sfGFP (238 aa, ZERO cut scars — avoiding hydrophobic cut-scar vacuum-packing that occurs on cropped beta-barrel caps) with an idealized 16-18 aa amphipathic beta/U-hairpin Tag (d_NC = 4.5-5.5 A, Type I' NG/DG/DN apical turn, 4 diverse FTO-clean template sequences with alternating buried V/I/L/F/Y and exposed S/T/E/D/Q, 0 Cys, 0 Lys on std seeds) mounted at Loop A (Glu172-Asp173) via conservative 2-aa GS/SG stems (strictly tighter steric envelope than the 5-aa GGGGS / 6-aa GSGSGS linkers used in evaluation). Total complex length ~353 aa (258 aa target + 95 aa Catcher).
+- Hotspots: STRICTLY the apical 8-10 Tag residues (>= 10 A from the sfGFP barrel). ZERO hotspots on sfGFP. ZERO Catcher triad pins.
+- Arm 1 (RFD4-Proteina In-Situ Binder Mode): 64 backbones (32 x 16-aa + 32 x 18-aa, Catcher L = 90-105 aa). Post-filter: Tag_BSA in [1550, 2350] A^2, bb_hbs >= 6 (target 8-12), nontag_bsa_1sided <= 250 A^2, 0 sfGFP clashes (< 3.0 A), helix_frac >= 0.20, sheet_frac >= 0.18, max_sym_TM < 0.40, backside cargo exit d_exit >= 18 A. Top 16 advance to Step 2.
+- Arm 2 (ColabDesign BindCraft-Calibrated protocol="binder", AF2-Multimer): 24 trajectories (12 x 16-aa + 12 x 18-aa, Catcher L = 90-105 aa, 75 soft -> 45 hard -> 30 semigreedy) using PROVEN BindCraft loss weights (con=1.0, i_con=1.0, plddt=0.1, i_pae=0.4, pae=0.4, rg=0.3; ZERO 800-scale geometric loss terms that broke prior ColabDesign runs) plus a gentle non-Tag sfGFP repulsion hinge w_host_rep=0.5 (penalty only when d(Catcher_CA, nonTag_sfGFP_CA) < 7.5 A). Same pre-filter + AF2 holo ipTM >= 0.80, pLDDT >= 85, af2_monomer apo1x pTM >= 0.80. Top 12 advance to Step 2.
+- Dry-test gate before production: 4-backbone RFD4 smoke + 2-trajectory ColabDesign smoke (verify VRAM < 40 GB, <= 8 min/traj on A100, >= 1 hit meeting Tag_BSA >= 1550, bb_hbs >= 6, nontag_bsa <= 250, 0 clashes).
+
+STEP 2 — CALIBRATED CROSS-STRAND TRIAD INSTALLATION (install_triad_on_binder.py):
+- Critical geometric calibration from direct atomic measurement of 4MLI (SpyCatcher:C31-Lys, SpyTag:D117-Asp, SpyCatcher:C77-Glu):
+  In 4MLI, C31 faces D115 (d_CA=5.0 A) and C33 faces D117 (d_CA=5.1 A), so the catalytic pair (Lys31, Asp117) is DIAGONAL (i, j+2) across the beta-strands: d(CA_K, CA_D) = 8.19 A, d(CB_K, CB_D) = 7.67 A, dot(vCB_K, vCB_D) = +0.790, d(CA_E, mid_CA) = 8.68 A, d(CB_E, mid_CB) = 6.51 A, dot(vCB_E, u_E->midCB) = +0.835.
+- Therefore, install_triad_on_binder.py uses a TWO-STAGE scanner covering BOTH direct cross-strand (CnaB-type, 4.2-6.2 A) AND diagonal/helix-strand (4MLI-type, 6.2-9.2 A):
+  1) Broad CA/CB filter: d(CA_i, CA_j) in [4.2, 9.2] A, d(CB_i, CB_j) in [3.8, 8.5] A, inward co-facing CB vectors, rASA_holo(i,j) <= 0.15, AND apo-exposed cleft gating rASA_apo(i) >= 0.15; Glu site k (|k-i| >= 4) with d(CA_k, mid_CA) in [4.5, 10.2] A, d(CB_k, mid_CB) in [4.2, 8.2] A, dot(vCB_k, u_CAk->midCB) >= 0.40, rASA_apo(k) >= 0.12, rASA_holo(k) <= 0.12.
+  2) Exact Dunbrack rotamer packing & atomic catalysis check (75% MC_4H_std Asp-on-Tag + 25% MC_4H_inv Lys-on-Tag): d(NZ, CG) in [2.8, 4.0] A, Burgi-Dunitz angle 80-125 deg (out-of-plane >= 25 deg), Glu dual-reach d(OE, NZ) <= 3.8 A AND d(OE, CG/OD2) <= 4.0 A, 0 backbone clashes (>= 2.6 A), >= 1 neutral oxyanion donor (backbone NH within 3.5 A of Asp.OD1 OR packable second-shell Tyr/Ser/Thr/Asn/Gln), leaving-water exit pore r_min >= 1.25 A.
+  3) Positive-control dry test: Strip Lys31/Glu77/Asp117 on 4MLI to Ala and assert install_triad_on_binder.py recovers (C:31, D:117, C:77) in Top-3!
+
+STEP 3 — DESOLVATION MITIGATION, MULTISTATE MPNN & CROSS-HOST ORTHOGONAL AF3 VALIDATION:
+- Desolvation mitigation: Installing a buried (Lys, Glu, Asp) triad into a hydrophobic binder core costs ~3-6 kcal/mol. We counter this via: (a) starting from high BSA (1,550-2,350 A^2, 8-12 bb-HBs, ipSAE >= 0.80) for ~5-7 kcal/mol surplus; (b) apo-exposed/holo-buried cleft gating (rASA_apo >= 0.15 -> rASA_holo <= 0.05); (c) neutral oxyanion compensation + self-satisfied 4H H-bond triad; (d) multistate_mpnn_v31 (0.70 holo + 0.30 apo, T=0.10-0.15, global 5.5 A K/R ban around Asp.CG/OD and Glu.CD/OE, 0 Cys, pI 4.0-5.2, beta-edge D/E gatekeepers against apo2x homodimerization).
+- Arm 2 Tag ablation: 50% keep BindCraft Tag sequence fixed except catalytic residue (redesign Catcher pocket only); 50% joint Catcher+Tag multistate MPNN co-design. Arm 1 uses joint Catcher+Tag co-design with polar outward Tag bias.
+- Pre-vs-Post triad diagnostic: Run AF3_1seq holo on 16 pre-triad parent binders (8 Arm 1 + 8 Arm 2) alongside 40 post-triad designs (20 Arm 1 + 20 Arm 2) to directly measure delta_ipSAE_triad = ipSAE_post - ipSAE_pre.
+- 2-Stage AF3 Gates:
+  * Stage 1 (40 post-triad, single_seq): free 2-chain holo (NO sfGFP!) + apo1x. Advance if apo1x pTM >= 0.80 (pLDDT >= 85), holo ipSAE >= 0.55, d(NZ, CG) <= 4.0 A in >= 2/5 samples, d(Glu, cat) <= 3.8 A.
+  * Stage 2 (Top 16): apo2x single_seq (HARD PASS ipSAE < 0.20, ipTM < 0.30, Rg_ratio < 1.15) + Chimeric-MSA sfGFP Loop A (5-aa GGGGS, floor 0.2500, nontag_bsa <= 350 A^2) + UNSEEN Chimeric-MSA HaloTag7SS (6-aa GSGSGS, floor 0.3781, nontag_bsa <= 350 A^2) + N/C-term fusion check on top 6.
+  * Stage 3 (cloud RTX 4090s): 50 ns MC_4H + 20 ns TI_ASP_4H + 20 ns 350 K apo MD -> gated GPU4PySCF (dE_dag_eff <= 26 kcal/mol).
+
+========================================================================
+5. FOCUSED ADVERSARIAL AUDIT QUESTIONS (RED-TEAM RUTHLESSLY!)
+========================================================================
+Q1. Triad Desolvation & Register-Shift Failure Mode: Is our 5-point mitigation (BSA >= 1550 A^2, 8-12 bb-HBs, rASA_apo >= 0.15 -> rASA_holo <= 0.05, neutral oxyanion donor, multistate MPNN second-shell co-design) actually sufficient to survive post-hoc triad installation without collapsing holo ipSAE or shifting Tag register? What hidden trap exists (for example, in Arm 2 if BindCraft optimizes a deeply buried hydrophobic core residue on the Tag that clashes or loses >4 kcal/mol when mutated to Asp/Lys, OR if rASA_apo >= 0.15 is incompatible with deep low-dielectric desolvation / Glu pKa upshift in holo)? Should we also test a 20-step AF2 interface-only sequence relaxation or LigandMPNN-with-TI-pseudo-atom after triad installation?
+
+Q2. In-Situ sfGFP Overfitting & U-Hairpin Tag Flexibility Trap: Designing Catchers against a STATIC template U-hairpin mounted on intact sfGFP Loop A (2-aa stems) risks two subtle failure modes: (a) an amphipathic beta-hairpin Tag that folds rigidly during Step 1 may be either too hydrophobic/aggregation-prone as a free Tag (or fail to fold when moved to N/C termini or HaloTag7SS), OR (b) RFD4/BindCraft may still exploit weak electrostatic/shape complementarity to sfGFP or lock into a beta-edge topology that homodimerizes in apo2x. Are our target construction (16-18 aa amphipathic U-hairpin, 2-aa stems, intact sfGFP, w_host_rep=0.5, nontag_bsa <= 250 A^2) and unseen HaloTag7SS + free-2-chain AF3 gates strong enough, or should we modify the Tag design (e.g., polar-biased / beta-propensity-balanced Tag, Tag-alone AF3 monomer/dimer check, or designing Arm 1/2 across TWO host contexts sfGFP + HaloTag7SS)?
+
+Q3. Scanner Geometry, Oxyanion Hole & Leaving-Water Exit Pore: Audit our 4MLI-calibrated install_triad_on_binder.py geometric windows (d_CA_ij in [4.2, 9.2] A, d_CA_k_mid in [4.5, 10.2] A, Dunbrack rotamer filter, 4MLI Ala-stripped Top-3 recovery dry test). Did we miss a crucial catalytic constraint (e.g., beta-strand sidechain alternation / register, Asp-vs-Lys orientation relative to backbone NH oxyanion hole, dynamic water exclusion in holo vs apo, or pKa-shifting hydrophobic shell count around Glu/Asp)?
+
+Q4. Queueing bb06_rim_01_A74S__s02 and bb06_panel_des_A74A__s06 into Cloud MD/TI/QM-MM: Given their weak holo ipSAE (0.172-0.314) and 0/140 loop failure, is spending ~6-8 GPU-hours on cloud:0,1 for 50 ns MC_4H + 20 ns TI_ASP_4H + 350 K apo MD + gated QM/MM scientifically justified as a first de novo catalysis oracle test (especially testing whether an all-alpha pocket can catalyze 4H TI collapse at <= 26 kcal/mol), OR is it wasted compute that should wait for Wave-4 high-affinity winners?
+
+Q5. Overall Verdict & Any Blocking Fixes: Identify every critical flaw, missing dry-test assertion, or parameter error in Wave-4 before we authorize Coder to implement and launch on work:0.

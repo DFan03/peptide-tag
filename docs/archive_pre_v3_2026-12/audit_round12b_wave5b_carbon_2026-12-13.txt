@@ -1,0 +1,54 @@
+ROUND 12B ADVERSARIAL AUDIT — WAVE-5 v5.0 FINDINGS, EXPLICIT-WATER MD & WAVE-5B (v5.1) SPEC
+Auditor: auditor-r12b-wave5b (fresh-memory gemini-4-carbon-high, strictly read-only)
+Date: 2026-12-13
+Target Spec: <HOME>/protein-design/peptide_tag/docs/analysis_wave5_and_wave5b_spec_2026-12-13.md
+
+1. VERIFICATION OF WAVE-5 v5.0 NUMBERS & EXPLICIT-WATER MD METRICS (100% RECONCILED)
+- Explicit-water amber19/ff19SB+OPC MD on cloud:0/1:
+  * bb04_pretriad_apo_310K (DONE, 50.0 ns, 4566 waters, 882.8 ns/d): mean_core_rmsd=1.234 A (max 2.389 A), Rg_CA=12.955 A. EXACT MATCH.
+  * bb04_pretriad_apo_350K (DONE, 20.0 ns, 351.35 K, 887.2 ns/d): mean_core_rmsd=1.350 A (max 2.135 A), Rg_CA=12.948 A. EXACT MATCH.
+  * bb04_pretriad_holo_300K (LIVE, progressed from 35.1 ns to 39.80 ns): at 35.1 ns was 0.956 A / 88.3 contacts; at 39.80 ns is core_rmsd=0.968 A (tail 0.958 A), contacts_4.5A=88.13 (tail 88.20, min 78), catcher_rmsd=0.869 A, tag_aligned_rmsd=1.473 A. EXACT MATCH.
+  * v43_bb03_apo_310K (LIVE, progressed from 25.25 ns to 30.45 ns): improved from 1.199 A to mean_core_rmsd=1.177 A (tail 1.157 A, max 1.607 A), Rg_CA=12.916 A. EXACT MATCH.
+- Baseline calibration & Wave-5 v5.0 TSVs (summary_wave5_v50.tsv, wave5_exit_cys.tsv, summary_track0/1_af3.tsv, track2_raw_scored.json):
+  * WT SpyCatcher003 af3_apo1x_ptm=0.7200; bb04__surfMPNN apo1x=0.6800/79.69, holo=0.8692, loop_gfp=0.5015, loop_halo=0.7259; arm1a_bb04_pretriad_clip__s01 holo=0.8097, loop_halo=0.7323; arm1a_bb04_t2__s02 apo1x=0.7600/86.48.
+  * t0_v43_L102_340x__bb07__surfMPNN_v2_s01: holo=0.8833/0.8825, ipTM=0.93, apo1x=0.71/81.15, apo_vs_holo=1.657 A, theta=133.82 deg, cys=0, catcher_fto_ok=True.
+  * t0_v43_L106_340x__bb08__surfMPNN_v2_s01: holo=0.8866/0.8823, ipTM=0.92, holo_rmsd=0.319 A, apo1x=0.69/77.08, apo_vs_holo=3.356 A, theta=127.07 deg, cys=0, catcher_fto_ok=True.
+  * t0_s4183_rescue_s01/s02: holo=0.6523/0.7289, apo1x=0.68/79.72 & 0.65/80.11, apo_vs_holo=0.803/0.881 A, theta=133.48/132.70 deg, cys=0, catcher_fto_ok=True.
+  * t1_bb04_s1_T_std_1/2: 5/5 strict catalytic (2.99/3.05/1.82 & 2.96/2.99/2.62 A; s1_T_std_1 BD=92.4, 99.7, 102.9 deg), holo=0.2774/0.4259, GOLD_RK 12/12 (E56C/E53C/E60C).
+  * t1_bb04_s3_T_inv_1/2: holo=0.7766/0.8157, ipTM=0.87/0.91, n_cat=2/4 & 1/2, apo1x=0.71/80.39 & 0.77/85.62, apo_vs_holo=2.079/0.796 A, s3_T_inv_2 loop_halo=0.4442, apo2x=0.013/0.35, bare=0/0.
+  * Section 7 cloud MD queue CIFs (s3_T_inv_1 seed-101_sample-3, s1_T_std_1 seed-101_sample-4, s3_T_inv_2 seed-101_sample-1): all 3 verified EXISTS on work with exact strict catalytic geometry. Ready for immediate dispatch on cloud:0/1.
+
+2. SIX BLOCKING DEFECTS / DEADLOCKS CAUGHT IN WAVE-5B (v5.1) SPEC — MANDATORY CODER OVERRIDES BEFORE LAUNCH
+The scientific architecture of Wave-5B (calibrated Stage-1 gate + Track A backside Stage-2 & MC_4H_std triad graft + Track B 22-variant bb04 maturation) is biophysically sound, EXCEPT for 6 deterministic code/geometry traps that will crash Dry Tests W5B-1/2/3 or destroy active sites if built literally:
+
+OVERRIDE 1 (Track A Step A1 & Dry Test W5B-1 — Drop outer-only bb03 patch polish deadlock; rely on bb07/bb08/s4183/v5_L106_bb07/v5_L102_bb02):
+- Direct 3D SASA clustering of rfd4_v43_H2_Ip_EG_v2_L102_340x__bb03__surfMPNN (max_apo_patch=375.27 A^2, max_holo_patch=209.62 A^2) proves 7 of the 8 patch residues are INSIDE d_tag <= 5.5 A (W7=3.21, M9=3.01, V11=3.61, A22=3.33, F25=5.10, V29=5.10, M51=3.62 A) and the 8th (A13=5.92 A) is <= 6.5 A (ZERO patch residues have d_tag > 6.5 A).
+- Freezing d_tag <= 5.5 A keeps max_apo_hyd_patch_A2 at ~350-375 A^2 (DEADLOCKING Dry Test W5B-1 assert max_apo_hyd_patch_A2 <= 185 A^2) AND preserves the sticky W7/F25/V29 rim that caused loop_halo_nontag=0.718 in Wave-4C.
+- Coder Action: Remove outer-only surfMPNN re-polishing of v43_L102_bb03 from Step A1 and drop the bb03 patch <= 185 A^2 assertion from Dry Test W5B-1. Use t0_v43_L102_bb07, t0_v43_L106_bb08, t0_s4183_s01/s02, rfd4_v5_H2_Ip_EG_v2_L106_340x__bb07 (patch=119.9, rim_wf=0, theta=155.8 deg), and rfd4_v5_H2_Ip_EG_v2_L102_340x__bb02 (patch=149.1, theta=128.6 deg) as the primary backside scaffolds. When running outer-only surfMPNN_v2 (0 unlocks inside d_tag <= 5.5 A) on rfd4_v5_L106_bb07 (core_np=11) and rfd4_v5_L102_bb02 (F27 frozen inside 5.5 A -> rim_wf=2), pass min_core_np=0 and filter by (cys_count==0, bad_cn==0, catcher_fto_ok==True, holo_exposed_rim_w==0, d_min_sfgfp_bbcb_A>=3.0, sfgfp_bsa_1sided<=130.0, max_apo_hyd_patch_A2<=220.0) without requiring rim_wf==0.
+
+OVERRIDE 2 (Track A Step A2 & Track B B1 — Fix T_std_3 sequence typo & enable T_std_3 in Step A2 so bb07 gets MC_4H_std T:13=D sites):
+- Spec L120 wrote T_std_3 = RVSYQVREGTYQDQVQ (Q12), which FAILS check_tag_fto_and_dev (post-triad GRAVY = -1.3688 < -1.20) and returns 0 designs. Use the verified common_wave5.py L104 sequence T_std_3 = "RVSYQVREGTYTDQVQ" (S7R + R12T + V13D; GRAVY = -1.1937, tag_fto_and_dev_ok=True, d_arg=6.504/6.772 A on bb04 s1/s2).
+- On t0_v43_L102_bb07, all 4 MC_4H_std(T:13=D) Class II sites (C:18-T:13-C:49 BD=107.7 deg; C:32-T:13-C:18 BD=111.5 deg; C:49-T:13-C:18 BD=104.7 deg; C:49-T:13-C:15 BD=104.7 deg) clash with R5 of T_std_1/T_std_2 (d_arg <= 5.5 A) and pass ONLY with T_std_3 ("RVSYQVREGTYTDQVQ", S7R). Step A2 MUST allow the full ("MC_4H_std", 13) panel [T_std_1, T_std_2, T_std_3] (not just T_std_1/T_std_2!). t0_v43_L106_bb08 also has 5 MC_4H_std(T:13=D) sites passing T_std_1/2/3 (led by C:95-T:13-C:87 BD=106.9 deg and C:95-T:13-C:70 BD=102.9 deg).
+- In Dry Test W5B-3, call scan_triads_union + prescreen_deterministic_tags (actual dict keys: d_nz_cg, burgi_dunitz_deg, max_head_rasa_holo; there is no function named score_direct_triad_sites).
+
+OVERRIDE 3 (Stage-1 & Stage-2 Promotion Gates in common_wave5b.py — Compute apo_vs_holo BEFORE s1_pass & align track0_promote/full_pass):
+- In common_wave5.py L752-781, apo_vs_holo_rmsd_A was computed AFTER Stage-2 (at L897). common_wave5b.py MUST compute apo_vs_holo_rmsd_A (Kabsch CA RMSD of best_apo vs best_holo CIF) BEFORE evaluating s1_pass, and guard the Clause-2 branch (holo>=0.80 or n_cat_strict>=3 with apo1x>=0.66/76.0) with apo_vs_holo_rmsd_A <= 4.0 A (passes bb08 at 3.356 A while blocking 10-13 A refolds).
+- Update track0_promote (was apo1_med_ptm >= 0.75 at L943), pretriad_15_pass (was >= 0.73 at L926), and full_pass (was >= 0.73 at L1095) to the SAME calibrated apo1x gate; otherwise bb07 (0.71), bb08 (0.69), and s4183 (0.68/0.65) will get track0_promote=0 even after passing Stage-2 loops, starving Step A2!
+
+OVERRIDE 4 (Track B bb04_hybrid_base — Exclude 4 d_tag <= 5.5 A residues from base graft & explicitly apply D52E):
+- All 1-based residue indices on bb04 (L_c=102) are verified exact (0 off-by-1 errors: V6, V8, P9, D14, L15, M17, L20, K21, K23/L23, E25, D29/K29, A30/E30, K34/E34, E41, V44->oxy N44, D52, E53/56/60, F78, L80, L82, I90->oxy Y90, I94, Q102). Note pos 52 is D52 in both bb04__surfMPNN and bb04_pretriad_clip (not E52), so D52E must be explicitly mutated and locked.
+- Four residues in Spec L117's t2__s02 list are INSIDE d_tag <= 5.5 A on bb04: V8 (4.92 A), D14 (4.84 A), M17 (3.60 A), and E41 (4.69 A) — grafting them violates "0 mutations in d_tag <= 5.5 A" in Dry Test W5B-1!
+- Coder Action: Build bb04_hybrid_base on BB04_HOLO_DIR (bb04_holo_ab.pdb) by grafting ONLY the 8 true distant d_tag > 5.5 A mutations {1:'S', 21:'A', 23:'V', 25:'R', 29:'D', 30:'A', 34:'K', 52:'E'} (all d_tag = 7.65-15.46 A -> 0 mutations inside d_tag <= 5.5 A!). Then apply and lock V8I (d_triad = 3.86 A to C:6) specifically inside B1 (s1) and B3 (s2). Leave D14, M17, E41 untouched in B1/B3.
+
+OVERRIDE 5 (Track B B1/B2/B3 — NEVER unlock sidechain_locked oxyanion-hole residues Y90 and N44!):
+- Spec L120 (B1: 79,80,81,83,84,90,92), L122 (B2: 10-14,16-19,21-22,43-45), and L124 (B3: 78,79,81,82,83,90,92) accidentally included sidechain_locked oxyanion-hole residues 90 (Y90 in s1 & s2, d_oxy=2.79/2.83 A) and 44 (N44 in s3, d_oxy=2.91 A) in the unlocked sets!
+- Coder Action: Keep locked_c = {c_cat, c_glu, oxy_res} strictly frozen:
+  * B1 (s1, C:78=K, T:13=D, C:6=E, oxy C:90=Y locked): lock V8I, L82 (or omit "CWPDERKRNQHSTGYAG" if unlocked), Y90, I94, D52E, and distant hybrid motif; unlock ONLY {79, 80, 81, 83, 84, 92} (EXCLUDING 90!).
+  * B2 (s3, C:20=D, T:4=K, C:9=E, oxy C:44=N locked): start from t1_bb04_s3_T_inv_2 + restore {15:'L', 23:'V', 52:'E'} + lock {V6, E9, L15, D20, V23, L24, N44, D52E, F78, L82, I94}; unlock ONLY {10, 11, 12, 13, 14, 16, 17, 18, 19, 21, 22, 43, 45} (EXCLUDING 44!).
+  * B3 (s2, C:6=K, T:13=D, C:80=E, oxy C:90=Y locked): lock V8I, Y90, I94, Q102, D52E; unlock ONLY {78, 79, 81, 82, 83, 92} (EXCLUDING 90!, and omit "AG" at 82).
+
+OVERRIDE 6 (Track B & Dry Test W5B-2 — Omit "Y" on Glu collars so glu_collar_polar == 0 & ensure >= 32 MPNN draws for unique count):
+- In install_triad_on_binder_v5.py L352 vs L541, omit="CWPDERKRNQHSTG" permitted Tyr ("Y"), while collar_pol ("STRKYWNQH") counted Tyr as polar (causing glu_collar_polar=1 via F78Y in s2_T_std_1/2), which will fail Dry Test W5B-2's assert glu_collar_polar == 0!
+- Coder Action: Set omit="CWPDERKRNQHSTGY" (strict {V,I,L,F,M,A}) on all unlocked d_glu <= 5.0 A positions (specifically {10, 12, 19} in B2 and {78, 82} in B3, plus post-packing 5.0 A filter). Because B1 and B3 unlock only 6 positions, draw >= 32 MPNN samples per tag (with automatic temperature step-up 0.10 -> 0.20 if <4 unique FTO-clean sequences at T=0.10) so Dry Test W5B-2 deterministically yields 8 + 8 + 6 = 22 unique sequences.
+
+FINAL VERDICT: REVISE

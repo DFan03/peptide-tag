@@ -1,0 +1,42 @@
+{
+  "yamls": [
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L84_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L86_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L88_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L90_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L84_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L86_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L88_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L90_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L84_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L86_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L88_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L90_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L84_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L86_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L88_ti_sp3.yaml",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L90_ti_sp3.yaml"
+  ],
+  "meta_files": [
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L84_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L86_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L88_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1a_beta_ppii_L90_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L84_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L86_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L88_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track1b_beta_hairpin_L90_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L84_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L86_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L88_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track2_radial_ncap_L90_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L84_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L86_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L88_ti_sp3_meta.json",
+    "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/yamls/track3_open_saddle_L90_ti_sp3_meta.json"
+  ],
+  "mpnn_helper": "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/bg_arm_mpnn_resurface.py",
+  "runner_sh": "<HOME>/protein-design/peptide_tag/data/bakeoff_v21_specs/boltzgen/run_boltzgen_arms.sh",
+  "total_shared_backbones": 100,
+  "designs_per_arm": 800
+}

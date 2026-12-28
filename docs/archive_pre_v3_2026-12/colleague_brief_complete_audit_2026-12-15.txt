@@ -1,0 +1,254 @@
+EXTERNAL INDEPENDENT BIOPHYSICS & PROTEIN-ENGINEERING AUDIT BRIEF (2026-12-15)
+==============================================================================
+
+MANDATORY REPLY FORMAT INSTRUCTION:
+Reply in a token-efficient, information-dense, strictly plain-text format: concise, zero fluff, zero markdown formatting/tables/decorations, while preserving 100% technical accuracy.
+
+==============================================================================
+1. IMMUTABLE PROJECT GOAL, HARD CONSTRAINTS, AND ROUND 1 WET-LAB STRATEGY
+==============================================================================
+
+1.1 Core Scientific & Engineering Goal
+We are designing a patent-free (freedom-to-operate / FTO-clean) spontaneous covalent peptide mini-tag (<= 20 aa) plus a compact Catcher protein partner (spontaneous intramolecular-style isopeptide bond reconstituted in trans, mimicking SpyTag/SpyCatcher; enzymatic ~33 kDa HaloTag domains are explicitly out of scope) for site-specific fluorescent labeling of proteins, enzymes, and antibodies without hindering enzyme catalysis or antibody binding.
+
+1.2 Non-Negotiable Physical, Chemical, and IP Constraints
+- Bond chemistry: Spontaneous covalent isopeptide bond formation (Lys-Asp or Lys-Asn with a buried catalytic Glu/Asp general acid-base) with zero external enzymes or cofactors, resistant to SDS-PAGE boiling and harsh washes, rapid high-yield conjugation at physiological conditions and low uM to nM protein concentrations.
+- Plain physiological PBS gate (hard rule): ZERO special buffers, cosolvents, additives, or narrow pH hacks. Must react cleanly across SpyCatcher's physiological operating window: standard PBS pH 5.5-8.0, 4-37 C, 150 mM NaCl, with balanced net charge / pI (avoiding extreme super-acidic charge traps).
+- Expression & dye handle: Simple soluble cytoplasmic expression in E. coli BL21(DE3) (monomeric, high yield, no inclusion bodies, zero native Cys in wild-type core) plus a single unique solvent-exposed engineered Cys (locked at E61C in our de novo family) for 1:1 maleimide-fluorophore labeling without disulfide dimerization or catalytic interference.
+- Size benchmark vs priority order: Full-length SpyCatcher003 is 113 aa (12.13 kDa; 116 aa / 12.39 kDa with N-terminal GAM cloning scar); minimal truncated SpyCatcher dN1dC1 is ~84-88 aa (~9.5 kDa). SpyTag003/SpyCatcher003 is our minimal performance floor, and long-term miniaturization below 9.5 kDa plus universal clash-free cargo attachment across N-term, C-term, and internal loops is our target differentiator. HOWEVER, strict optimization priority is:
+  Solubility & High-Yield Monomeric Expression > Compact Catcher Size,
+  with spontaneous room-temperature covalent bond formation treated as a binary Pass/Fail gate.
+- FTO / IP exclusion floor: Must avoid infringing SpyTag/SpyCatcher (001/002/003), SnoopTag/SnoopCatcher, DogTag/DogCatcher, and related commercial/academic covalent peptide-tag patents (< 30% sequence identity to blacklisted Catcher/Tag families and non-protected parent scaffolds).
+
+1.3 Round 1 Wet-Lab Ordering Strategy & Portfolio Constraints
+- Total synthesis budget cap: <= 20 ordered genes total (delivering amino-acid sequences only; synthesis vendor performs E. coli codon optimization).
+- Round 1 assay scope: Tested ONLY on protein termini (N- and C-terminal fusions) in Round 1. Round 1 experimental winners advance to Round 2 (internal protein loop insertion + directed evolution, SpyCatcher 001 -> 003 style).
+- Positive controls included inside the <= 20 gene cap: 2 literature control systems (SpyTag003/SpyCatcher003 and DogTag/DogCatcher, both cytoplasmic E. coli BL21(DE3) baselines; note that each control system requires Catcher + Tag-fusion genes, or shared reporter fusions, so gene accounting must be explicit).
+- Low-risk majority mandate: >= 10 of the <= 20 ordered genes MUST be low-risk, high-expression, high-probability workhorses designed specifically to match or beat SpyTag/SpyCatcher at protein termini. The remaining slots cover the 2 positive control systems and a small bounded set of higher-upside universal/anti-zip/ultra-mini shots.
+
+==============================================================================
+2. SIMULATION & COMPUTATIONAL METHODS (EXACT PROTOCOLS USED)
+==============================================================================
+
+- Structure & complex prediction:
+  (a) AlphaFold3 (AF3): 3 independent seeds x 5 diffusion samples = 15 models for holo (Catcher + Tag), apo1x (monomeric Catcher), apo2x (2x Catcher homodimerization / domain-swap screen), and single-Cys screens; 2 seeds x 5 samples = 10 models for the 42-row selectivity panel and natural split screening; 1 seed x 5 samples = 5 models with chimeric MSA (deep MSA on host sfGFP or 1HZH IgG1 Fc, single-sequence on de novo Catcher + Tag) for the 12-row tag-stem steric clearance panel. Interface confidence is scored by ipSAE (interaction prediction Score from Aligned Errors) and ipTM.
+  (b) Chai-1: 5 samples per system (single-sequence for de novo designs) as an orthogonal structure-prediction cross-check for apo cleft zipping, holo complex RMSD vs AF3, and apo2x dimerization.
+- Explicit-solvent apo MD (cleft stability & open/closed metastability):
+  OpenMM 8.6.1, Amber ff19SB + OPC 4-point water + 150 mM NaCl, exact dt = 2.0 fs (NO hydrogen mass repartitioning / HMR), Langevin thermostat at 310 K (30-50 ns) or 350 K (20 ns), Monte Carlo barostat at 1 bar. Protonation states assigned by PROPKA3 at pH 7.4 or pH 5.5 (specifically at pH 5.5 for az21, PROPKA3 protonates Glu53 -> GLH and Glu82 -> GLH, shifting net charge from -8 to -6). Cleft opening metrics: d_wall = minimum heavy-atom distance between cleft walls beta2 (residues 51-57) and beta4 (residues 82-87); n_HB_cross = continuous backbone H-bond count across the empty cleft; p_open (d_wall >= threshold, ~10.5-13.5 A depending on scaffold, with low cross-HBs); p_closed (zipped beta2-beta4 sheet).
+- Explicit-solvent catalytic Tetrahedral Intermediate (TI) MD:
+  OpenMM, Amber ff19SB + OPC + 150 mM NaCl, 300 K, 20.0 ns (dt = 1.0 or 1.5 fs), with DFT-ESP-parameterized sp3 tetrahedral intermediate covalently linking Lys_NZ to Asp_CG (TI_ASP_4H for Lys-Asp systems) or Asn_CG (TI_ASN for Lys-Asn systems). Key dynamical observables:
+  * p_dual_reach: fraction of frames where the catalytic Glu/Asp carboxylate simultaneously sits within 3.3 A of both the attacking Lys_NZ (proton donor) and the leaving Asp_OD2 / Asn_ND2 (proton acceptor).
+  * p_shuttle: fraction of frames simultaneously satisfying dual-reach AND clean proton-relay geometry without spectator trapping.
+  * waters_4A_nz: mean count of water oxygens within 4.0 A of Lys_NZ (dry catalytic micro-environment required to suppress Lys pKa and prevent hydrolysis/stall).
+  * hb_od1_prot / hb_od1_triad / hb_od1_water: mean H-bonds stabilizing the tetrahedral oxyanion OD1 from protein side chains (e.g., Tyr66-OH), catalytic triad, or water.
+- Hybrid QM/MM reaction-path energetics:
+  Cluster-in-point-charge-embedding (PCEM, ~3,200-3,550 MM point charges) extracted from 6 evenly spaced snapshots (t = 8-20 ns) of each 20 ns TI_ASP_4H trajectory. Relaxed 1D/2D reaction-coordinate scans at GFN2-xTB followed by single-point DFT refinement with GPU4PySCF at wB97X-D3BJ/def2-TZVP. Reported effective activation barrier (dft_tb300k_dag_eff) is the Boltzmann-weighted thermal average over valid snapshots at 300 K; dft_med_rxn is the median reaction energy (product minus reactant).
+- Enhanced-sampling 2D Replica-Exchange Umbrella Sampling (REUS) PMF (currently running):
+  40 windows spanning 2D collective variables (d_wall, n_HB_cross) with k_d = 1200 kJ/mol/nm^2, k_n = 7.0 kJ/mol, dt = 2.0 fs, ff19SB + OPC + 150 mM NaCl, 5.0 ns forward + 5.0 ns reverse per window (400 ns aggregate per system) analyzed via PyMBAR to extract true equilibrium DeltaG_open and DeltaG_ddagger_open.
+
+==============================================================================
+3. COMPLETE EVIDENCE TABLE #1: DE NOVO BETA-HAIRPIN CATCHER FAMILY (106 AA)
+==============================================================================
+
+3.1 Architecture, Catalytic Mechanism, and Reference Sequences
+Topology: De novo 106-aa (~12.41-12.69 kDa) 4-helix backing bundle (alpha1-alpha4, providing a 17-residue Tag-independent hydrophobic core: L4, I7, L8, L11, A14, A23, F24, L27, A28, Y30, L31, F35, V39, I62, I93, I96, F99, V100, I102, L103) fused to a 4-strand beta-cradle (beta1-beta4) that captures a shared 16-aa beta-hairpin Tag between strands beta2 (residues 51-57) and beta4 (residues 82-87).
+Catalytic machinery (Lys-Asp chemistry, 4-heavy-atom TI_ASP_4H):
+- Nucleophile: Catcher Lys95 (on alpha4)
+- Electrophile: Tag Asp13 (on beta-hairpin arm 2)
+- General acid-base shuttle: Catcher Glu87 (on beta4; PROPKA3 holo pKa = 7.66-8.09 vs 8.06 reference)
+- Dedicated oxyanion hole: Catcher Tyr66-OH (H-bonds directly to Tag Asp13 OD1 oxyanion in 94.3-95.5% of TI MD frames, unlike natural SpyCatcher where Glu77 itself participates in triad/oxyanion H-bonding).
+- Engineered single-Cys dye handle (locked): E61C (on alpha3 backside opposite the binding cleft; solvent-exposed rASA = 0.454-0.475; zero catalytic loss).
+
+Shared Tag Sequences (De Novo Family):
+- Core 16-aa beta-hairpin Tag (T2_core16, 1.87 kDa, 0 Cys):
+  RVSYRVSEGTYSDQVQ
+- Standardized 20-aa N/C-terminal stem (T2_stem20, 2.16 kDa):
+  GSRVSYRVSEGTYSDQVQGS
+- Standardized 22-aa internal-loop stem (T2_loop22, 2.28 kDa):
+  GSGRVSYRVSEGTYSDQVQGSG
+  (Note: In free 50 ns 310 K MD in explicit water, bare T2_core16 has mean DSSP beta-sheet fraction 0.407, mean end-to-end distance 11.08 A, final 3.95 A, p(d_NC < 6 A) = 0.229, and 94.7-99.1% persistence of inner hairpin H-bond pairs 3-14 and 5-12.)
+
+Full Catcher Sequences (all 106 aa, 0 native Cys) & Mutations Relative to res3:
+- res3 (106 aa, 12.50 kDa, pI 4.04, q7.4 = -16.21) [REFERENCE]:
+  DEKLEEILEKLENAETIEEYYEAFQELAKYLLEEFPDKVKDAKVTKDDENSVSLSIEVSQEIADKYKEYMEENFETTKQGNTVSAEESKEQFIEKIKKFVEILKES
+- bb08_s1_parent (106 aa, 12.41 kDa, pI 4.07, q7.4 = -15.21) [res3 + E86V, Q91A]:
+  DEKLEEILEKLENAETIEEYYEAFQELAKYLLEEFPDKVKDAKVTKDDENSVSLSIEVSQEIADKYKEYMEENFETTKQGNTVSAVESKEAFIEKIKKFVEILKES
+- mpnn3 (106 aa, 12.54 kDa, pI 3.88, q7.4 = -23.16) [res3 + 15 muts: K3E, N13E, Y21E, Q25K, K29E, E33K, K38L, D41S, K43E, T45E, K46R, N73H, T76V, Q79E, K97R]:
+  DEELEEILEKLEEAETIEEYEEAFKELAEYLLKEFPDLVKSAEVERDDENSVSLSIEVSQEIADKYKEYMEEHFEVTKEGNTVSAEESKEQFIEKIRKFVEILKES
+- az01 (106 aa, 12.65 kDa, pI 4.00, q7.4 = -19.21) [res3 + 5 anti-zip cleft muts: S53E, S55E, Q79K, T82E, S84E]:
+  DEKLEEILEKLENAETIEEYYEAFQELAKYLLEEFPDKVKDAKVTKDDENSVELEIEVSQEIADKYKEYMEENFETTKKGNEVEAEESKEQFIEKIKKFVEILKES
+- az18 (106 aa, 12.69 kDa, pI 3.90, q7.4 = -22.21) [res3 + 8 anti-zip muts: S53E, S55E, T76I, T77K, K78E, N81D, T82E, S84E]:
+  DEKLEEILEKLENAETIEEYYEAFQELAKYLLEEFPDKVKDAKVTKDDENSVELEIEVSQEIADKYKEYMEENFEIKEQGDEVEAEESKEQFIEKIKKFVEILKES
+- az21 (106 aa, 12.68 kDa, pI 4.41, q7.4 = -8.21) [az18 + 11 backside charge-balancing muts: E2Q, E5Q, E6K, E9Q, E15Q, E19Q, E22K, E26Q, E33K, E34Q, E105Q; 19 muts vs res3]:
+  DQKLQKILQKLENAQTIEQYYKAFQQLAKYLLKQFPDKVKDAKVTKDDENSVELEIEVSQEIADKYKEYMEENFEIKEQGDEVEAEESKEQFIEKIKKFVEILKQS
+- az31 (106 aa, 12.69 kDa, pI 4.09, q7.4 = -16.21) [az18 + 4 backside charge-balancing muts: E6K, E15Q, E19Q, E22K; 12 muts vs res3]:
+  DEKLEKILEKLENAQTIEQYYKAFQELAKYLLEEFPDKVKDAKVTKDDENSVELEIEVSQEIADKYKEYMEENFEIKEQGDEVEAEESKEQFIEKIKKFVEILKES
+
+Positive & Negative Control Sequences:
+- SpyCatcher003 (113 aa core = 12.13 kDa, pI 3.97, q7.4 = -15.09; 116 aa with N-term GAM = 12.39 kDa; Lys34, Glu80 in GAM numbering):
+  (GAM)VTTLSGLSGEQGPSGDMTTEEDSATHIKFSKRDEDGRELAGATMELRDSSGKTISTWISDGHVKDFYLYPGKYTFVETAAPDGYEVATPIEFTVNEDGQVTVDGEATEGDAHT
+  SpyTag003 (16 aa, 1.93 kDa, +3 net charge): RGVPHIVMVDAYKRYK
+  Literature benchmark: k = 5.5 +/- 0.6 x 10^5 M^-1 s^-1 at termini (>90% in 15 min at 10 nM), collapsing ~6,000-fold to 87-156 M^-1 s^-1 inside internal protein loops.
+- DogCatcher (104 aa core = 11.72 kDa, pI 5.67, q7.4 = -1.17; 107 aa with N-term GAM = 11.98 kDa; Lys12, Glu73 in GAM numbering):
+  (GAM)KLGEIEFIKVDKTDKKPLRGAVFSLQKQHPDYPDIYGAIDQNGTYQDVRTGEDGKLTFTNLSDGKYRLIENSEPPGYKPVQNKPIVSFRIVDGEVRDVTSIVPQ
+  DogTag (23 aa, 2.65 kDa, beta-hairpin): DIPATYEFTDGKHYITNEPIPPK
+  Literature benchmark: k = 760 +/- 20 M^-1 s^-1 at termini (>1.8 mM soluble), 1.0 +/- 0.08 x 10^3 M^-1 s^-1 in internal loops (loop-invariant, ~700x slower than Spy003 at termini).
+- v43_bb03 (de novo closed-trap negative control, ~106 aa, q7.4 = -10.0): Same beta-cradle family but zips its empty cleft tightly shut (6.64 cross-cleft H-bonds; never opens even at 350 K).
+- bb04_v04 (de novo open-cleft, water-flooded catalytically dead control, 102 aa): 0/15 AF3 and 0/5 Chai-1 zipped (d_wall = 17.13 A open), dual-oracle AF3+Chai-1 holo hit, but catalytic pocket floods with water in TI MD (2.638 waters within 4 A of Lys_NZ -> p_dual_reach = 0.000, p_shuttle = 0.000).
+
+3.2 Structural, Folding, and Anti-Zip Metrics (AF3 15 models, Chai-1 5 models)
+Format: ID | L_c / MW | pI / q7.4 | AF3 apo zipped (hb_zip/total of 15), med_d_wall, core_RMSD, pTM/core_pLDDT | max_hyd_patch (A2) | Chai-1 apo zipped (of 5), med_d_wall, core_RMSD | AF3 holo med_ipSAE (cat/15) | AF3 apo2x max_ipSAE / max_ipTM (med_ipTM) | PROPKA3 E87 pKa
+- res3  | 106 / 12.50 kDa | 4.04 / -16.21 | 12/15 zipped, 11.56 A, 0.73 A, 0.70 / 77.3* | n/a | 0/5, 12.96 A, 0.85 A (all-atom) | 0.907 (15/15) | 0.000 / 0.42 | ~8.06 ref
+- mpnn3 | 106 / 12.54 kDa | 3.88 / -23.16 | 10/15 zipped, 10.81 A, 0.59 A, 0.69 / 78.0* | n/a | 5/5, 5.50 A, 3.69 A (all-atom)  | 0.894 (15/15) | 0.012 / 0.45 | 8.06
+- az01  | 106 / 12.65 kDa | 4.00 / -19.21 | 3/15 hb_zip (5/15 tot), 14.48 A, 0.53 A, 0.65 / 83.2 | n/a | 0/5, 12.32 A, 0.68 A | 0.898 (15/15) | 0.000 / 0.32 (0.27) | 7.88
+- az18  | 106 / 12.69 kDa | 3.90 / -22.21 | 0/15 hb_zip (0/15 tot), 12.91 A, 0.47 A, 0.66 / 84.0 | n/a | 0/5 hb (3/5 narrow), 10.21 A, 0.76 A | 0.883 (15/15) | 0.166 / 0.62 (0.39) | 7.92
+- az21  | 106 / 12.68 kDa | 4.41 /  -8.21 | 7/15 hb_zip (9/15 tot),  5.98 A, 1.02 A, 0.69 / 87.4 |  83.6 A2 | 0/5 hb (3/5 narrow), 10.89 A, 0.84 A | 0.889 (15/15) | 0.013 / 0.47 (0.38) | 8.09
+- az31  | 106 / 12.69 kDa | 4.09 / -16.21 | 3/15 hb_zip (6/15 tot), 12.14 A, 0.52 A, 0.67 / 85.2 | 126.2 A2 | 0/5 hb (1/5 narrow), 11.08 A, 0.73 A | 0.878 (15/15) | 0.071 / 0.55 (0.37) | 7.66
+(*For res3 and mpnn3, 77.3 and 78.0 are overall apo med_pLDDT; for az01/18/21/31, core_pLDDT is shown with overall apo pLDDT 73.6, 75.0, 77.9, 75.8. Note: In apo2x, AF3 produces low-confidence domain-swap tails with med_PAE 20-24 A so apo2x max_ipTM is 0.32-0.62 even while apo2x max_ipSAE is 0.000-0.166 and Chai-1 apo2x max_ipSAE = 0.000 / max_ipTM = 0.17-0.25 on res1/mpnn3/bb04_v04. Also note: removing K77_E78 while reducing charge on res3 caused a catastrophic beta3-flip misfold in AF3 [az23/az29: core_RMSD = 3.39-3.42 A, b34_RMSD = 21.4-21.9 A], proving K77-E78 is essential for native beta3-beta4 hairpin topology in charge-balanced variants.)
+
+3.3 Explicit-Solvent Apo MD (Amber ff19SB + OPC + 150 mM NaCl, dt = 2.0 fs, 0 HMR)
+- SpyCatcher003 (closed start, 50 ns, 310 K, pH 7.4, q=-15): p_open = 0.000, p_closed = 1.000, 0 transitions, d_wall = 6.54 A, n_HB_cross = 6.43, core_RMSD = 2.50 A, rigid_tag_clashes = 52.1. (Natural fast Catcher starts auto-inhibited closed in AF3 and stays closed over 50 ns unbiased MD; its open-start 50 ns control is currently running on Colab A100.)
+- v43_bb03 (closed-trap control, OPEN start, 50 ns, 310 K, pH 7.4, q=-10): COLLAPSED SHUT: p_open = 0.034, p_closed = 0.000 (intermediate collapsed), d_wall = 10.93 A (min 8.01 A), n_HB_cross = 0.86, core_RMSD = 0.90 A, rigid_tag_clashes = 33.0. (In prior closed-start 350 K 20 ns MD, v43_bb03 stayed 100% locked closed: max d_wall = 6.80 A, 6.64 HBs, p_open = 0.000.)
+- res3 (closed start, 50 ns, 310 K, pH 7.4): p_open = 0.000, p_closed = 0.926, 0 transitions, d_wall = 6.30 A, n_HB_cross = 2.52, core_RMSD = 1.55 A, clashes = 56.4.
+- res3 (closed start, 20 ns, 350 K, pH 7.4): p_open = 0.000, p_closed = 0.690, 0 transitions, d_wall = 6.58 A, n_HB_cross = 2.25, core_RMSD = 1.86 A. (Open-start 50 ns 310 K control queued on Colab.)
+- mpnn3 (closed start, 50 ns, 310 K, pH 7.4): p_open = 0.000, p_closed = 1.000, 0 transitions, d_wall = 5.30 A, n_HB_cross = 4.74, core_RMSD = 1.57 A, clashes = 63.2.
+- mpnn3 (open start, 35.6 ns, 310 K, pH 7.4): p_open = 1.000 (0.997 full), p_closed = 0.000, d_wall = 18.05 A, n_HB_cross = 0.012, core_RMSD = 1.08 A, n_HB_b3b4 = 1.48, clashes = 9.6.
+- az01 (open start, 50 ns, 310 K, pH 7.4): p_open = 1.000, p_closed = 0.000, d_wall = 21.55 A, n_HB_cross = 0.014, core_RMSD = 2.12 A, clashes = 17.8.
+- az01 (closed start, 50 ns, 310 K, pH 7.4): p_open = 0.000, p_closed = 1.000, 0 transitions, d_wall = 5.42 A, n_HB_cross = 4.27, core_RMSD = 1.45 A, clashes = 52.3. (Demonstrates clear 50 ns kinetic hysteresis!)
+- az18 (open start, 32.5 ns, 310 K, pH 7.4): p_open = 0.894 (0.929 in full checkpoint), p_closed = 0.000, d_wall = 17.84 A, n_HB_cross = 0.028, core_RMSD = 1.31 A, n_HB_b3b4 = 1.89, clashes = 16.8.
+- az21 (open start, 30 ns, 310 K, PLAIN PBS pH 7.4, q=-8): p_open = 0.8333, p_closed = 0.000, 0 transitions, d_wall = 12.49 A, n_HB_cross = 0.031, core_RMSD = 0.975 A, n_HB_b3b4 = 2.89, clashes = 18.4.
+- az21 (open start, 30 ns, 310 K, PLAIN PBS pH 5.5, PROPKA3 Glu53->GLH & Glu82->GLH, q=-6): p_open = 0.8617, p_closed = 0.000, 0 transitions, d_wall = 11.68 A, n_HB_cross = 0.058, core_RMSD = 1.092 A, n_HB_b3b4 = 4.505 (stronger beta3-beta4 hairpin at pH 5.5!), clashes = 20.5.
+
+3.4 Explicit-Solvent Catalytic TI MD (20 ns, 300 K, Amber ff19SB + OPC)
+Format: System | Variant | core_RMSD | p_dual_reach | p_shuttle | waters_4A_nz | hb_OD1 (prot / triad / water) | toggle_trans
+- SpyCatcher003 (control) | TI_ASP_4H | 4.55 A* | 0.651 | 0.586 | 0.000 | 0.000 / 0.983 / 0.000 | n/a (*high RMSD from disordered 21-aa N-tail)
+- SpyCatcher001 4MLI (rep1/2) | TI_ASP_4H | 1.28 / 1.36 A | 0.563 / 0.511 | 0.460 / 0.431 | 0.000 / 0.000 | 0.000 / 0.980 / 0.000 | n/a
+- DogCatcher (rep1/2) | TI_ASN | 1.03 / 1.04 A | 0.185 / 0.127 | 0.108 / 0.047 | 0.000 / 0.000 | 0.000 / 0.000 / 0.000 | n/a
+- SnoopCatcher (rep1) | TI_ASN | 0.95 A | 0.115 | 0.078 | 0.000 | 0.000 / 0.000 / 0.000 | n/a
+- mpnn3 | TI_ASP_4H | 0.97 A | 0.905 | 0.802 | 0.013 | 0.955 (Y66) / 0.000 / 0.000 | 11
+- res3  | TI_ASP_4H | 1.08 A | 0.803 | 0.535 | 0.117 | 0.943 (Y66) / 0.000 / 0.133 | 13
+- bb08_s1_parent (MC_4H 20ns) | MC_4H | 0.99 A | 0.200 (0.283 equil) | 0.128 (0.191 equil) | 0.028 | 0.506 (Y66) / 0.394 / 0.000 | n/a
+- bb04_v04 (DOA control) | TI_ASP_4H | 1.01 A | 0.000 | 0.000 | 2.638 (FLOODED) | 0.902 / 0.000 / 0.818 | 0
+- Note: az21 and az18 20 ns TI_ASP_4H catalytic MD runs are currently executing on GPU (az21 at 9.65/20 ns).
+
+3.5 Hybrid QM/MM Energetics (GPU4PySCF wB97X-D3BJ/def2-TZVP // GFN2-xTB PCEM, 6 snapshots each)
+CRITICAL METHODOLOGY DIFFERENCE: Natural controls Spy003 and 4MLI use neutral 4-proton TI_ASP_4H (QM q_total = 0; Glu77 acts directly in both proton relay and oxyanion stabilization), whereas de novo bb08_s1/res3/mpnn3 use the dedicated Tyr66-OH oxyanion hole protocol OXYANION_YOH_3H (QM q_total = -1; anionic oxyanion stabilized by neutral Tyr66-OH, Glu87 relays the proton):
+- Spy003 control (TI_ASP_4H, q=0, 5/6 valid): dft_tb300k_TS1 = 12.33, TI = -6.16, TS2 = 21.44, dft_tb300k_dag_eff = 21.44 kcal/mol (p25 = 29.11), dft_med_rxn = +4.96 kcal/mol.
+- 4MLI / Spy001 control (TI_ASP_4H, q=0, 6/6 valid): TS1 = 9.27, TI = -9.17, TS2 = 16.73, dft_tb300k_dag_eff = 23.81 kcal/mol (p25 = 24.75), dft_med_rxn = -3.19 kcal/mol.
+- DogCatcher control (TI_ASN_5H, q=0, 6/6 valid): TS1 = 34.70, TI = +6.61, TS2 = 39.13, dft_tb300k_dag_eff = 39.12 kcal/mol (p25 = 44.05), dft_med_rxn = +3.40 kcal/mol. (Calibration note: Dog 5H protocol overestimates absolute barrier, so 5H QM/MM was NOT used to gate Asn Catchers.)
+- mpnn3 (OXYANION_YOH_3H, q=-1, 6/6 valid): dft_tb300k_TS1 = -2.14, TI = -10.53, TS2 = 13.78, dft_tb300k_dag_eff = 13.78 kcal/mol (p25 = 25.79; per-snap dag_eff = 13.78, 24.78, 28.81, 35.31, 38.58, 39.85 kcal/mol), dft_med_rxn = -10.15 kcal/mol.
+- res3 (OXYANION_YOH_3H, q=-1, 6/6 valid): dft_tb300k_TS1 = -3.07, TI = -24.44, TS2 = 1.45, dft_tb300k_dag_eff = 2.13 kcal/mol (p25 = 8.12; per-snap dag_eff = 2.13, 7.44, 10.16, 17.98, 27.62, 33.50 kcal/mol; median ~14.07 kcal/mol), dft_med_rxn = -9.08 kcal/mol.
+- bb08_s1_parent (OXYANION_YOH_3H, q=-1, 5/6 valid): dft_tb300k_TS1 = -9.17, TI = -17.24, TS2 = 0.40, dft_tb300k_dag_eff = 0.40 kcal/mol (p25 = 1.30; valid snaps = 0.23, 1.30, 3.50, 5.67, 13.29 kcal/mol), dft_med_rxn = -21.84 kcal/mol.
+  (NOTE: Negative DFT TS1 values relative to reactant in q=-1 PCEM reflect that starting from the pre-ionized/anionic TI reference state omits the thermodynamic DeltaG_pKa cost to generate the neutral Lys-NH2 + protonated Asp-COOH/anionic oxyanion state in the pocket! See Caveat (i) in Section 3.9.)
+
+3.6 Calibrated 42-Row Selectivity Benchmark (AF3, 10 models per pair)
+Peptides tested: Cognate Tag, Own Scramble (tag_scr_v2 = GDQSEVVRYQSRTVSY for de novo family), Cross-Tag (SpyTag003 or T2), FLAG_2x (DYKDDDDKDYKDDDDK), HA_16 (YPYDVPDYAYPYDVPD), Myc_16 (EQKLISEEDLEQKLIS), GS_linker16 (GGGGSGGGGSGGGGSG). Values below are med_ipSAE (cat_pass/10):
+- SpyCatcher003 (WT MSA): Cognate SpyTag003 = 0.645 (4/10) | own_scr = 0.017 (0/10) | cross T2 = 0.022 (0/10) | FLAG_2x = 0.000 | HA_16 = 0.025 | Myc_16 = 0.023 | GS_16 = 0.013.
+- DogCatcher (WT MSA): Cognate DogTag = 0.786 (10/10) | own_scr = 0.016 (0/10) | cross SpyTag003 = 0.714 (1/10 catalytic hit!) | FLAG_2x = 0.000 | HA_16 = 0.031 | Myc_16 = 0.239 | GS_16 = 0.019.
+- res3 (single_seq): Cognate T2 = 0.908 (10/10) | own_scr (tag_scr_v2) = 0.193 (0/10) | cross SpyTag003 = 0.026 (0/10) | FLAG_2x = 0.000 | HA_16 = 0.023 | Myc_16 = 0.200 | GS_16 = 0.016.
+- az18 (single_seq): Cognate T2 = 0.885 (10/10) | own_scr = 0.612 (0/10; 9 beta3 HBs, 0 beta4 HBs!) | cross SpyTag003 = 0.053 | FLAG_2x = 0.000 | HA_16 = 0.049 | Myc_16 = 0.360 | GS_16 = 0.022.
+- az21 (single_seq): Cognate T2 = 0.889 (10/10) | own_scr = 0.649 (0/10; 9 beta3 HBs, 0 beta4 HBs!) | cross SpyTag003 = 0.047 | FLAG_2x = 0.021 | HA_16 = 0.125 | Myc_16 = 0.326 | GS_16 = 0.025.
+- az31 (single_seq): Cognate T2 = 0.880 (10/10) | own_scr = 0.689 (0/10; 9 beta3 HBs, 0 beta4 HBs!) | cross SpyTag003 = 0.083 | FLAG_2x = 0.000 | HA_16 = 0.096 | Myc_16 = 0.303 | GS_16 = 0.023.
+
+3.7 Chimeric-MSA Tag-Stem Steric Clearance Panel (12 Rows, AF3 1 seed x 5 samples)
+All 12 host proteins folded cleanly (host_body_med_pLDDT = 89.0-91.7):
+- az21 + sfGFP_Nterm_bare16: best_ipSAE_tag = 0.694 (med 0.634), nontag = 0.042, 0 clashes, d_K95_D13 = 3.186 A, triad_ok = YES.
+- az21 + sfGFP_Nterm_stem20: best_ipSAE_tag = 0.405 (med 0.362), nontag = 0.000, 1 clash (2.132 A), d_K95_D13 = 29.042 A (REVERSED ORIENTATION!), triad_ok = NO.
+- az31 + sfGFP_Nterm_stem20: best_ipSAE_tag = 0.392 (med 0.364), nontag = 0.000, 1 clash (2.054 A), d_K95_D13 = 29.056 A (REVERSED ORIENTATION!), triad_ok = NO.
+- az21 + sfGFP_Cterm_bare16: best_ipSAE_tag = 0.454 (med 0.244), nontag = 0.242, 0 clashes, d_K95_D13 = 3.329 A, triad_ok = YES.
+- az21 + sfGFP_Cterm_stem20: best_ipSAE_tag = 0.651 (med 0.633), nontag = 0.324, 0 clashes, d_K95_D13 = 26.382 A (REVERSED ORIENTATION!), triad_ok = NO.
+- az31 + sfGFP_Cterm_stem20: best_ipSAE_tag = 0.613 (med 0.605), nontag = 0.293, 0 clashes, d_K95_D13 = 26.302 A (REVERSED ORIENTATION!), triad_ok = NO.
+- az21 + 1HZH_HC_C_bare16 (IgG1 heavy-chain C-term): best_ipSAE_tag = 0.370 (med 0.351), nontag = 0.067, 0 clashes, d_K95_D13 = 3.344 A, triad_ok = YES.
+- az21 + 1HZH_HC_C_stem20: best_ipSAE_tag = 0.464 (med 0.453), nontag = 0.021, 0 clashes, d_K95_D13 = 3.235 A, triad_ok = YES.
+- az21 + sfGFP_172_stem20 (internal loop): best_ipSAE_tag = 0.613 (med 0.603), nontag = 0.016, 0 clashes, d_K95_D13 = 3.225 A, triad_ok = YES.
+- az21 + sfGFP_172_loop22 (internal loop): best_ipSAE_tag = 0.728 (med 0.726), nontag = 0.019, 0 clashes (min_dist 4.447 A), d_K95_D13 = 3.227 A, triad_ok = YES.
+- az21 + sfGFP_172_GP20 (GP-flanked loop): best_ipSAE_tag = 0.784 (med 0.784), nontag = 0.096, 0 clashes, core_RMSD = 0.897 A, d_K95_D13 = 3.229 A, triad_ok = YES.
+- az21 + 1HZH_CH3_S428_loop22 (IgG1 CH3 loop): PASSED ALL GATES: best_ipSAE_tag = 0.776 (med 0.780), nontag = 0.016, 0 clashes (min_dist 3.194 A), d_K95_D13 = 3.277 A, triad_ok = YES.
+(Note also from earlier 5-residue GGGGS loop benchmarking: res3 achieved sfGFP-172 = 0.743, IgG1 CH3 = 0.793, IgG1 HC_C = 0.648; mpnn3 achieved sfGFP-172 = 0.761, IgG1 CH3 = 0.785, IgG1 HC_C = 0.668; az01 achieved sfGFP-172 = 0.623, sfGFP-22 = 0.724, Halo-loop = 0.783, IgG1 CH3 = 0.750, IgG1 HC_C = 0.519, all with 0 clashes.)
+
+3.8 Single-Cys Site-Specific Maleimide Handle Screening (AF3, 15 models each)
+- az21__E61C (LOCKED): holo_med_ipSAE = 0.8845, 15/15 catalytic pass, WT-vs-Cys core RMSD = 0.389 A, apo2x_max_ipSAE = 0.0000, apo2x_min_Cys_Cys = 3.788 A (NO disulfide!), apo1x_med_Cys_rASA = 0.454.
+- az18__E61C: holo_med_ipSAE = 0.8727, 15/15 catalytic pass, WT-vs-Cys core RMSD = 0.318 A, apo2x_max_ipSAE = 0.0130, apo1x_med_Cys_rASA = 0.475 — CAVEAT: apo2x_min_Cys_Cys = 2.141 A in at least 1/15 homodimer models (disulfide risk if concentrated without reducing agent prior to labeling; az21__E61C is cleanly superior at 3.788 A).
+- D37C (PERMANENTLY DISQUALIFIED): On az18__D37C, kills holo catalysis completely (0/15 cat, holo_med_ipSAE = 0.183) and forms a constitutive intermolecular disulfide (min_Cys_Cys = 2.114 A); on az21__D37C, drops catalysis to 10/15 and forms a constitutive disulfide (min_Cys_Cys = 1.984 A, apo2x_max_ipSAE = 0.108).
+
+3.9 Five Open Caveats & Vulnerabilities in the De Novo Family (Zero Spin)
+(i) DFT QM/MM Reference-State Delta-pKa Gap: Our OXYANION_YOH_3H (q=-1) protocol starts from an anionic oxyanion reference state, yielding artificially low/negative TS1 values (-2.1 to -9.2 kcal/mol) and low Boltzmann-weighted barriers (0.4-13.8 kcal/mol) while hiding the thermodynamic DeltaG_pKa cost to transfer/remove a proton from the pocket at pH 7.4 (and individual snapshots span a wide 2.1-33.5 kcal/mol on res3 and 13.8-39.9 kcal/mol on mpnn3). Therefore, absolute barriers CANNOT yet be directly equated to Spy003's q=0 TI_ASP_4H (21.44 kcal/mol) without a rigorous proton-state / Delta-pKa thermodynamic cycle calibration. Moreover, because Tyr66-OH is the oxyanion hole and Glu87 is the general acid-base, we must red-team whether this mechanism actually operates cleanly across plain PBS pH 5.5-8.0 (especially at pH 5.5 if Asp13/Glu87/Lys95 protonation shifts, or if Lys95 remains protonated at pH 5.5-7.4).
+(ii) 50 ns Unbiased Apo MD Kinetic Hysteresis: In 50 ns unbiased MD at 310 K, az01 stays 100% open when started open and 100% closed when started closed (0 transitions either way), and res3/mpnn3 stay 69-100% closed when started closed even at 350 K (20 ns). Until our running 40-window 2D REUS PMF finishes, we do NOT yet know whether the closed state is a shallow, fast-exchanging Spy003-like autoinhibited state (DeltaG_open <= 2.5 kcal/mol) or a fatal kinetic trap (DeltaG_open > 5 kcal/mol) — nor whether an open dynamic beta3-beta4 flap (as in az18/az21, where p_open = 0.83-0.93 and beta3-beta4 HBs drop to 1.9-2.9 at pH 7.4) suffers proteolysis or lower thermal stability in E. coli BL21(DE3).
+(iii) Size Gap vs Miniaturization Target: At 106 aa (12.50-12.69 kDa), the de novo beta-hairpin Catcher is essentially the SAME molecular weight as full-length SpyCatcher003 (113 aa, 12.13 kDa; 116 aa / 12.39 kDa with GAM), and ~3.1 kDa LARGER than minimal truncated SpyCatcher dN1dC1 (~9.5 kDa). Truncating it below 9.5 kDa (~75-85 aa) has not yet been tested and risks destabilizing the 4-helix backing core or folding kinetics.
+(iv) Beta3-Edge Electrostatic Stickiness on Anti-Zip Variants: Installing the negative anti-zip mutations S53E/S55E (plus T82E/S84E) on az18/az21/az31 created non-catalytic electrostatic sticking to Arg-rich scrambled peptide tag_scr_v2 (med_ipSAE = 0.612-0.689, 9 beta3 HBs, 0 beta4 HBs, 0/10 catalytic) and slightly raised Myc_16 background (0.303-0.360) relative to parent res3 (tag_scr_v2 = 0.193, Myc_16 = 0.200). Could S53E/S55E act as a non-productive competitive sink or cause off-target binding to basic patches in cell lysates or antibody CDRs/Fc?
+(v) Termini Stem-20 Orientation Reversal Anomaly: In 1-seed AF3 chimeric-MSA runs, adding a 2-residue GS flank (stem20 = GSRVSYRVSEGTYSDQVQGS) to sfGFP N-term or C-term caused both az21 and az31 to bind the Tag in a REVERSED non-catalytic orientation (d_K95_D13 = 26.3-29.1 A, 0/5 catalytic), even though bare16 on sfGFP N/C-term, stem20 on IgG1 HC_C, and loop22/GP20 on sfGFP-172 and IgG1 CH3 all docked in the exact catalytic orientation (3.19-3.34 A). Is this a 1-seed AF3 sampling artifact driven by pseudo-palindromic symmetry in RVSYRVSEGTYSDQVQ (both arms have Val/Ser/Tyr/Gln repeats), or a real physical risk of off-register / inverted binding at protein termini?
+
+==============================================================================
+4. COMPLETE EVIDENCE TABLE #2: FTO-CLEAN LINEAR-TAG TERMINI WORKHORSE TRACK
+==============================================================================
+
+4.1 Rationale for a Linear-Tag Termini Workhorse Track
+SpyTag003/SpyCatcher003 achieves 5.5 x 10^5 M^-1 s^-1 at protein termini because a short linear beta-strand Tag docks directly onto a rigid, pre-folded beta-sandwich (Ig-like CnaB/CnaA fold) without needing hairpin nucleation or beta-flap opening. Because Round 1 tests ONLY at protein termini and requires >= 10/20 low-risk workhorses to reliably beat SpyTag/SpyCatcher at termini, an FTO-clean linear-tag Catcher family is critical to complement (and de-risk) our de novo beta-hairpin Catchers.
+
+4.2 Currently Validated Sole Linear-Tag Workhorse: t5_r8_A0A016QLI0_478
+- Source & FTO: Natural bacterial Ig-like domain from Pfam PF01345 (DUF11 / CLIPPER family), UniProt A0A016QLI0 (residues 466-584, Deinococcus phoenicis), N-terminal strand split (N_tag).
+  FTO sequence identity vs all patented Catchers/Tags (Spy/Snoop/Dog/R2/Sdy/Pil): max 25.2% Catcher identity, max 26.1% Tag identity (FTO-clean; 0 Cys in both Catcher and Tag).
+- Exact Sequences & Properties:
+  * t5_r8 Catcher (106 aa, 11.09 kDa, pI 4.64, q7.4 = -3.16, 0 Cys):
+    PVAQGETLTYTLKVRNPYSRPLTGVTVQDPLPAHVDFVTASGGGIAGGQSGAQVVTWTLEALAPGETRTFTVTAKVSERAVDGESLKNTFNLISTELPTPLPSNEV
+  * t5_r8 Linear Tag (13 aa, 1.47 kDa, 0 Cys):
+    PELLKTVSPEPTR
+  * Standardized 19-aa termini stem (t5_r8_stem19, 1.87 kDa):
+    GSGPELLKTVSPEPTRGSG
+  * Catalytic triad (Lys-Asn with Asp catalytic acid, TI_ASN chemistry): Tag Lys5 (full 470), Catcher Asp29 (full 507), Catcher Asn88 (full 566). Intact AlphaFoldDB pocket burial: mean_triad_rASA = 0.005 (ultra-dry!).
+- AF3 Structural Validation (10 models each, WT MSA):
+  * Holo: 10/10 catalytic triad pass, med_ipSAE = 0.616 (max 0.704), med_ipTM = 0.795 (max 0.810), med_pTM = 0.84, med_pLDDT = 91.37, med d(K5_NZ, N88_CG) = 2.764 A, med d(D29, N88) = 2.410 A, Burgi-Dunitz = 62-77 deg, 0 clashes.
+  * Apo1x (monomeric Catcher): med_pTM = 0.88, med_pLDDT = 93.04 (rock-solid rigid pre-folded beta-sandwich, zero cleft zipping!).
+  * Apo2x (homodimer/domain-swap): max_ipSAE = 0.000, med_ipTM = 0.16 (cleanly monomeric!).
+  * Internal loops (as expected for a 31.3 A extended linear strand): loop_gfp med_ipSAE = 0.012 (max 0.072), loop_halo = 0.000 -> STRICTLY TERMINI-ONLY WORKHORSE.
+- Explicit-Solvent Catalytic TI_ASN MD (20 ns, 300 K, ff19SB + OPC):
+  * core_RMSD = 1.392 A (max 1.836 A), mean_waters_4A_nz = 0.005 (bone-dry pocket!), p_dual_reach = 0.1671 (matches natural DogCatcher 0.127-0.185 and beats SnoopCatcher 0.115!), p_shuttle = 0.060 (vs Dog 0.047-0.108, Snoop 0.078), p_acid_near_lys(<3.3A) = 0.9975, hb_OD1_triad = 0.998, n_toggle_transitions = 2.
+  * Potential single-Cys backside handles identified structurally (S50C/E60C), pending apo2x single-Cys AF3 confirmation.
+  * Size note: 106 aa = 11.09 kDa (already ~1.0-1.3 kDa smaller than full SpyCatcher003, though still above 9.5 kDa dN1dC1).
+
+4.3 Failure Autopsy of Follow-Up Natural Split Screen (14 Candidates -> 0/14 Pass) & Portfolio Gap
+To widen our linear termini pool, we screened 14 additional FTO-clean natural split candidates (8 from PF01345, 87-113 aa; 6 from PF24346, 88-92 aa) in AF3 (holo + apo1x + apo2x). ALL 14 FAILED AF3 triad-burial & monomeric gating (0/14 pass):
+- PF24346 (6 candidates from Flavobacterium seoulense, 88-92 aa) PERMANENTLY RETIRED: Despite high AF3 folding/binding confidence (holo med_ipTM = 0.835-0.870, max_ipSAE = 0.478-0.756, apo1x pLDDT = 94.1-96.0), 0/10 models passed catalytic triad burial in all 6 candidates. Root cause: PF24346's 7-strand CnaA fold lacks a hydrophobic lid over the N-terminal split strand, leaving holo_mean_triad_rASA = 0.160-0.226 and the reactive Tag Lys highly solvent-exposed (rASA = 0.34-0.46), which prevents hydrophobic dielectric desolvation of Lys-NH3+ and kills spontaneous catalysis.
+- PF01345 (8 candidates, 87-113 aa) failed for fixable/selectable reasons:
+  * t5_r19 (90 aa) and t5_r21 (89 aa, Bacillus gaemokensis) passed 8/10 and 3/10 triad geometry (t5_r21 pocket rASA = 0.067), but BOTH suffered severe apo2x domain-swapped homodimerization (apo2x max_ipSAE = 0.687 and 0.617, max_ipTM = 0.770).
+  * t5_r12 (108 aa, D. phoenicis) was borderline (3/10 triad pass, holo_mean_triad_rASA = 0.055, max_ipSAE = 0.604, apo2x max_ipSAE = 0.299 / max_ipTM = 0.450).
+  * t5_r9, r10, r11, r13, r16 failed triad geometry/burial (0-1/10 triad pass, holo_mean_triad_rASA = 0.117-0.265, or min d_NZ_CG = 4.38-5.05 A).
+- CRITICAL PORTFOLIO GAP: Right now we have ONLY ONE fully validated linear termini workhorse (t5_r8_A0A016QLI0_478) plus 4-5 validated variants of a SINGLE de novo beta-hairpin scaffold family (res3, mpnn3, az01, az18, az21, az31, all sharing the same T2 tag). We urgently need to decide how to build a genuinely low-risk, diversified >= 10/20 "beat-Spy at termini" gene set — combining (a) wider PF01345 dry-pocket mining (pre-filtering on AFDB triad_rASA <= 0.05, >= 4 apolar lid contacts, 0 Cys, FTO < 30%), (b) engineered compact/solubilized t5_r8 variants (including Asp-vs-Asn chemistry or interface affinity maturation for faster k_on), (c) our most rock-solid de novo termini leads (res3/az21/mpnn3/az18), and/or (d) de novo linear-tag beta-sandwich Catchers.
+
+==============================================================================
+5. IN-FLIGHT COMPUTE SUMMARY (LIVE JOBS RUNNING NOW)
+==============================================================================
+
+1. Explicit-solvent catalytic TI_ASP_4H MD + pH sweeps (A100 80GB):
+   - Active: az21_ti_4h (20 ns, 300 K; currently 9.65/20 ns) -> automatically followed by az18_ti_4h (20 ns) -> az31 apo pH 7.4 (30 ns) & pH 5.5 (30 ns), az31_ti_4h (20 ns), and az21_apo_closed_310K (50 ns hysteresis check).
+2. Enhanced-sampling 40-window 2D REUS PMF (2x RTX 4090):
+   - Active: SpyCatcher003 2D REUS PMF (forward 5.0 ns at 94% -> reverse 5.0 ns, MBAR) -> queued sequentially for az01 -> v43_bb03 (closed-trap control) -> az18 -> res3. This will give exact equilibrium DeltaG_open and DeltaG_ddagger_open across our controls and de novo variants.
+3. Colab A100 Stage-1 Apo MD Controls (50 ns / 20 ns):
+   - Active: SpyCatcher003 open-start 310 K (50 ns) -> queued: az01 closed-start 350 K (20 ns), bb04_v04 open-start 310 K (50 ns) & 350 K (20 ns), res3 open-start 310 K (50 ns).
+
+==============================================================================
+6. THREE HIGH-VALUE AUDIT QUESTIONS FOR THE INDEPENDENT COLLEAGUE
+==============================================================================
+
+Q1. RUTHLESS BIOPHYSICAL & CHEMICAL RED-TEAM OF OUR LEAD FAMILIES
+Scrutinize every realistic wet-lab failure mode in our de novo 106-aa beta-hairpin family (res3, mpnn3, az01, az18, az21, az31) and our PF01345 linear workhorse (t5_r8):
+(a) Tyr66-OH oxyanion hole + Glu87 + Lys95 + Tag Asp13 catalysis in plain PBS pH 5.5-8.0: How severely does our q=-1 (OXYANION_YOH_3H) vs q=0 (TI_ASP_4H) DFT reference-state mismatch distort the apparent barriers, what is the exact thermodynamic Delta-pKa correction needed to compare against Spy003/4MLI, and what is the real risk that Tyr66-OH + Asp13 stalls at pH 7.4 or pH 5.5 (e.g., Lys95 pKa too high, Asp13 stuck deprotonated, or Tyr66-OH not acidic/positioned enough compared to SpyCatcher's Glu77)?
+(b) Open/closed cleft metastability vs apo fold stability: In our de novo beta-cradle, is the greater wet-lab risk kinetic trapping in the closed state (res3/mpnn3) OR proteolysis/aggregation/entropy loss from a dynamic open beta3-beta4 flap (az18/az21)? What exact DeltaG_open and DeltaG_ddagger_open values from the running 2D REUS PMF would separate a fast Spy003-like autoinhibited Catcher from a kinetically dead trap?
+(c) S53E/S55E beta3-edge stickiness (tag_scr_v2 med_ipSAE = 0.61-0.69 on az18/az21/az31 vs 0.19 on res3) AND the sfGFP N/C-term stem20 orientation reversal (d_K95_D13 = 26-29 A on az21/az31 vs 3.2 A on bare16/loop22): Are these benign AF3 artifacts, or genuine biophysical red flags (electrostatic non-productive sink / pseudo-palindromic tag reversal in RVSYRVSEGTYSDQVQ) that require tag symmetry-breaking or beta3 retuning BEFORE ordering genes?
+(d) Size & t5_r8 kinetics: For t5_r8 (106 aa / 11.09 kDa, Lys-Asn + Asp29), what is the realistic wet-lab rate-constant ceiling for an un-evolved natural PF01345 split domain (likely Dog/Spy001-class 10^2-10^3 M^-1 s^-1 rather than Spy003's 5.5x10^5 M^-1 s^-1), and can it plausibly beat SpyCatcher003 at termini in Round 1 without interface electrostatic/hydrophobic maturation?
+
+Q2. OPTIMAL ROUND 1 <= 20-GENE PORTFOLIO DESIGN (>= 10/20 LOW-RISK "BEAT-SPY AT TERMINI" WORKHORSES)
+Given a strict total cap of <= 20 ordered genes (AA sequences only, cytoplasmic E. coli BL21(DE3), tested ONLY at N/C termini in Round 1, with 2 positive control systems SpyTag003/SpyCatcher003 and DogTag/DogCatcher):
+(a) Give an EXACT integer gene-budget allocation (counting EVERY Catcher gene AND EVERY Tag-reporter fusion gene — e.g., how many shared Tag-sfGFP / Tag-MBP termini reporters vs distinct Catchers — so the sum is strictly <= 20 genes and obeys >= 10/20 low-risk termini workhorses!).
+(b) How should we construct the >= 10 low-risk termini workhorse pool given that we currently have only 1 validated PF01345 linear Catcher (t5_r8) plus 1 de novo beta-hairpin scaffold family (res3/mpnn3/az18/az21)? Specifically: how many slots should go to widened PF01345 natural splits (and engineered t5_r8 variants) vs our best de novo beta-hairpin termini leads (res3 vs az21 vs az18 vs mpnn3, with/without E61C) vs fresh de novo linear-tag Catchers?
+(c) Miniaturization decision (< 9.5 kDa): Should Round 1 spend any of the <= 20 genes attempting aggressive < 9.5 kDa truncation (e.g., trimming N/C helices/loops of t5_r8 or bb08_s1 below ~85 aa), OR should Round 1 strictly lock 100-106 aa full-stability constructs first to guarantee wet-lab covalent hits and defer < 9.5 kDa miniaturization to Round 2?
+
+Q3. EXACT QUANTITATIVE GO/NO-GO GATES & IMMEDIATE PRE-ORDER REDESIGNS
+Before we place the Round 1 gene order, specify:
+(a) Exact quantitative Go/No-Go pass/fail thresholds we MUST require from: (1) our running az21/az18/az31 catalytic TI_ASP_4H MD (p_dual_reach, p_shuttle, waters_4A_nz, Y66 oxyanion H-bond occupancy), (2) our running 2D REUS PMFs (Spy003, az01, v43_bb03, az18, res3: DeltaG_open and DeltaG_ddagger_open windows), (3) a corrected q=0/q=-1 DFT Delta-pKa benchmark, and (4) the upcoming PF01345 dry-pocket widening & t5_r8 maturation campaign.
+(b) What immediate, highest-leverage computational fixes or redesigns (e.g., breaking T2 tag pseudo-symmetry to stop stem20 reversal, dialing back S53E/S55E or testing az21 vs res3, engineering t5_r8 electrostatic k_on steering + verified single-Cys handle, or testing Spy003-like Lys-Asp vs Lys-Asn in PF01345) MUST be executed and verified BEFORE finalizing the 20-gene AA order sheet?
+
+==============================================================================
+MANDATORY REPLY FORMAT INSTRUCTION (REMINDER):
+Reply in a token-efficient, information-dense, strictly plain-text format: concise, zero fluff, zero markdown formatting/tables/decorations, while preserving 100% technical accuracy.
+==============================================================================

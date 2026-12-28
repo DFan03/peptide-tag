@@ -1,0 +1,422 @@
+================================================================================
+EXTERNAL SCIENTIFIC & COMPUTATIONAL AUDIT BRIEF
+Subject: Achieving SpyTag003/SpyCatcher003-Class (>= 10^5 M^-1 s^-1) Spontaneous
+         Covalent Kinetics in One Round-1 Wet-Lab Shot (Patent-Free De Novo and
+         Engineered Split-Domain Tag/Catcher Pairs for DLL4-C3 Conjugation)
+Date: 2026-12-16
+================================================================================
+
+MANDATORY OUTPUT FORMAT INSTRUCTION (READ FIRST):
+Please reply in a token-efficient, information-dense, strictly plain-text format.
+Be concise, with zero conversational fluff, zero markdown formatting (no #, *,
+backticks, or markdown tables), and zero decorative filler, while preserving 100%
+technical, atomic, and quantitative accuracy.
+
+--------------------------------------------------------------------------------
+1. IMMUTABLE BIOLOGICAL GOAL & REAL WET-LAB TARGET CONTEXT
+--------------------------------------------------------------------------------
+Core Objective:
+Design a patent-free (<30% sequence identity to SpyTag/SpyCatcher 001/002/003,
+SnoopTag/SnoopCatcher, DogTag/DogCatcher, and Baker Lab 2026 Split-DIPS)
+spontaneous covalent peptide mini-tag (<= 20 aa) and compact Catcher protein
+(~92-106 aa) for site-specific protein labeling and modular oligomer assembly.
+
+Hard Functional & Developability Requirements:
+- Reaction conditions: Plain physiological 1x PBS / DPBS (pH 5.5-8.0, 4-37 C,
+  150 mM NaCl). ZERO special buffers, cosolvents, TMAO, or narrow pH hacks.
+- Kinetic floor: Aim directly for SpyTag003/SpyCatcher003-class speed
+  (>= 10^5 M^-1 s^-1) in our first wet-lab round rather than settling for
+  Spy001-class speed (~10^2-10^3 M^-1 s^-1).
+- Solubility & expression priority: Monomeric solubility and high-yield E. coli
+  expression take strict priority over shaving amino acids.
+- Disulfide / dye-handle architecture: 0 Cys by default on the Catcher for
+  genetic fusion to multivalent oligomers (preventing inter-oligomer disulfide
+  cross-linking), paired with a separately validated single-Cys mutant (E61C) as
+  an optional 1:1 maleimide fluorophore-conjugation handle.
+- Mammalian secretion hygiene: ZERO N-X-S/T (X != P) N-glycosylation sequons in
+  any Tag or Tag-host junction.
+
+Real Wet-Lab Round 1 Target & Budget Context:
+- Budget cap: <= 20 total amino-acid-only genes in Round 1 (termini-only
+  testing in Round 1; internal-loop testing and directed evolution deferred to
+  Round 2 winners).
+- Positive controls: SpyTag003/SpyCatcher003 are REMOVED from our <= 20-gene
+  order because the wet lab already tests SpyTag003/SpyCatcher003 directly on
+  the target pair below, freeing +2 gene slots. DogTag/DogCatcher (2 genes) are
+  retained as the non-Spy positive control.
+- Real Round 1 test target pair (following Mout et al., Cell 2025, PMID 40752493,
+  PMC12327808; Ben-Sasson et al., Nature 2021):
+  1) Target protein: Human DLL4 extracellular domain DLL4(1-402/405)-GS-Tag-6xHis
+     (UniProt Q9NR61; signal peptide 1-26, mature N-term Ser27 sits 4.86-5.17 A
+     from Notch1 EGF12 and 4.14 A from N108 glycan so N-term tagging is
+     forbidden; C-term 402/405 sits ~134 A away from Notch1 interface). Secreted
+     in mammalian Expi293F cells; contains 29 disulfides and 4 native N-glycans
+     (N108, N183, N205, N393). For structural host-junction screening, we test
+     DLL4 EGF5 (residues 362-405, 44 aa, 6 Cys = 3 intact disulfides, native
+     N393-F394-T395): STLSCADSPCFNGGSCRERNQGANYACECPPNFTGSNCEKKVDR-GS-<Tag>-HHHHHH.
+     Because DLL4 is mammalian-secreted, ZERO cryptic N-X-S/T sequons are
+     allowed downstream of N393 in the junction or Tag.
+  2) Catcher partner: E. coli-expressed C3-GS-Catcher homotrimer (C3 trimer
+     oligomer from Mout et al. 2025), conjugated 1:1 in plain 1x DPBS.
+- Multi-host anti-overfitting screen: Every ordered Tag+Catcher is verified in
+  silico at BOTH N-terminus and C-terminus of unrelated E. coli hosts (sfGFP
+  238 aa, MBP 370 aa) in addition to DLL4(EGF5)-GS-Tag-6xHis, requiring zero
+  non-tag host-body contact (nontag_ipSAE <= 0.05) and intact host fold.
+- Literature cautionary baseline (Baker Lab Split-DIPS, Milles & Baker 2026
+  bioRxiv): In split de novo isopeptide designs (100-120 aa Catchers designed
+  with standard ProteinMPNN), only 42/172 (24%) were soluble monomers by SEC
+  (76% insoluble/aggregated/dimeric), and even tight-binding monodisperse hits
+  like sDIP01 stalled chemically at room temperature (~0% covalent bond at 1 h RT,
+  requiring 60 C for ~1 h or 17-30 days at 4 C; Eyring dG_dag ~24.4 kcal/mol vs
+  17.9-19.8 kcal/mol for fast RT Spy003/Spy001/Dog).
+
+--------------------------------------------------------------------------------
+2. 3-STATE KINETIC FRAMEWORK (k_on, Kd/k_off, k_chem) & N = 23 CONTROL CALIBRATION
+--------------------------------------------------------------------------------
+Every candidate pair is engineered and gated across three physical kinetic stages
+plus monomeric solubility:
+- State 1 (k_on, encounter & cleft access): Open, non-autoinhibited apo cleft;
+  complementary electrostatic steering (+2/+3 Tag vs distributed acidic Catcher
+  rim without sticky poly-anionic aggregation traps); zero cis-Pro isomerization
+  drag.
+- State 2 (Kd / k_off, pre-reactive complex & register fidelity): Tight
+  hydrophobic core packing (no interface cavities), unambiguous single-register
+  docking across N/C termini and hosts (0 flips, 0 host-tail hijack), and clean
+  off-target selectivity against scrambled/unrelated peptide decoys.
+- State 3 (k_chem, spontaneous covalent amidation in PBS pH 5.5-8.0): Bone-dry
+  low-dielectric catalytic triad (waters within 4 A of catalytic Lys NZ <= 0.05),
+  proton-shuttle pre-organization (catalytic Glu simultaneously within H-bond
+  reach of Lys NZ and leaving-group Asx OD2/ND2, p_shuttle >= 50% on Lys-Asp),
+  and physiological catalytic acid/base pKa window.
+
+Unified Real Catcher-Only Benchmark Panel (N = 23 Experimental Controls):
+All 23 controls are published Catcher+Tag pairs (zero non-catcher proxies):
+- Published Spy001 -> Spy002 -> Spy003 kinetic progression (Keeble et al., PNAS
+  2019 PMC6936558; Angew. Chem. 2017 PMC5814910; Zakeri et al., PNAS 2012):
+  * Spy001: k2 = 1.4e3 +/- 43 M^-1 s^-1 (1.7e3 in SPG pH 7.0), Kd = 200 nM
+    (ITC on D117A; 750 nM SpyDock), t1/2 = 74 s at 10 uM, apo Tm = 48.5-48.8 C
+    (DSC FWHM 16.1 C), complex >110 mg/mL.
+  * Spy002: k_on = 4.2 +/- 0.5e5 M^-1 s^-1, k2 = 2.0 +/- 0.2e4 M^-1 s^-1,
+    Kd = ND for SC002 (73 +/- 13 nM ST002+SpyDock), apo Tm = 48.4-49.9 C
+    (FWHM 13.1 C). Sequence: 116 aa post-TEV MF974388 (q = -10) + 14 aa tag
+    VPTIVMVDAYKRYK (q = +2).
+  * Spy003: k_on = 6.2 +/- 0.5e5 M^-1 s^-1 (WT) / 6.8e5 (DA), k_off = 0.26 +/-
+    0.05 s^-1 (WT) / 0.03 (DA), Kd = 21 +/- 4 nM (SPR on DA; 3 & 13 nM kinetic
+    est.), k_chem kobs2 = 0.013-0.028 s^-1 and kobs3 = 0.004 s^-1, k2 = 5.5 +/-
+    0.6e5 M^-1 s^-1 (termini), apo Tm = 48.3 C (FWHM 11.0 C) -> complex 95.2 C,
+    SEC-MALS 15.8 kDa. Note: Spy002 -> Spy003 gains only 1.5x in k_on (4.2e5 ->
+    6.2e5) yet jumps 27.5x in k2 (2.0e4 -> 5.5e5) via post-docking induced-fit
+    rigidification (>50 residues by HDX, narrower DSC FWHM) and acid clustering.
+- Six Sharp Single-State Mechanistic Control Pairs in the N = 23 Panel:
+  1) Sdy_DANG_long vs Sdy_DANG_short (Tan 2016, PMC5082641): Deleting 6 C-term
+     beta9 residues (TLIVGD) removes C-tail cleft occlusion, raising 40-min
+     yield 26% -> 73% (k2 = 75 M^-1 s^-1, ~1 mg/L Catcher yield).
+  2) Spy001 vs Spy003 (and Spy002 vs Spy003): Isolates k_on + Kd + post-docking
+     k_chem jump (1.4e3 -> 2.0e4 -> 5.5e5 M^-1 s^-1).
+  3) Spy001_E77D & Spy003_E77Q/E77A (Khairil Anuar 2019 PMC6465384; Keeble 2017/
+     2019): Shortening Glu77 -> Asp77 (-1 CH2) collapses k2 1.4e3 to trace band
+     at 24 h; E77Q/E77A completely abolishes proton transfer (0% covalent bond)
+     with intact fold/binding.
+  4) Spy001_F75V_F92A + SpyTag_I3Y (Liu 2017, PMC5627348): Hydrophobic-pocket
+     cavity (packing score 0.683, water invasion) drops yield to 14% (4 C, 5 h,
+     40/80 uM) and 0% in one-pot (30/60 uM). Also Spy001 + SdyTag (320x drop,
+     1.0 M^-1 s^-1 from Glu34/Asp119 clash) and Lemon_dead (M115P/D117A, 0%).
+  5) R2Catcher_WT vs DogCatcher (Keeble 2022, PMC8878318): Same RrgA D4 beta-
+     hairpin fold; R2Catcher (pI 6.6) precipitates at 0.6 mM (4 mg/L, k2 = 30
+     M^-1 s^-1 w/ DogTag, 3 M^-1 s^-1 w/ R2Tag), whereas negatively charged
+     DogCatcher stays soluble to 1.8 mM (6-8 mg/L, k2 = 760 M^-1 s^-1). Also
+     insoluble E. coli failures 3kptN and GBS52 3phs (0 soluble isolated
+     Catcher, Proschel 2017 PMC5487036) and split-DIPS-like synthetic failures
+     dnIPB-1 (0% split) and dnIPB-2 (~15% at 24 h in 1.5 M TMAO, Srisantitham
+     & Tezcan 2025).
+  6) Spy003 vs Dog on internal loops (Keeble 2022): On termini, Spy003 (5.5e5)
+     beats Dog (760) by 724x; in internal loops (sfGFP Loop A / Gre2p Loop B),
+     Spy003 drops 6,000x (87) / 3,500x (156) while Dog holds 1,000 / 850 M^-1 s^-1.
+
+What WON vs What FAILED in N = 22/23 Cross-Validation (AUROC, Mann-Whitney p):
+WINNERS (Retained):
+- Kd / Packing (Rosetta InterfaceAnalyzer ref2015 after backbone-restrained
+  FastRelax, ~19.3 s/struct):
+  * packstat: AUROC = 0.9184 [0.755-1.000] (p = 0.00699, Spearman rho = 0.693)
+    on N = 14 sharp Kd controls; AUROC = 0.8542 (p = 0.00730, rho = 0.689) on
+    N = 20 all binding vs defect. Catches F75V/F92A cavity (0.6564 vs Spy003
+    0.6952).
+  * dG_separated: AUROC = 0.9184 [0.755-1.000] (p = 0.00699, rho = -0.626) on
+    N = 14 sharp Kd (drops to 0.6979 on N = 20).
+  * sc_value (0.8163, p = 0.053 on N=14) and dSASA_hphobic (0.8367, p = 0.0379):
+    Monotonic progression across Spy001 -> Spy002 -> Spy003:
+    sc_value:      0.7702 -> 0.7808 -> 0.7830
+    dSASA_int:     2016.0 -> 2148.4 -> 2231.8 A^2
+    dSASA_hphobic: 1107.2 -> 1202.0 -> 1232.7 A^2
+    packstat:      0.6790 -> 0.6960 -> 0.6952
+    (Caveat: Rosetta dG_separated itself is -74.84 -> -76.98 -> -70.06 REU and
+    delta_unsatHbonds is 15.6 -> 14.4 -> 18.2, so dG_separated does NOT order
+    Spy001 -> Spy002 -> Spy003 monotonically.)
+- Catalytic acid/base pKa (pKAI pkai_pka_acid): AUROC = 0.9778 [0.867-1.000]
+  (p = 0.00200, rho = 0.794) on the strict catalytic-activity subset (5 pos vs
+  9 neg) and 0.9722 (p = 0.00033) on the all-functional catalysis subset (12 vs
+  9). PROPKA3 acid pKa = 0.9333 / 0.9074.
+- Static triad water exclusion (3D-RISM rism_Nwat_4A_nz): AUROC = 1.000
+  (p = 0.00504) on wetlab MD water-flooding (3 vs 7), 0.900 (p = 0.0118) on
+  the strict catalytic-activity subset (5 vs 10), 0.8083 (p = 0.0115) on the
+  all-functional catalysis subset (12 vs 10).
+- Surface charge patch / stickiness (150 mM Debye-Huckel dh_max_neg_patch_A2):
+  AUROC = 1.000 (p = 0.0571) on our 7-peptide non-specific stickiness panel
+  (3 clean vs 4 sticky) and 0.8472 (p = 0.0340) on strict insolubility (18 vs 4;
+  0.8810 on 14 unique catchers).
+- Non-covalent mutational stability (ThermoMPNN-D epistatic): AUROC = 1.000
+  (p = 0.0560, 7 vs 2; additive = 0.9583, p = 0.0440, 12 vs 2).
+- Solubility / Folding (CamSol + charge/pI ensemble & ProDy GNM):
+  * CamSol_min7 + CamSol_struct_SP + q7.4 + pI: AUROC = 0.9306 (p = 0.00932) on
+    strict insolubility (18 vs 4); CamSol_min7 alone = 0.8762 (p = 0.00532) on
+    solubility including low-yield failures (15 vs 7).
+  * ProDy GNM cleft-to-core fluctuation ratio (gnm_cleft_core_ratio):
+    AUROC = 0.9306 (p = 0.00940) on strict insolubility (18 vs 4).
+- Covalent tetrahedral-intermediate MD (2 ns 4-proton neutral covalent
+  tetrahedral intermediate (TI) waters_4A_nz):
+  AUROC = 1.000 [1.000-1.000] (p = 1.21e-5, rho = 0.779) on N = 21 TI runs
+  (17 vs 4); full-length TI p_shuttle AUROC = 0.8456 (p = 0.0388; 0.7353 at 2 ns).
+- Structure prediction (Chai-1 holo_ipSAE): AUROC = 0.7667 (p = 0.0378) on
+  the all-functional catalysis subset (12 vs 10); Chai-1 apo_pTM = 0.8788
+  (p = 0.0604) on solubility.
+
+FAILURES (Retired or Demoted):
+- AF3 ipSAE / ipTM: Goes BACKWARDS on Spy001 -> Spy002 -> Spy003 (ipSAE 0.7330 ->
+  0.6651 [top5 0.6872] -> 0.6856; ipTM 0.8240 -> 0.8040 -> 0.7840). On N = 14
+  sharp Kd controls: af3_ipsae AUROC = 0.7347 (p = 0.165), af3_iptm = 0.7143
+  (p = 0.209). On the strict catalytic-activity subset (5 vs 10): 0.620
+  (p = 0.513). On apo2x solubility: AUROC = 0.5152 (p = 1.00).
+- Rosetta BUNS & delta_unsatHbonds: ros_buns_triad_6A = 0.4167 (p = 0.530) on
+  water flooding; ros_buns_iface = 0.2542; delta_unsatHbonds = 0.3265 on N=14 Kd.
+- OpenMM ff19SB+GBn2 single-point/short MM/GBSA: AUROC = 0.5833 (p = 0.571) on
+  N = 20 Kd (0.6939 on N = 14, plus -1.63e7 kcal/mol numerical blow-up on
+  SpyCatcher001_F75V_F92A + SpyTag001_I3Y).
+- Vanilla non-covalent Michaelis-complex MD (2 ns MC): waters_4A_nz AUROC =
+  0.6500 (p = 0.389), p_shuttle = 0.6000 (p = 0.563), Burgi-Dunitz = 0.5500.
+
+Live Control MD Validation Status (as of 2026-12-16T00:16Z):
+- 100 / 142 trajectories (5 ns x 3 replicates across the N = 23 panel,
+  including apo and covalent TI runs) are complete.
+- One GPU shard finished 42/42 trajectories with 0 failures; 18 backfill tasks
+  (including newly added SpyTag002/SpyCatcher002 and dnIPB-2) and remaining
+  apo/TI shards are running cleanly (full 142/142 ETA ~7-9 h). Production
+  design MD launches are held until all 142/142 control trajectories finish and
+  lock final thresholds.
+
+--------------------------------------------------------------------------------
+3. CANDIDATE FAMILIES, ATOMIC FIXES & EXACT FULL-LENGTH SEQUENCES
+--------------------------------------------------------------------------------
+Family A — De Novo 4-Helix-Backed Beta-Sheet Mini-Catchers (L = 106 aa, 0 Cys
+default + E61C optional dye handle, 0 N-X-S/T, <28% seq ID to Spy/Dog/Snoop/DIPS)
+Catalytic triad: Catcher K95 (Lys) + Tag D13 (Asp) + Catcher E87 (Glu), with
+Y66 oxyanion-hole H-bond donor.
+Key atomic findings from AF3 holo & 20 ns TI MD:
+- Why mpnn3 WT had elite catalysis (80.2% p_shuttle, 0.013 waters_4A_nz) vs
+  res3 WT: On res3, Tag R1 sits 4.2 A from Catcher K43 (+/+ electrostatic clash).
+  On mpnn3, position 43 is E43, forming a direct 3.9 A salt bridge to Tag R1,
+  paired with E57 (3.0 A to R1) and D47 (3.2 A to R5). However, mpnn3 WT has
+  net charge q = -23 and dh_max_neg_patch = 1472.0 A^2 (hyper-acidic sticky
+  backside alpha1/alpha2).
+- Why our first manual charge-balanced mpnn3 designs (mpnn3_cb1, mpnn3_cb2)
+  failed the 150 mM DH patch gate (961.1 and 608.4 A^2 > 580 A^2 cap): mutating
+  alpha1/alpha2 left clusters intact; running ThermoMPNN-D over all non-core
+  surface acids (d_tag > 6 A, d_K95 > 8 A, outside beta2/beta3/beta4 catalytic
+  sheet {51..57, 66, 76..87, 95}) produced mpnn3_tm_cb_opt (9 mutations:
+  E9Q,E13N,E18Q,E22K,D37N,E49K,E68R,E75Q,E90K), hitting q7.4 = -10.17,
+  dh_max_neg_patch = 496.45 A^2 (PASS <= 500), and epistatic ThermoMPNN-D
+  ddG = +0.162 kcal/mol (additive -0.203, max single +0.322 <= +0.50).
+- Why res3_K43E and az32_K43E dropped at the ThermoMPNN-D stability gate:
+  Introducing K43E alone onto res3 or az32 scored ThermoMPNN-D ddG = +0.657 and
+  +0.679 kcal/mol (> +0.50 cutoff), and res3_K43E pushed dh_tot_neg_patch to
+  1164.2 A^2 (> 850 A^2).
+- Why az21 WT stalled/flipped (dh_max_neg = 992.4 A^2, sfGFP N-term flip
+  d_K95_D13 = 29.0 A): az21 concentrated 6 acids onto beta2/beta3/beta4 where
+  E82 and E84 sit 4.0 A apart, fusing a percolating beta2-beta3-beta4 anionic
+  super-patch that electrostatically frustrated catalytic E87. Double cut
+  E84S,E86Q (az21_dc1) severs the E84-E86-E75 bridge, dropping dh_max_neg from
+  962.7 to 392.30 A^2 (q7.4 = -6.21, gnm = 0.443); az21_dc3 (E53S,E55S,E82T,E84S)
+  reaches 558.83 A^2 (q7.4 = -4.22).
+
+Exact De Novo Catcher Sequences (all 106 aa, 0 Cys, Y66/E87/K95, E61 intact;
+for E61C dye handle, position 61 E -> C):
+- res3_0cys (passes <=580 A^2 patch gate; q=-16.21, dh_max=503.87, gnm=0.643, fto=0.252):
+  DEKLEEILEKLENAETIEEYYEAFQELAKYLLEEFPDKVKDAKVTKDDENSVSLSIEVSQEIADKYKEYMEENFETTKQGNTVSAEESKEQFIEKIKKFVEILKES
+- res3_K43E_0cys (apo-only stability flag ddG=+0.657, retained for holo salt-bridge test; q=-18.21, dh_max=545.21):
+  DEKLEEILEKLENAETIEEYYEAFQELAKYLLEEFPDKVKDAEVTKDDENSVSLSIEVSQEIADKYKEYMEENFETTKQGNTVSAEESKEQFIEKIKKFVEILKES
+- az32_0cys (passes <=500 A^2 patch gate; q=-9.21, dh_max=123.59, gnm=1.194, fto=0.239):
+  DEKLEKILEKLENAQTIEQYYKAFQELAKYLLKEFPDKVKDAKVTKDDENSVSLSIEVSQEIADKYKEYMEENFEITKQGDTVSAEESKEQFIEKIKKFVEILKES
+- az32_K43E_0cys (apo-only stability flag ddG=+0.679, retained for holo salt-bridge test; q=-11.21, dh_max=186.27):
+  DEKLEKILEKLENAQTIEQYYKAFQELAKYLLKEFPDKVKDAEVTKDDENSVSLSIEVSQEIADKYKEYMEENFEITKQGDTVSAEESKEQFIEKIKKFVEILKES
+- az21_dc1_0cys (passes <=500 A^2 patch gate; E84S,E86Q; q=-6.21, dh_max=392.30, gnm=0.443, fto=0.226):
+  DQKLQKILQKLENAQTIEQYYKAFQQLAKYLLKQFPDKVKDAKVTKDDENSVELEIEVSQEIADKYKEYMEENFEIKEQGDEVSAQESKEQFIEKIKKFVEILKQS
+- az21_dc3_0cys (passes <=580 A^2 patch gate; E53S,E55S,E82T,E84S; q=-4.22, dh_max=558.83, gnm=0.443, fto=0.231):
+  DQKLQKILQKLENAQTIEQYYKAFQQLAKYLLKQFPDKVKDAKVTKDDENSVSLSIEVSQEIADKYKEYMEENFEIKEQGDTVSAEESKEQFIEKIKKFVEILKQS
+- mpnn3_tm_cb_opt_0cys (passes <=500 A^2 patch gate; E9Q,E13N,E18Q,E22K,D37N,E49K,E68R,E75Q,E90K; q=-10.17, dh_max=496.45, ddG_epi=+0.162, ddG_add=-0.203, gnm=0.515, fto=0.265):
+  DEELEEILQKLENAETIQEYEKAFKELAEYLLKEFPNLVKSAEVERDDKNSVSLSIEVSQEIADKYKRYMEEHFQVTKEGNTVSAEESKKQFIEKIRKFVEILKES
+- mpnn3_0cys_ctrl (Benchmark catalytic reference ONLY; q=-23.16, dh_max=1472.04):
+  DEELEEILEKLEEAETIEEYEEAFKELAEYLLKEFPDLVKSAEVERDDENSVSLSIEVSQEIADKYKEYMEEHFEVTKEGNTVSAEESKEQFIEKIRKFVEILKES
+
+Exact De Novo +2/+3 T2_asym Tag Sequences (all 16 aa, 0 Cys, 0 N-X-S/T in
+DLL4(362-405)-GS-<Tag>-6xHis):
+- T2_WT (q=-0.20, Arm1 +1 / Arm2 -1, fto=0.250):
+  RVSYRVSEGTYSDQVQ
+- T2_Q14K_Q16K (q=+1.80, +1/+1, fto=0.313):
+  RVSYRVSEGTYSDKVK
+- T2_Q14R_Q16K (q=+1.80, +1/+1, fto=0.375):
+  RVSYRVSEGTYSDRVK
+- T2_E8Q_Q14K_Q16K (q=+2.79, +2/+1 SpyTag003 charge-matched, E8Q preserves N50 H-bond, fto=0.313):
+  RVSYRVSQGTYSDKVK
+- T2_E8Q_Q14R_Q16K (q=+2.80, +2/+1 SpyTag003 charge-matched + bidentate R14, fto=0.375):
+  RVSYRVSQGTYSDRVK
+- T2_R5Q_E8Q_Q14K_Q16K (q=+1.79, +1/+1 anti-flip dipole, fto=0.313):
+  RVSYQVSQGTYSDKVK
+
+Family B — Natural PF01345 Spy003-Shot Candidates (<= 2-3 Round 1 Catcher
+slots MAX, ONLY if beating Spy001 Kd proxy and achieving Spy003 dryness/shuttle):
+1) Engineered split-domain t5_r8 lineage (106 aa, 0 Cys, fto=0.245-0.252):
+   Note: In fast CPU pre-screen, all 4 t5_r8 Catchers currently flag CamSol_intrinsic
+   (0.152-0.167 < 0.25) and gnm_cleft_core_ratio (1.45), though CamSol_min7
+   (-0.307) and dh_max_neg_patch (0-223.7 A^2) pass cleanly.
+   - t5_r8_N88D_rimA_0cys (Flagship Spy003-shot: S19D, R20E, N88D Lys-Asp
+     upgrade removing N88-T89-F90 sequon, T95E; q=-8.16, dh_max=222.81, ddG_epi=+0.357):
+     PVAQGETLTYTLKVRNPYDEPLTGVTVQDPLPAHVDFVTASGGGIAGGQSGAQVVTWTLEALAPGETRTFTVTAKVSERAVDGESLKDTFNLISEELPTPLPSNEV
+   - t5_r8_N88D_0cys (Pure Lys-Asp N88D transplant, q=-4.16, dh_max=0.0):
+     PVAQGETLTYTLKVRNPYSRPLTGVTVQDPLPAHVDFVTASGGGIAGGQSGAQVVTWTLEALAPGETRTFTVTAKVSERAVDGESLKDTFNLISTELPTPLPSNEV
+   - t5_r8_rimA_0cys (Native Lys-Asn control: S19D,R20E,T95E, q=-7.16, dh_max=223.74):
+     PVAQGETLTYTLKVRNPYDEPLTGVTVQDPLPAHVDFVTASGGGIAGGQSGAQVVTWTLEALAPGETRTFTVTAKVSERAVDGESLKNTFNLISEELPTPLPSNEV
+   - t5_r8_swapR15E_rimA_0cys (R15E,R20E,T95E, q=-8.16, dh_max=150.65, ddG_epi=+0.708):
+     PVAQGETLTYTLKVENPYSEPLTGVTVQDPLPAHVDFVTASGGGIAGGQSGAQVVTWTLEALAPGETRTFTVTAKVSERAVDGESLKNTFNLISEELPTPLPSNEV
+   - t5_r8 Tags (13 aa, 0 Cys, 0 N-X-S/T):
+     t5_E10K (q=+2):     PELLKTVSPKPTR
+     t5_P1A_E10K (q=+2): AELLKTVSPKPTR
+     t5_E2K_E10K (q=+4, for swapR15E): PKLLKTVSPKPTR
+
+2) Top 0-cis-Pro, 0-Cys, 0-N-X-S/T Natural PF01345 Orthologs (filtered from
+   37 hits; 8 disqualified immediately for N-X-S/T in VDRGS-<tag>-HHHHHH):
+   - A0A0P9DRC7 (Kouleothrix aurantiaca, 77-191, 104 aa, ONLY fast CPU pre-screen PASS hit:
+     qC=-5.20, dh=0.0, d_NZ_CG=3.018 A, rASA=0.0265, lid=8, PROPKA dG_pH74=4.33,
+     CamSol_I=+0.241, CamSol_min7=-0.414, fto=0.238; native Tag P1 trans 175.3 deg):
+     Catcher (104 aa):
+     IGDEVTFTIKVTNRGNDTANDVVVTDPIPDYMDVIEATTTRGNVSSNGRTVIVNIGPVAPGEEITIRIRVRVNERAQPPVGRNGVSITTSSLGDDPGNNSSEVT
+     Tag (13 aa, q=+2):
+     PLVTKSVNVKEAR
+   - A0A0F0LAC4 (Microbacterium oxydans, 562-665, ultra-mini 92 aa; driest
+     rASA=0.0049, lid=14, stiffest gnm=0.574, PROPKA dG_pH74=4.51; fails fast CPU pre-screen
+     on solubility/charge qC=-2.21, CamSol_I=+0.077, CamSol_min7=-0.579; needs
+     solubilization + Tag +2 upgrade; native Tag P1 trans 175.65 deg):
+     Catcher (92 aa):
+     PGATLNYTLTYRAEAPANATIGQMVVRDLLPAGLEYVVGSASTAPTSITGQNIEWALTNVPTNTEFIITFSARIPADAKPGDVFANKATAST
+     Tag (13 aa, q=-1):
+     PQIHKTVDQQESI
+   - Other shortlisted 0-Pro orthologs (native Tags, 0 N-X-S/T):
+     * A0A0C1DEH7 (103 aa, qC=-6.21, CamSol_I=+0.222, min7=-0.329, dG_pH74=5.79):
+       Catcher: VKDEVFEYYLNVRNNGADDATGLVIEDKLPEYLSFESLSAPTDGTADYDPSLRSVKWKIDGLANGKFAELVIKVRSKQMGMVSNTATVSANEADPNLSNNTST
+       Tag (13 aa, q=+2, 0 Pro): DVSITKRSASKTV
+     * A0A0A2ML10 (97 aa, qC=-5.13, dG_pH74=4.28, CamSol_I=+0.105):
+       Catcher: GQVTFKLTAKNNGPQNNNAVVVTDVLPSGYTYTSHTTTALTYNNITGIWDIGDLAVDNEVELYISAQVNITGNHTNTATVTGLNNDTNLANNTASVT
+       Tag (13 aa, q=-2, 0 Pro): DLQITKEITDVVN
+
+--------------------------------------------------------------------------------
+4. MD BOX-PADDING FIX & SPEEDUP VALIDATION NUMBERS (4/4 PASS)
+--------------------------------------------------------------------------------
+Bug Found & Fixed:
+Prior rhombic dodecahedron runs used box_width_nm = max(sphere_diam_nm + 1.2,
+2.4), adding only 0.6 nm per side. After NPT contraction and loop breathing, a
+118-aa test system (D = 4.431 nm, dodec 5.631 nm) with HMR=3.0/dt=3.0 fs collapsed
+to min_img_dist_end = 0.958 nm (< 1.0 nm PME real-space cutoff).
+Fix applied: box_width_nm = max(sphere_diam_nm + 2.4, 4.4) (1.2 nm pad PER SIDE)
+plus hard runtime gates (min_img_t0 >= 2.0 nm, min_img_end >= 1.8 nm) and auto-
+retry with eq_dt=0.5 fs on equilibration NaN.
+
+Strict Regime Separation (Preventing Benchmark Contamination):
+1) N = 23 Control Benchmark Regime (UNAPPROXIMATED):
+   dt = 1.5 fs, HMR = None, standard equilibration, dodec diam+2.4 nm for newly
+   queued controls. All completed/running control MD uses this unapproximated
+   baseline. Also proposed for final 20 ns x 3 production winner validation.
+2) High-Throughput 2 ns Triage Screening Regime:
+   dodec diam+2.4 nm, HMR = 3.0 amu, dt = 3.0 fs for covalent tetrahedral-
+   intermediate (TI) MD (NEVER 4.0 fs with covalent TI restraints) and dt =
+   4.0 fs for unpatched apo, 300 ps (233,000-step) equilibration (100k NVT +
+   200k NPT at eq_dt = 1.0 fs), direct-step (drops no-op k_bb=0 force term),
+   2 workers/GPU packing.
+
+Measured Validation Numbers (our 1 ns OpenMM verification benchmark on NVIDIA A100, amber19/ff19SB+OPC, 300 K):
+- Test 1 (De novo water-flooding negative control bb04_v04, 4-proton neutral
+  covalent tetrahedral intermediate (TI), 1.0 ns, HMR=3.0, dt=3.0 fs, 300 ps
+  (233,000-step) equilibration):
+  D=4.431 nm -> dodec width=6.831 nm (27,635 atoms / 6,453 waters);
+  min_img_dist = 2.644 nm (t0) -> 2.231 nm (end); T = 299.73 K;
+  core_RMSD = 0.899 A; d_NZ_CG = 1.5368 +/- 0.0277 A; chiral_match = 1.0;
+  mean_waters_4A_nz = 1.45 (wet negative control preserved); p_shuttle = 0.95;
+  speed = 196.7 ns/day; 0 NaN.
+- Test 2 (SpyTag003/SpyCatcher003, 4-proton neutral covalent tetrahedral
+  intermediate (TI), 1.0 ns, HMR=3.0, dt=3.0 fs, 300 ps (233,000-step)
+  equilibration):
+  D=9.602 nm -> dodec width=12.002 nm (158,216 atoms / 39,010 waters);
+  min_img_dist = 5.310 nm (t0) -> 4.703 nm (end); T = 301.03 K;
+  d_NZ_CG = 1.5376 +/- 0.0324 A; omega = 36.96 deg (vs 37.1 deg baseline);
+  chiral_match = 1.0; mean_waters_4A_nz = 0.0 (bone-dry active site preserved);
+  max_CA_step = 4.037 A; speed = 104.7 ns/day; 0 NaN (note: 1 ns test showed
+  p_shuttle = 0.0, p_glu_near_leave = 0.95, d_glu_lys = 3.952 A).
+- Test 3 (res3_0cys apo, 1.0 ns, HMR=3.0, dt=4.0 fs, 300 ps (233,000-step)
+  equilibration):
+  D=4.263 nm -> dodec width=6.663 nm (25,471 atoms / 5,922 waters);
+  min_img_dist = 2.851 nm (t0) -> 2.498 nm (end); T = 301.06 K;
+  core_RMSD = 1.109 A (max 1.308 A); max_CA_step = 4.062 A;
+  speed = 297.7 ns/day; 0 NaN.
+- Test 4 (HMR + TI mass-conservation check on patched SpyTag003/SpyCatcher003):
+  total_mass_nohmr = 723540.36 amu, total_mass_hmr = 723540.36 amu (diff = 0.0 amu);
+  min TI heavy mass = 8.026 amu (CE=8.026, CB=8.026, NZ=10.026, CG=12.01,
+  OD1=16.0, OD2=14.008); total_system_charge = 1e-6 e. PASS.
+
+--------------------------------------------------------------------------------
+5. THREE FOCUSED AUDIT QUESTIONS (Q1, Q2, Q3)
+--------------------------------------------------------------------------------
+Q1 (Hitting Spy003-Class >= 10^5 M^-1 s^-1 in One Shot — Blind Spots & Atomic Red-Team):
+Where is our 3-state (k_on / Kd / k_chem) design and screening logic still
+vulnerable to delivering Spy001-speed (10^2-10^3 M^-1 s^-1) hits, post-docking
+RT-stalled hits (like Split-DIPS sDIP01), or insoluble/sticky constructs?
+Specifically red-team:
+(a) mpnn3_tm_cb_opt_0cys (9 surface mutations including E49K, E68R, E90K — could
+    E49K or E90K interfere with Tag R1/R5 steering, catalytic E87 pKa/loop
+    dynamics, or local beta4 stability despite ThermoMPNN-D ddG = +0.162?),
+(b) K43E on res3/az32 (rejected at +0.66/+0.68 kcal/mol ThermoMPNN-D — was
+    dropping K43E right, or can a compensatory second-shell mutation rescue E43?),
+(c) az21_dc1_0cys (E84S,E86Q removing E86 next to catalytic E87 — risk to
+    E87 pKa/positioning or Tag K14/K16 electrostatic clamping?),
+(d) +3 T2_asym tags (T2_E8Q_Q14K_Q16K and T2_E8Q_Q14R_Q16K — risk of register
+    slip, non-specific sticky binding, or C-terminal 6xHis interference?), and
+(e) t5_r8_N88D_rimA_0cys (combining N88D Lys-Asp transplant + rim charges on a
+    scaffold flagging low CamSol_intrinsic 0.167 and high GNM ratio 1.45).
+
+Q2 (MD Accuracy & N = 23 Control Validation Audit):
+Is our two-regime MD strategy — dodecahedron (diam+2.4 nm) + HMR=3.0 amu /
+dt=3.0 fs + 300 ps equilibration for 2 ns triage screening, paired with
+unapproximated dt=1.5 fs / HMR=None for all N = 23 controls and final 20 ns x 3
+winners — physically sound, or could HMR=3.0 / 300 ps equilibration distort
+proton-shuttle probabilities (p_shuttle), sidechain chi3 rotamer sampling, or
+waters_4A_nz in covalent TI MD (note Test 2 Spy003 1 ns gave p_shuttle=0.0 vs
+0.95 in wet bb04_v04)? Also, are there any remaining blind spots in our N = 23
+control panel or in using Rosetta InterfaceAnalyzer (packstat + sc_value +
+dSASA_int/hphobic, noting dG_separated itself is non-monotonic on Spy001->003) as
+our primary Kd proxy?
+
+Q3 (Optimal <= 20-Gene Portfolio & DLL4-GS-Tag-6xHis + C3-GS-Catcher Pitfalls):
+With SpyTag003/SpyCatcher003 removed from our order (+2 freed slots, retaining
+2 genes for DogTag/DogCatcher control, leaving 18 design slots):
+(a) Recommend an exact integer gene allocation across our de novo 4-helix
+    Catchers (including 0 Cys vs E61C dye-handle duplicates), de novo T2_asym
+    Tag-DLL4 reporters, and natural PF01345 Spy003-shot Catchers/Tags (0-3 slots).
+(b) Red-team practical failure modes of conjugating mammalian-secreted
+    DLL4(1-402/405)-GS-Tag-6xHis to E. coli C3-GS-Catcher homotrimer in 1x DPBS:
+    6xHis proximity/cationic interference with acidic Catcher rims or +3 Tags,
+    homotrimer cross-linking/steric clash or N-terminal Catcher exit-vector
+    geometry (especially if a 0 Cys Catcher N-terminus points toward DLL4 EGF5),
+    and whether 0 Cys vs E61C needs explicit experimental/in-silico controls.
+
+--------------------------------------------------------------------------------
+REMINDER — MANDATORY OUTPUT FORMAT INSTRUCTION:
+Reply in a token-efficient, information-dense, strictly plain-text format
+(concise, zero fluff, zero markdown formatting, zero markdown tables or
+decorations, while preserving 100% technical, atomic, and quantitative accuracy).
+================================================================================
